@@ -15,9 +15,12 @@ export type ImageTextProps = {
   imageSrc?: string;
   imageAlt?: string;
   priority?: boolean;
+  /** Head-and-shoulders photos (e.g. team portraits) — top-aligned crop like team cards */
+  portraitImage?: boolean;
 };
 
 export function ImageTextSection({
+  eyebrow,
   title,
   body,
   reverse = false,
@@ -25,12 +28,16 @@ export function ImageTextSection({
   imageSrc,
   imageAlt = "Bansal Lawyers Melbourne Legal Chambers",
   priority = false,
+  portraitImage = false,
 }: ImageTextProps) {
   const actionVariant = action?.variant || "primary";
 
   return (
     <div className={`image-text${reverse ? " image-text--reverse" : ""}`}>
-      <div className="image-text__media" aria-label={imageAlt}>
+      <div
+        className={`image-text__media${portraitImage ? " image-text__media--portrait" : ""}`}
+        aria-label={imageAlt}
+      >
         {imageSrc ? (
           <Image
             src={imageSrc}
@@ -40,7 +47,7 @@ export function ImageTextSection({
             sizes="(max-width: 960px) 100vw, 50vw"
             style={{
               objectFit: "cover",
-              objectPosition: "center",
+              objectPosition: portraitImage ? "top center" : "center",
             }}
           />
         ) : (
@@ -48,6 +55,7 @@ export function ImageTextSection({
         )}
       </div>
       <div className="image-text__content">
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h2>{title}</h2>
         <div className="prose">{body}</div>
         {action && (

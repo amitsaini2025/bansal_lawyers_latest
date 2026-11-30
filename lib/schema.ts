@@ -198,6 +198,118 @@ const INDIAN_LAWYERS_MELBOURNE_CONTENT_NAME = "Indian Legal Services in Melbourn
 const INDIAN_LAWYERS_MELBOURNE_CONTENT_DESCRIPTION =
   "Information about legal assistance available through Bansal Lawyers for family law, criminal law, civil matters, commercial matters, business disputes, property settlements and wills.";
 
+const legalServiceId = `${siteUrl}/#legalservice`;
+
+export const INDIAN_LAWYERS_GEELONG_PAGE_TITLE =
+  "Indian Lawyers in Geelong: Family, Criminal, Civil & Commercial Law";
+export const INDIAN_LAWYERS_GEELONG_PAGE_DESCRIPTION =
+  "Looking for Indian lawyers in Geelong? Bansal Lawyers assists with family, divorce, criminal, civil, commercial and property law matters. Contact our team.";
+
+const INDIAN_LAWYERS_GEELONG_WEBPAGE_NAME = "Indian Lawyers in Geelong";
+const INDIAN_LAWYERS_GEELONG_WEBPAGE_DESCRIPTION =
+  "Looking for Indian lawyers in Geelong? Bansal Lawyers assists with family, criminal, civil, commercial and property legal matters for Geelong clients.";
+
+function createGeelongLegalServiceReference() {
+  return {
+    "@type": "LegalService" as const,
+    "@id": legalServiceId,
+    name: businessDetails.name,
+    url: `${siteUrl}/`,
+    areaServed: {
+      "@type": "City" as const,
+      name: "Melbourne",
+      containedInPlace: {
+        "@type": "State" as const,
+        name: "Victoria",
+        containedInPlace: {
+          "@type": "Country" as const,
+          name: "Australia",
+        },
+      },
+    },
+  };
+}
+
+/** Indian lawyers Geelong page JSON-LD @graph per service-page schema brief. */
+export function createIndianLawyersGeelongPageGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}/indian-lawyers-geelong`;
+  const pageId = `${pageUrl}#webpage`;
+  const serviceId = `${pageUrl}#service`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      createGeelongLegalServiceReference(),
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_GEELONG_WEBPAGE_NAME,
+        description: INDIAN_LAWYERS_GEELONG_WEBPAGE_DESCRIPTION,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": serviceId },
+        breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": faqId },
+      },
+      {
+        "@type": "Service",
+        "@id": serviceId,
+        name: "Legal Services for Indian Clients in Geelong",
+        serviceType: ["Family Law", "Criminal Law", "Civil Law", "Commercial Law", "Property Law"],
+        provider: { "@id": legalServiceId },
+        areaServed: {
+          "@type": "City",
+          name: "Geelong",
+          containedInPlace: {
+            "@type": "State",
+            name: "Victoria",
+            containedInPlace: {
+              "@type": "Country",
+              name: "Australia",
+            },
+          },
+        },
+        url: pageUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${siteUrl}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: INDIAN_LAWYERS_GEELONG_WEBPAGE_NAME,
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: pageUrl,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              item.answerText ??
+              (typeof item.answer === "string" ? item.answer : ""),
+          },
+        })),
+      },
+    ],
+  };
+}
+
 /** Indian lawyers Melbourne page JSON-LD @graph: WebPage, CreativeWork, FAQPage. */
 export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
   const pageUrl = `${siteUrl}/indian-lawyers-melbourne`;

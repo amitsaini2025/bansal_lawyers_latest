@@ -490,3 +490,122 @@ html { scroll-padding-top: 8.5rem; }
 @media (prefers-reduced-motion: reduce) {
   .site-main--refined .hero-typing-cursor { display: none; }
 }
+
+.indian-lawyers-geelong-page .geelong-meet-ajay-section .image-text {
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.indian-lawyers-geelong-page .geelong-meet-ajay-section .image-text__content h2 {
+  margin-bottom: 1.25rem;
+}
+
+.indian-lawyers-geelong-page .geelong-meet-ajay-section .prose {
+  max-width: none;
+}
+
+.indian-lawyers-geelong-page .geelong-services-grid {
+  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.site-main--refined .indian-lawyers-geelong-page #legal-services .service-text-block {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.indian-lawyers-geelong-page #legal-services .service-text-block h3 {
+  font-size: clamp(1.28rem, 2.1vw, 1.5rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+}
+
+.indian-lawyers-geelong-page #legal-services .service-text-block p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.indian-lawyers-geelong-page #legal-services .service-text-block p + p {
+  margin-top: 1rem;
+}
+
+.indian-lawyers-geelong-page #legal-services .section-header {
+  max-width: none;
+}
+
+.indian-lawyers-geelong-page #legal-services .section-header p {
+  max-width: 52rem;
+}
+
+.indian-lawyers-geelong-page .service-text-block .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.indian-lawyers-geelong-page .geelong-why-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.indian-lawyers-geelong-page .geelong-choose-panel {
+  height: 100%;
+  padding: 1.5rem 1.65rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.indian-lawyers-geelong-page #area-help.section--navy {
+  padding-block: clamp(2rem, 4vw, 2.75rem);
+}
+
+.geelong-area-help {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.geelong-area-help__copy h2 {
+  margin: 0 0 0.5rem;
+}
+
+.geelong-area-help__copy p {
+  margin: 0;
+  max-width: 32rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.65;
+}
+
+.geelong-area-help__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.geelong-choose-points {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+}
+
+@media (max-width: 1100px) {
+  .indian-lawyers-geelong-page .geelong-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-geelong-page .geelong-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .geelong-area-help {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
