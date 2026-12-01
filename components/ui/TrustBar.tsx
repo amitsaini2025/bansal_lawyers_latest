@@ -202,8 +202,10 @@ function getTrustIcon(text: string) {
 }
 
 export function TrustBar({ items }: { items: string[] }) {
+  const columnCount = Math.max(1, Math.min(items.length, 4));
+
   return (
-    <aside className="trust-bar" aria-label="Trust indicators">
+    <aside className="trust-bar" aria-label="Trust indicators" data-item-count={columnCount}>
       <Container>
         <ul>
           {items.map((item, index) => (

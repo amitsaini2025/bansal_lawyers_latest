@@ -70,17 +70,16 @@ export const indianLawyersGeelongFaqs: FaqItem[] = [
     question: "Can I get legal advice about property disputes in Geelong?",
     answer: (
       <>
-        Yes. We can advise on a dispute over a contract, lease or ownership. You can read more about
-        property disputes at{" "}
+        Yes. We can advise on{" "}
         <Link href="/property-lawyers-melbourne/property-dispute-lawyer-melbourne">
-          our property dispute page
-        </Link>
-        . We review the documents and explain your options, which may include negotiation, mediation
+          a dispute over a contract, lease or ownership
+        </Link>{" "}
+        by reviewing the documents and explaining your options, which may include negotiation, mediation
         or a tribunal or court. Property matters often have strict deadlines, so don&apos;t wait too
         long to ask.
       </>
     ),
     answerText:
-      "Yes. We can advise on a dispute over a contract, lease or ownership. You can read more about property disputes at https://www.bansallawyers.com.au/property-lawyers-melbourne/property-dispute-lawyer-melbourne. We review the documents and explain your options, which may include negotiation, mediation or a tribunal or court. Property matters often have strict deadlines, so don't wait too long to ask.",
+      "Yes. We can advise on a dispute over a contract, lease or ownership by reviewing the documents and explaining your options, which may include negotiation, mediation or a tribunal or court. Property matters often have strict deadlines, so don't wait too long to ask.",
   },
 ];

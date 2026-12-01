@@ -4,6 +4,7 @@ import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimon
 import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
 import { ImageTextSection } from "@/components/sections/ImageTextSection";
 import { StructuredData } from "@/components/seo";
+import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import {
   Breadcrumbs,
   ButtonLink,
@@ -26,7 +27,7 @@ import {
   INDIAN_LAWYERS_GEELONG_PAGE_DESCRIPTION,
   INDIAN_LAWYERS_GEELONG_PAGE_TITLE,
 } from "@/lib/schema";
-import { businessDetails, officeHoursDescription } from "@/lib/site";
+import { businessDetails } from "@/lib/site";
 import type { ProcessItem } from "@/types/content";
 
 const proseLead = {
@@ -344,7 +345,7 @@ export default function IndianLawyersGeelongPage() {
         </Section>
 
         <Section tone="warm" id="how-to-choose">
-          <div className="contact-intro-grid">
+          <div className="contact-intro-grid geelong-how-to-choose-grid">
             <div className="contact-intro-main">
               <h2>How to Choose the Best Indian Lawyer in Geelong</h2>
               <p style={proseLead}>
@@ -407,6 +408,19 @@ export default function IndianLawyersGeelongPage() {
           </div>
         </Section>
 
+        <section
+          className="client-testimonials-section client-testimonials-section--corner-badge"
+          id="client-reviews"
+        >
+          <Container>
+            <header className="client-testimonials-section__header">
+              <h2>What Our Clients Say About Us</h2>
+            </header>
+            <ClientTestimonialsCarousel items={indianLawyersMelbourneTestimonials} />
+            <GoogleReviewSummaryBadge />
+          </Container>
+        </section>
+
         <Section tone="warm" id="consultation">
           <SectionHeader
             title="How to Arrange a Legal Consultation in Geelong"
@@ -427,69 +441,17 @@ export default function IndianLawyersGeelongPage() {
                   <Link href="/about/ajay-bansal/">Ajay Bansal</Link> is the founder, Director and Principal Lawyer of
                   Bansal Lawyers. He has seven years of experience, and he advises on family, criminal, civil, commercial
                   and property matters. He appears in Victorian and federal courts and acts for clients across Australia,
-                  including Geelong.
+                  not only in Melbourne.
                 </p>
                 <p>
                   Ajay speaks English, Hindi and Punjabi, and consults in person at the Melbourne CBD office or by phone
-                  and video. He aims to help clients make informed decisions without ambiguity or delay — explaining the
-                  legal position clearly before asking you to choose a path.
+                  and video. In his own words, he aims to help clients make informed decisions without ambiguity or delay.
+                  In practice, that means explaining the legal position clearly before asking you to choose a path.
                 </p>
               </>
             }
             action={{ label: "View Ajay's profile", href: "/about/ajay-bansal/" }}
           />
-        </Section>
-
-        <section
-          className="client-testimonials-section client-testimonials-section--corner-badge"
-          id="client-reviews"
-        >
-          <Container>
-            <header className="client-testimonials-section__header">
-              <h2>What Our Clients Say About Us</h2>
-            </header>
-            <ClientTestimonialsCarousel items={indianLawyersMelbourneTestimonials} />
-            <GoogleReviewSummaryBadge />
-          </Container>
-        </section>
-
-        <Section tone="warm" id="geelong-map">
-          <Container>
-          <div className="location-grid">
-            <div>
-              <span className="eyebrow">Serving Geelong</span>
-              <h2>Consultations for Geelong Clients</h2>
-              <p style={{ fontSize: "1.05rem", lineHeight: "1.7", color: "var(--ink)" }}>
-                We assist clients across Geelong and surrounding areas by phone, secure video and in-person meetings at
-                our Collins Street office in the Melbourne CBD.
-              </p>
-              <address style={{ fontStyle: "normal", margin: "1.5rem 0", color: "var(--navy-950)", fontWeight: 600 }}>
-                Level 8, 278 Collins Street,
-                <br />
-                Melbourne VIC 3000
-              </address>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-                <ButtonLink href="/contact" variant="primary">
-                  Book a Consultation
-                </ButtonLink>
-                <ButtonLink
-                  href="https://www.google.com/maps/dir/?api=1&destination=Geelong+VIC+3220"
-                  variant="secondary"
-                >
-                  Directions to Geelong
-                </ButtonLink>
-              </div>
-            </div>
-            <div className="office-map-frame" aria-label="Map of Geelong Victoria">
-              <iframe
-                title="Geelong Victoria map"
-                src="https://maps.google.com/maps?q=Geelong,+VIC+3220&t=&z=11&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </div>
-          </Container>
         </Section>
 
         <Section tone="white" id="faqs">
@@ -506,27 +468,16 @@ export default function IndianLawyersGeelongPage() {
 
       <CtaSection
         id="speak-with-us"
-        title="Book a Consultation with Bansal Lawyers"
+        title="Speak With Indian Lawyers Serving Geelong"
         text={
-          <>
-            <p>
-              If something is weighing on you, a conversation is a good first step. Call us on{" "}
-              <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
-              <Link href="/contact/">get in touch through the website</Link>. We assist with family, divorce, criminal,
-              civil, commercial and property matters, with advice in English, Hindi and Punjabi. We&apos;ll listen first
-              and explain your options plainly.
-            </p>
-            <p style={{ marginTop: "1rem" }}>
-              <strong>Office:</strong> {businessDetails.address}
-              <br />
-              <strong>Phone:</strong>{" "}
-              <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a>
-              <br />
-              <strong>Mobile:</strong> <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>
-              <br />
-              <strong>Hours:</strong> {officeHoursDescription} Melbourne time
-            </p>
-          </>
+          <p>
+            If something is weighing on you, a conversation is a good first step. Call Bansal Lawyers on{" "}
+            <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
+            <Link href="/contact/">get in touch through the website</Link>. We assist with family, divorce, criminal,
+            civil, commercial and property matters, with advice in English, Hindi and Punjabi. Whether you&apos;re
+            looking for <strong>Indian lawyers in Geelong</strong> for a separation, a charge or a business dispute,
+            we&apos;ll listen first and explain your options plainly.
+          </p>
         }
         action={{ label: "Book a Consultation", href: "/contact" }}
         secondaryAction={{ label: `Call ${businessDetails.nationalLine}`, href: businessDetails.nationalLineTel }}
@@ -538,6 +489,40 @@ export default function IndianLawyersGeelongPage() {
           "Family, criminal, civil, commercial and property law",
         ]}
       />
+
+      <Section tone="warm" id="office">
+        <Container>
+          <div className="location-grid">
+            <div>
+              <span className="eyebrow">Collins Street</span>
+              <h2>Our Melbourne Office</h2>
+              <p style={{ fontSize: "1.05rem", lineHeight: "1.7", color: "var(--ink)" }}>
+                The office is at Level 8, 278 Collins Street, Melbourne VIC 3000, between Swanston and Elizabeth Streets.
+                Trams on Collins Street stop nearby.
+              </p>
+              <p style={{ color: "var(--ink-secondary)", lineHeight: "1.7", marginTop: "1rem" }}>
+                Most Geelong clients start by phone or secure video. When you&apos;d like to meet in person, book a
+                consultation at our CBD office for family, divorce, criminal, civil, commercial or property matters.
+              </p>
+              <address style={{ fontStyle: "normal", margin: "1.5rem 0", color: "var(--navy-950)", fontWeight: 600 }}>
+                {businessDetails.address}
+              </address>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <ButtonLink href="/contact" variant="primary">
+                  Book a Consultation
+                </ButtonLink>
+                <ButtonLink
+                  href="https://www.google.com/maps/dir/?api=1&destination=Level+8,+278+Collins+Street+Melbourne+VIC+3000"
+                  variant="secondary"
+                >
+                  Get Directions
+                </ButtonLink>
+              </div>
+            </div>
+            <OfficeMapEmbed />
+          </div>
+        </Container>
+      </Section>
     </div>
   );
 }

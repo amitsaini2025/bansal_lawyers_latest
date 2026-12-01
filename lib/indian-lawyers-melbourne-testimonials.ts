@@ -1,7 +1,9 @@
 import type { AjayClientTestimonial } from "@/lib/ajay-client-testimonials";
 
-/** Client reviews shown on the Indian lawyers Melbourne landing page. */
-export const indianLawyersMelbourneTestimonials: AjayClientTestimonial[] = [
+const isBansalImmigrationReview = (text: string) => /bansal immigration/i.test(text);
+
+/** Client reviews shown on the Indian lawyers Melbourne and Geelong landing pages. */
+const indianLawyersMelbourneTestimonialsAll: AjayClientTestimonial[] = [
   {
     author: "Arshdeep Singh",
     relativeTime: "Google review",
@@ -11,11 +13,6 @@ export const indianLawyersMelbourneTestimonials: AjayClientTestimonial[] = [
     author: "Kaur Harpreet",
     relativeTime: "Google review",
     text: "I highly recommend Bansal Lawyers. They helped me successfully win my ART case and supported me throughout the entire process. A special thank you to Ajay Sir, Khushi Mam, and Kabir Sir for their dedication, and guidance. They were always available to answer my questions and kept me informed every step of the way. Their hard work and expertise made a stressful situation much easier to manage. I am truly grateful for their support and would highly recommend their services to anyone needing immigration assistance. ❤️ 🫶",
-  },
-  {
-    author: "kajal sidhu",
-    relativeTime: "Google review",
-    text: "I had a wonderful experience with Bansal Immigration and their amazing team. I'm truly grateful for the support and guidance they provided throughout my journey to achieving my ART. The entire process was handled with professionalism, transparency, and genuine care. A big thank you to the lovely team for their dedication and hard work. I highly recommend Bansal Immigration to anyone looking for reliable and trustworthy.",
   },
   {
     author: "Rishpal singh Gill",
@@ -53,3 +50,7 @@ export const indianLawyersMelbourneTestimonials: AjayClientTestimonial[] = [
     text: "I felt confident with Bansal Lawyers from the start. They handled my case efficiently and kept me informed at every stage. Their commitment to achieving the best results is evident in their work.",
   },
 ];
+
+export const indianLawyersMelbourneTestimonials = indianLawyersMelbourneTestimonialsAll.filter(
+  (review) => !isBansalImmigrationReview(review.text),
+);
