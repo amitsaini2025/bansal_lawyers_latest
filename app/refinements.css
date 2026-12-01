@@ -550,6 +550,11 @@ html { scroll-padding-top: 8.5rem; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.indian-lawyers-geelong-page .trust-bar--geelong-hub .trust-bar__label {
+  font-size: clamp(0.82rem, 1.1vw, 0.92rem);
+  line-height: 1.35;
+}
+
 .indian-lawyers-geelong-page .geelong-how-to-choose-grid {
   align-items: center;
 }

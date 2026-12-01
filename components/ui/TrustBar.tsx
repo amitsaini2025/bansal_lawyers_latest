@@ -1,5 +1,57 @@
 import { Container } from "@/components/layout/Container";
 
+export type TrustBarPresetIcon = "languages" | "practice-areas" | "phone-video";
+
+export type TrustBarItem =
+  | string
+  | {
+      label: string;
+      icon: TrustBarPresetIcon;
+    };
+
+function TrustBarPresetSvg({ icon }: { icon: TrustBarPresetIcon }) {
+  const svgProps = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  };
+
+  if (icon === "languages") {
+    return (
+      <svg {...svgProps}>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M2 12h20" />
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+      </svg>
+    );
+  }
+
+  if (icon === "practice-areas") {
+    return (
+      <svg {...svgProps}>
+        <path d="M12 3v18" />
+        <path d="M3 7h18" />
+        <path d="M6 7l-3 6h6l-3-6z" />
+        <path d="M18 7l-3 6h6l-3-6z" />
+        <path d="M7 21h10" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg {...svgProps}>
+      <path d="M23 7l-7 5 7 5V7z" />
+      <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+    </svg>
+  );
+}
+
 function getTrustIcon(text: string) {
   const lower = text.toLowerCase();
 
@@ -201,21 +253,47 @@ function getTrustIcon(text: string) {
   );
 }
 
-export function TrustBar({ items }: { items: string[] }) {
+function resolveTrustBarItem(item: TrustBarItem, index: number) {
+  if (typeof item === "string") {
+    return { key: `${item}-${index}`, label: item, icon: getTrustIcon(item) };
+  }
+
+  return {
+    key: `${item.label}-${index}`,
+    label: item.label,
+    icon: <TrustBarPresetSvg icon={item.icon} />,
+  };
+}
+
+export function TrustBar({
+  items,
+  className = "",
+}: {
+  items: TrustBarItem[];
+  className?: string;
+}) {
   const columnCount = Math.max(1, Math.min(items.length, 4));
 
   return (
-    <aside className="trust-bar" aria-label="Trust indicators" data-item-count={columnCount}>
+    <aside
+      className={`trust-bar ${className}`.trim()}
+      aria-label="Trust indicators"
+      data-item-count={columnCount}
+    >
       <Container>
         <ul>
-          {items.map((item, index) => (
-            <li key={`${item}-${index}`}>
-              <span className="trust-bar__icon-badge" aria-hidden="true">
-                {getTrustIcon(item)}
-              </span>
-              <span className="trust-bar__label">{item}</span>
-            </li>
-          ))}
+          {items.map((item, index) => {
+            const resolved = resolveTrustBarItem(item, index);
+
+            return (
+              <li key={resolved.key}>
+                <span className="trust-bar__icon-badge" aria-hidden="true">
+                  {resolved.icon}
+                </span>
+                <span className="trust-bar__label">{resolved.label}</span>
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </aside>

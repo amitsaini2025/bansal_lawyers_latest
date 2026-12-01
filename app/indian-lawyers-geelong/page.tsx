@@ -129,10 +129,20 @@ export default function IndianLawyersGeelongPage() {
       />
 
       <TrustBar
+        className="trust-bar--geelong-hub"
         items={[
-          "English, Hindi and Punjabi",
-          "Family, Criminal, Civil, Commercial & Property Law",
-          "Phone and video from Geelong",
+          {
+            label: "English, Hindi and Punjabi Speaking Legal Help",
+            icon: "languages",
+          },
+          {
+            label: "Family, Criminal, Civil, Commercial & Property Law",
+            icon: "practice-areas",
+          },
+          {
+            label: "Phone and video from Geelong",
+            icon: "phone-video",
+          },
         ]}
       />
 
