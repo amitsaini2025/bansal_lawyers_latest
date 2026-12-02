@@ -63,6 +63,13 @@ const nextConfig = {
     ];
   },
   async redirects() {
+    // 308 keeps the method and body. A 301 would turn an admin POST into a GET.
+    const apexHost = {
+      source: "/:path*",
+      has: [{ type: "host", value: "bansallawyers.com.au" }],
+      destination: "https://www.bansallawyers.com.au/:path*",
+      permanent: true,
+    };
     const manual = [
       {
         source: "/recent-cases",
@@ -402,7 +409,7 @@ const nextConfig = {
       },
     ];
     const taken = new Set([...reservedRootPaths(), ...manual.map((rule) => rule.source)]);
-    return [...manual, ...legacyBlogRedirects(taken)];
+    return [apexHost, ...manual, ...legacyBlogRedirects(taken)];
   },
 };
 
