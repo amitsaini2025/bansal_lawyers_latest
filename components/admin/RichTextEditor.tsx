@@ -5,6 +5,7 @@ import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
 import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table";
 import { TextAlign } from "@tiptap/extension-text-align";
+import { encodeEditorBody } from "@/lib/blog/editor-body";
 import { cleanEditorHtml, prepareEditorHtml } from "@/lib/blog/html";
 
 const BLOCKS: { value: string; label: string }[] = [
@@ -31,6 +32,7 @@ function clamp(value: number, min: number, max: number): number {
 export function RichTextEditor({ initialHtml }: { initialHtml: string }) {
   const seed = useRef(prepareEditorHtml(initialHtml) || "<p></p>");
   const fieldRef = useRef<HTMLTextAreaElement>(null);
+  const bodyRef = useRef<HTMLInputElement>(null);
   const modeRef = useRef<"visual" | "html">("visual");
   const [mode, setMode] = useState<"visual" | "html">("visual");
   const [linkOpen, setLinkOpen] = useState(false);
@@ -40,6 +42,10 @@ export function RichTextEditor({ initialHtml }: { initialHtml: string }) {
   const [tableRows, setTableRows] = useState(3);
   const [tableCols, setTableCols] = useState(3);
   const [tableMessage, setTableMessage] = useState("");
+
+  function storeBody(html: string) {
+    if (bodyRef.current) bodyRef.current.value = encodeEditorBody(html);
+  }
 
   const editor = useEditor({
     immediatelyRender: false,
@@ -73,7 +79,9 @@ export function RichTextEditor({ initialHtml }: { initialHtml: string }) {
     },
     onUpdate: ({ editor: current }) => {
       if (modeRef.current !== "visual" || !fieldRef.current) return;
-      fieldRef.current.value = cleanEditorHtml(current.getHTML());
+      const cleaned = cleanEditorHtml(current.getHTML());
+      fieldRef.current.value = cleaned;
+      storeBody(cleaned);
     },
   });
 
@@ -109,7 +117,9 @@ export function RichTextEditor({ initialHtml }: { initialHtml: string }) {
       const field = fieldRef.current;
       if (!field) return;
       const raw = modeRef.current === "html" ? field.value : editor?.getHTML() ?? field.value;
-      field.value = cleanEditorHtml(raw);
+      const cleaned = cleanEditorHtml(raw);
+      field.value = cleaned;
+      storeBody(cleaned);
     };
     form.addEventListener("submit", onSubmit);
     return () => form.removeEventListener("submit", onSubmit);
@@ -326,14 +336,17 @@ export function RichTextEditor({ initialHtml }: { initialHtml: string }) {
         </div>
       ) : null}
       <EditorContent editor={editor} className="rte__surface" hidden={mode !== "visual"} />
+      <input ref={bodyRef} type="hidden" name="body" defaultValue={encodeEditorBody(seed.current)} />
       <textarea
         ref={fieldRef}
-        name="body"
         className="rte__source"
         aria-label="Content HTML"
         hidden={mode !== "html"}
         defaultValue={seed.current}
         spellCheck={mode === "html"}
+        onChange={(event) => {
+          if (modeRef.current === "html") storeBody(cleanEditorHtml(event.target.value));
+        }}
       />
       <p className="rte__hint">
         Used for both blog posts and success stories. Headings, lists, tables, bold, italic, underline, strike,

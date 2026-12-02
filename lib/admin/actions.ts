@@ -27,6 +27,7 @@ import {
 } from "@/lib/admin/data";
 import { AdminDatabaseError } from "@/lib/admin/db";
 import { APPOINTMENT_STATUSES, CONTACT_STATUSES, positiveId, slugify } from "@/lib/admin/labels";
+import { decodeEditorBody } from "@/lib/blog/editor-body";
 import { cleanEditorHtml } from "@/lib/blog/html";
 import { BlogPhotoError, deleteBlogUploads, storeBlogPhoto } from "@/lib/blog/photo";
 import { DEFAULT_BLOG_IMAGE } from "@/lib/blog/store";
@@ -352,7 +353,13 @@ export async function saveContentAction(formData: FormData) {
   };
   if (formData.has("short_description")) values.short_description = text(formData, "short_description", 255);
   if (formData.has("body")) {
-    const html = cleanEditorHtml(text(formData, "body", 500_000));
+    let html = "";
+    try {
+      html = cleanEditorHtml(decodeEditorBody(String(formData.get("body") ?? "")).slice(0, 500_000));
+    } catch (error) {
+      if (isNextRedirect(error)) throw error;
+      bounce(id ? `${list}/${id}` : `${list}/new`, "That change could not be saved.");
+    }
     values.description = html;
     values.content = html;
   }
