@@ -66,7 +66,8 @@
   color: #fff;
 }
 
-.admin-side form {
+.admin-side form,
+.admin-logout {
   margin-top: auto;
   padding: 1rem 1.25rem 0;
 }
@@ -145,11 +146,14 @@
   display: inline-block;
 }
 
-.admin-side button {
+.admin-side button,
+.admin-logout a {
   width: 100%;
   background: #fef2f2;
   color: #b91c1c;
   border: 1px solid #fecaca;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .admin-button--danger {

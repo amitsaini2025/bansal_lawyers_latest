@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { StaffRole } from "@/lib/admin/access";
-import { logoutAction } from "@/lib/admin/actions";
 
 const links = [
   { href: "/admin/dashboard", label: "Dashboard", writer: false },
@@ -39,9 +38,11 @@ export function AdminShell({ name, role, children }: { name: string; role: Staff
             );
           })}
         </nav>
-        <form action={logoutAction}>
-          <button type="submit">Log out</button>
-        </form>
+        <div className="admin-logout">
+          <a className="admin-link-button" href="/admin/logout">
+            Log out
+          </a>
+        </div>
         <p className="admin-user">{name}</p>
       </aside>
       <div className="admin-main">
