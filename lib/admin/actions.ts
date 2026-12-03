@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { homeForRole, writerMayManage } from "@/lib/admin/access";
-import { beginLoginCode, clearLoginCode, currentLoginCode, endAdminSession, findActiveStaff, findStaffForLogin, requireAdmin, requireFullAdmin, startAdminSession } from "@/lib/admin/auth";
+import { beginLoginCode, clearLoginCode, currentLoginCode, endAdminSession, findActiveStaff, findStaffForLogin, requireAdmin, requireFullAdmin, startAdminSession, storeStaffLoginCode } from "@/lib/admin/auth";
 import {
   ADMIN_OTP_MAX_ATTEMPTS,
   ADMIN_OTP_SECONDS,
@@ -111,6 +111,7 @@ export async function sendLoginCodeAction(formData: FormData) {
       await clearLoginCode();
       bounce("/admin/login", "The sign-in code could not be sent. Try again in a moment.");
     }
+    await storeStaffLoginCode(staff.id, code);
     noteLoginCodeSent(email);
   } catch (error) {
     if (isNextRedirect(error)) throw error;
