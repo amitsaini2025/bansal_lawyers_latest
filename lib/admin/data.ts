@@ -143,12 +143,33 @@ export async function listBlocks() {
   return { error: null as string | null, rows };
 }
 
-export async function addBlock(date: string, fullDay: boolean, start: string, end: string) {
+/** Inclusive YYYY-MM-DD list from start through end (UTC calendar days). */
+export function datesInclusive(startIso: string, endIso: string): string[] {
+  const dates: string[] = [];
+  let cursor = startIso;
+  while (cursor <= endIso) {
+    dates.push(cursor);
+    const [year, month, day] = cursor.split("-").map(Number);
+    cursor = new Date(Date.UTC(year, month - 1, day + 1)).toISOString().slice(0, 10);
+  }
+  return dates;
+}
+
+/**
+ * Blocks one or more calendar days. Same row shape as before so the public
+ * booking calendar keeps reading `book_service_disable_slots` unchanged.
+ */
+export async function addBlock(dates: string[], fullDay: boolean, start: string, end: string) {
+  if (dates.length === 0) return;
+  const slots = fullDay ? "" : `${start}-${end}`;
+  const blockAll = fullDay ? 1 : 0;
+  const placeholders = dates.map(() => "(1, ?, ?, ?, NOW(), NOW())").join(", ");
+  const params = dates.flatMap((date) => [date, slots, blockAll]);
   await adminExecute(
     `INSERT INTO book_service_disable_slots
        (book_service_slot_per_person_id, disabledates, slots, block_all, created_at, updated_at)
-     VALUES (1, ?, ?, ?, NOW(), NOW())`,
-    [date, fullDay ? "" : `${start}-${end}`, fullDay ? 1 : 0]
+     VALUES ${placeholders}`,
+    params
   );
 }
 

@@ -17,12 +17,19 @@ export default async function BookingBlocksPage({
   return (
     <>
       <h1>Block time slots</h1>
-      <p className="admin-lead">Blocked times are hidden from the public booking calendar. Removing a block makes that time available again.</p>
+      <p className="admin-lead">
+        Blocked times are hidden from the public booking calendar. Use one date for a single day, or set an end date to
+        block a range (one row per day). Removing a block makes that time available again.
+      </p>
       <Flash notice={messageOf(query.notice)} error={messageOf(query.error) || blocks.error || undefined} />
       <form action={createBlockAction} className="admin-filters">
         <label>
-          Date
+          Start date
           <input name="date" type="date" required />
+        </label>
+        <label>
+          End date (optional)
+          <input name="end_date" type="date" />
         </label>
         <label>
           Start

@@ -14,6 +14,7 @@ import {
 } from "@/lib/admin/otp";
 import {
   addBlock,
+  datesInclusive,
   deleteBlock,
   deleteContact,
   deleteRecord,
@@ -180,20 +181,34 @@ export async function updateAppointmentStatusAction(formData: FormData) {
 export async function createBlockAction(formData: FormData) {
   await requireFullAdmin();
   const date = text(formData, "date", 10);
+  const endDateRaw = text(formData, "end_date", 10);
+  const endDate = endDateRaw || date;
   const fullDay = formData.get("full_day") === "1";
   const start = text(formData, "start_time", 5);
   const end = text(formData, "end_time", 5);
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/;
   const clock = /^([01]\d|2[0-3]):[0-5]\d$/;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) bounce("/admin/booking-blocks", "Choose a valid date.");
+  if (!isoDate.test(date)) bounce("/admin/booking-blocks", "Choose a valid start date.");
+  if (!isoDate.test(endDate)) bounce("/admin/booking-blocks", "Choose a valid end date.");
+  if (endDate < date) bounce("/admin/booking-blocks", "End date must be on or after the start date.");
   if (!fullDay && (!clock.test(start) || !clock.test(end) || start >= end)) {
     bounce("/admin/booking-blocks", "Enter a start time that is earlier than the end time, or block the full day.");
   }
+
+  const dates = datesInclusive(date, endDate);
+  if (dates.length > 40) {
+    bounce("/admin/booking-blocks", "Please block at most 40 days at a time.");
+  }
+
   try {
-    await addBlock(date, fullDay, start, end);
+    await addBlock(dates, fullDay, start, end);
   } catch (error) {
     failure(error, "/admin/booking-blocks");
   }
-  done("/admin/booking-blocks", "Time slot blocked.");
+  done(
+    "/admin/booking-blocks",
+    dates.length === 1 ? "Time slot blocked." : `${dates.length} days blocked.`
+  );
 }
 
 export async function deleteBlockAction(formData: FormData) {
