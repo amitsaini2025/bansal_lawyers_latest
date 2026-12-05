@@ -6,6 +6,20 @@ export interface BlogArticle extends BlogArticleItem {
 
 export const blogArticles: BlogArticle[] = [
   {
+    id: "how-to-resolve-a-civil-dispute-in-victoria",
+    title: "How to Resolve a Civil Dispute in Victoria: Legal Options and Steps",
+    eyebrow: "Civil Law",
+    category: "Civil & Estate Law",
+    description:
+      "Learn how to resolve a civil dispute in Victoria: assess your claim, send a letter of demand, negotiate, mediate, then go to VCAT or court if needed.",
+    href: "/blog/how-to-resolve-a-civil-dispute-in-victoria",
+    imageSrc: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg",
+    imageAlt: "How to resolve a civil dispute in Victoria — Bansal Lawyers",
+    publishedDate: "Dec 02, 2026",
+    readTime: "14 min read",
+    wordCount: 3600,
+  },
+  {
     id: "bail-in-victoria-bail-application-guide",
     title: "Bail in Victoria: How a Bail Application Works After the Recent Reforms",
     eyebrow: "Criminal Law",

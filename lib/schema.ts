@@ -1482,6 +1482,15 @@ export function createPropertyContractReviewVictoriaBlogGraphSchema(
 
 const BAIL_IN_VICTORIA_BLOG_PATH = "/blog/bail-in-victoria-bail-application-guide";
 
+export const HOW_TO_RESOLVE_A_CIVIL_DISPUTE_IN_VICTORIA_BLOG_PATH =
+  "/blog/how-to-resolve-a-civil-dispute-in-victoria";
+
+export const HOW_TO_RESOLVE_A_CIVIL_DISPUTE_IN_VICTORIA_BLOG_TITLE =
+  "How to Resolve a Civil Dispute in Victoria: Steps & Options";
+
+export const HOW_TO_RESOLVE_A_CIVIL_DISPUTE_IN_VICTORIA_BLOG_DESCRIPTION =
+  "Learn how to resolve a civil dispute in Victoria: assess your claim, send a letter of demand, negotiate, mediate, then go to VCAT or court if needed.";
+
 /** Bail in Victoria blog JSON-LD @graph: BlogPosting, BreadcrumbList, FAQPage. */
 export function createBailInVictoriaBlogGraphSchema(faqs: FaqItem[]) {
   const pageUrl = `${siteUrl}${BAIL_IN_VICTORIA_BLOG_PATH}`;
@@ -1546,6 +1555,93 @@ export function createBailInVictoriaBlogGraphSchema(faqs: FaqItem[]) {
             "@type": "ListItem",
             position: 3,
             name: "Bail in Victoria: How a Bail Application Works After the Recent Reforms",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: typeof item.answer === "string" ? item.answer : "",
+          },
+        })),
+      },
+    ],
+  };
+}
+
+/** How to resolve a civil dispute in Victoria blog JSON-LD @graph: BlogPosting, BreadcrumbList, FAQPage. */
+export function createHowToResolveACivilDisputeInVictoriaBlogGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}${HOW_TO_RESOLVE_A_CIVIL_DISPUTE_IN_VICTORIA_BLOG_PATH}`;
+  const blogIndexUrl = `${siteUrl}/blog/`;
+  const imageUrl = `${siteUrl}/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${pageUrl}#blogposting`,
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": pageUrl,
+        },
+        headline: "How to Resolve a Civil Dispute in Victoria: Legal Options and Steps",
+        description: HOW_TO_RESOLVE_A_CIVIL_DISPUTE_IN_VICTORIA_BLOG_DESCRIPTION,
+        inLanguage: "en-AU",
+        articleSection: "Civil Law",
+        keywords: [
+          "civil dispute Victoria",
+          "resolve a civil dispute",
+          "civil dispute lawyer Melbourne",
+          "letter of demand Victoria",
+          "civil mediation Victoria",
+          "civil litigation Victoria",
+          "VCAT civil dispute",
+        ],
+        image: {
+          "@type": "ImageObject",
+          url: imageUrl,
+        },
+        author: {
+          "@type": "Organization",
+          name: businessDetails.name,
+          url: homeUrl,
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": organizationId,
+          name: businessDetails.name,
+          url: homeUrl,
+        },
+        datePublished: "2026-12-02",
+        dateModified: "2026-12-02",
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Blog",
+            item: blogIndexUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "How to Resolve a Civil Dispute in Victoria: Legal Options and Steps",
             item: pageUrl,
           },
         ],
