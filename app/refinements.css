@@ -741,6 +741,10 @@ html { scroll-padding-top: 8.5rem; }
   margin-bottom: clamp(1.35rem, 3vw, 1.85rem);
 }
 
+.shepparton-courts-path__header--compact {
+  margin-bottom: clamp(1rem, 2vw, 1.35rem);
+}
+
 .shepparton-courts-path__header h3 {
   margin: 0 0 0.65rem;
   font-size: clamp(1.22rem, 2vw, 1.45rem);

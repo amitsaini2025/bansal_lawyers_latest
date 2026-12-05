@@ -50,7 +50,7 @@ const sheppartonCourtVenues = [
     eyebrow: "Most local matters",
     title: "Shepparton Magistrates' Court",
     description:
-      "Hears criminal charges, bail applications, traffic offences, civil money claims up to $100,000, and family violence and personal safety intervention orders. Includes a specialist family violence court division.",
+      "The Shepparton Magistrates' Court hears criminal charges, bail applications, traffic offences, civil money claims up to $100,000, and family violence and personal safety intervention orders. The court has a specialist family violence court division.",
   },
   {
     eyebrow: "Appeals & serious crime",
@@ -65,9 +65,9 @@ const sheppartonCourtVenues = [
   },
   {
     eyebrow: "Family & divorce",
-    title: "Federal Circuit and Family Court",
+    title: "Federal Circuit and Family Court of Australia",
     description:
-      "Deals with divorce, parenting and property. Sits in Shepparton on a visiting basis only; applications must be lodged online.",
+      "Deals with divorce, parenting and property. It sits in Shepparton on a visiting basis only, and applications must be lodged online.",
   },
 ] as const;
 
@@ -86,11 +86,11 @@ const indiaAustraliaSituations: {
     eyebrow: "Overseas divorce",
     title: "You already divorced in India",
     description:
-      "Australia recognises an overseas divorce in some situations, but not automatically. Check before you assume you're free to remarry or that property is settled.",
+      "Australia recognises an overseas divorce in some situations, but not automatically, so check before you assume you're free to remarry or that property is settled.",
   },
   {
     eyebrow: "Property overseas",
-    title: "You own assets in India",
+    title: "You own land, a flat or a business interest in India",
     description:
       "An Australian court can take overseas assets into account in a property settlement, but an Australian order doesn't automatically change title records in India.",
   },
@@ -111,21 +111,22 @@ const indiaAustraliaSituations: {
 
 const civilDisputeSteps: ProcessItem[] = [
   {
-    title: "Gather evidence",
-    description: "Contracts, invoices, bank records and any messages or emails about the dispute.",
+    title: "Gather your records",
+    description: "Gather the contract, invoices, bank records and messages.",
   },
   {
     title: "Letter of demand",
-    description: "Set out what is owed or what you want, the legal basis and a clear deadline to respond.",
+    description: "Send a letter of demand stating what is owed and by when.",
   },
   {
     title: "Negotiation or mediation",
     description:
-      "Courts expect parties to try to resolve disputes without a hearing where it's reasonable, under the Civil Procedure Act 2010.",
+      "Try negotiation or mediation. Victorian courts expect parties to make reasonable efforts to resolve a dispute, and the Civil Procedure Act 2010 requires parties to use reasonable endeavours to resolve it once proceedings start.",
   },
   {
     title: "Magistrates' Court or VCAT",
-    description: "If the matter is still unresolved, the next step is usually a formal claim in court or at VCAT.",
+    description:
+      "If it isn't resolved, start a claim in the Magistrates' Court or VCAT, depending on the amount and type of dispute.",
   },
 ];
 
@@ -380,12 +381,8 @@ export default function IndianLawyersSheppartonPage() {
             ))}
           </div>
           <div className="shepparton-courts-path">
-            <div className="shepparton-courts-path__header">
-              <h3>Civil disputes tend to follow a similar path</h3>
-              <p>
-                Many debt and contract matters move through the same stages before anyone files in the Magistrates&apos;
-                Court or VCAT.
-              </p>
+            <div className="shepparton-courts-path__header shepparton-courts-path__header--compact">
+              <h3>Civil disputes tend to follow a similar path:</h3>
             </div>
             <ProcessSteps items={civilDisputeSteps} columns={4} />
           </div>
