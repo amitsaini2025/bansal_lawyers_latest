@@ -310,6 +310,143 @@ export function createIndianLawyersGeelongPageGraphSchema(faqs: FaqItem[]) {
   };
 }
 
+export const INDIAN_LAWYERS_SHEPPARTON_PAGE_TITLE =
+  "Indian Lawyers in Shepparton: Family, Criminal, Civil & Commercial Law";
+export const INDIAN_LAWYERS_SHEPPARTON_PAGE_DESCRIPTION =
+  "Looking for Indian lawyers in Shepparton? Bansal Lawyers assists with family, divorce, criminal, civil, commercial and property law matters. Contact our team.";
+
+const INDIAN_LAWYERS_SHEPPARTON_SERVICE_DESCRIPTION =
+  "Bansal Lawyers provides legal assistance to individuals, Indian families and business owners in Shepparton across family, divorce, criminal, civil, commercial, property and immigration law matters. Consultations are available by phone and video, with legal communication in English, Hindi and Punjabi, subject to availability.";
+
+/** Indian lawyers Shepparton page JSON-LD @graph per content brief. */
+export function createIndianLawyersSheppartonPageGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}/indian-lawyers-shepparton`;
+  const pageId = `${pageUrl}#webpage`;
+  const serviceId = `${pageUrl}#service`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+  const ajayProfileUrl = `${siteUrl}/about/ajay-bansal`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": legalServiceId,
+        name: businessDetails.name,
+        url: homeUrl,
+        telephone: ["+61 1300 226 725", "+61 422 905 860"],
+        email: businessDetails.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: businessDetails.streetAddress,
+          addressLocality: businessDetails.addressLocality,
+          addressRegion: businessDetails.addressRegion,
+          postalCode: businessDetails.postalCode,
+          addressCountry: businessDetails.addressCountry,
+        },
+        areaServed: {
+          "@type": "City",
+          name: "Shepparton",
+          containedInPlace: {
+            "@type": "State",
+            name: "Victoria",
+          },
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+61 1300 226 725",
+          email: businessDetails.email,
+          contactType: "Legal enquiries",
+          availableLanguage: ["English", "Hindi", "Punjabi"],
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:30",
+          closes: "18:00",
+        },
+        employee: {
+          "@type": "Person",
+          name: "Ajay Bansal",
+          jobTitle: "Director and Principal Lawyer",
+          url: ajayProfileUrl,
+        },
+      },
+      {
+        "@type": "Service",
+        "@id": serviceId,
+        name: "Legal Services for Indian Clients in Shepparton",
+        serviceType: [
+          "Family Law",
+          "Divorce Law",
+          "Criminal Law",
+          "Civil Law",
+          "Commercial Law",
+          "Property Law",
+          "Immigration Law",
+          "Wills and Estates",
+        ],
+        description: INDIAN_LAWYERS_SHEPPARTON_SERVICE_DESCRIPTION,
+        provider: { "@id": legalServiceId },
+        areaServed: {
+          "@type": "City",
+          name: "Shepparton",
+          containedInPlace: {
+            "@type": "State",
+            name: "Victoria",
+          },
+        },
+      },
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_SHEPPARTON_PAGE_TITLE,
+        description: INDIAN_LAWYERS_SHEPPARTON_PAGE_DESCRIPTION,
+        inLanguage: "en-AU",
+        about: { "@id": serviceId },
+        mainEntity: { "@id": serviceId },
+        publisher: { "@id": legalServiceId },
+        breadcrumb: { "@id": breadcrumbId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Indian Lawyers in Shepparton",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: pageUrl,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              item.answerText ??
+              (typeof item.answer === "string" ? item.answer : ""),
+          },
+        })),
+      },
+    ],
+  };
+}
+
 /** Indian lawyers Melbourne page JSON-LD @graph: WebPage, CreativeWork, FAQPage. */
 export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
   const pageUrl = `${siteUrl}/indian-lawyers-melbourne`;
@@ -451,6 +588,84 @@ export function createCriminalLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
               (typeof item.answer === "string" ? item.answer : ""),
           },
         })),
+      },
+    ],
+  };
+}
+
+export const CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_TITLE =
+  "Criminal Defence Lawyer Melbourne CBD | Police & Court Help";
+export const CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_DESCRIPTION =
+  "Facing criminal charges in Victoria? Get clear advice on police interviews, bail and court from Bansal Lawyers, Collins Street. Book a consultation.";
+
+const CRIMINAL_DEFENCE_LAWYER_MELBOURNE_SERVICE_DESCRIPTION =
+  "Bansal Lawyers provides criminal defence legal advice and representation in Melbourne CBD, assisting with police interviews, bail applications, charge sheets, Magistrates' Court representation, traffic and assault charges, and related criminal proceedings across Victoria.";
+
+/** Criminal defence lawyer Melbourne service page JSON-LD @graph. */
+export function createCriminalDefenceLawyerMelbournePageGraphSchema() {
+  const pageUrl = `${siteUrl}/criminal-lawyers-melbourne/criminal-defence-lawyer-melbourne`;
+  const pageId = `${pageUrl}#webpage`;
+  const serviceId = `${pageUrl}#service`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_TITLE,
+        description: CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_DESCRIPTION,
+        inLanguage: "en-AU",
+        isPartOf: { "@id": websiteId },
+        about: { "@id": serviceId },
+        mainEntity: { "@id": serviceId },
+        breadcrumb: { "@id": breadcrumbId },
+      },
+      {
+        "@type": "Service",
+        "@id": serviceId,
+        name: "Criminal Defence Lawyer Melbourne",
+        serviceType: [
+          "Criminal Defence Legal Advice",
+          "Police Interview Legal Advice",
+          "Bail Applications",
+          "Magistrates' Court Representation",
+          "Criminal Charge Legal Advice",
+          "Plea in Mitigation Representation",
+        ],
+        url: pageUrl,
+        description: CRIMINAL_DEFENCE_LAWYER_MELBOURNE_SERVICE_DESCRIPTION,
+        provider: { "@id": organizationId },
+        areaServed: [
+          { "@type": "City", name: "Melbourne" },
+          { "@type": "AdministrativeArea", name: "Victoria" },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Criminal Lawyers Melbourne",
+            item: `${siteUrl}/criminal-lawyers-melbourne`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Criminal Defence Lawyer Melbourne",
+            item: pageUrl,
+          },
+        ],
       },
     ],
   };

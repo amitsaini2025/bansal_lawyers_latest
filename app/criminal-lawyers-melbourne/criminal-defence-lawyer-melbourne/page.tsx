@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CriminalDefenceLawyerMelbourneSections } from "@/components/criminal/CriminalDefenceLawyerMelbourneSections";
+import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
+import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
 import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import { StructuredData } from "@/components/seo";
-import { RelatedServices } from "@/components/sections/RelatedServices";
 import { CtaSection } from "@/components/sections/CtaSection";
 import {
   Breadcrumbs,
   ButtonLink,
   Container,
-  Faq,
   Hero,
+  HeroBookingPlaceholder,
   Section,
   TrustBar,
 } from "@/components/ui";
-import { criminalDefenceLawyerMelbourneFaqs } from "@/lib/criminal-defence-lawyer-melbourne-faqs";
+import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
+import { criminalLawyersMelbourneTestimonials } from "@/lib/criminal-lawyers-melbourne-testimonials";
 import { createMetadata } from "@/lib/metadata";
-import { createBreadcrumbSchema, createFaqSchema, createLegalServiceSchema } from "@/lib/schema";
+import {
+  CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_DESCRIPTION,
+  CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_TITLE,
+  createCriminalDefenceLawyerMelbournePageGraphSchema,
+} from "@/lib/schema";
 import { businessDetails } from "@/lib/site";
 
 export const metadata: Metadata = createMetadata({
-  title: "Criminal Defence Lawyer Melbourne CBD | Police & Court Help",
-  description:
-    "Facing criminal charges in Victoria? Get clear advice on police interviews, bail and court from Bansal Lawyers, Collins Street. Book a consultation.",
+  title: CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_TITLE,
+  description: CRIMINAL_DEFENCE_LAWYER_MELBOURNE_PAGE_DESCRIPTION,
   path: "/criminal-lawyers-melbourne/criminal-defence-lawyer-melbourne",
   keywords: [
     "Criminal Defence Lawyer Melbourne",
@@ -34,6 +40,7 @@ export const metadata: Metadata = createMetadata({
 });
 
 export default function CriminalDefenceLawyerMelbournePage() {
+  const turnstileSiteKey = getTurnstileSiteKey();
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Criminal Lawyers Melbourne", href: "/criminal-lawyers-melbourne" },
@@ -41,10 +48,8 @@ export default function CriminalDefenceLawyerMelbournePage() {
   ];
 
   return (
-    <>
-      <StructuredData data={createLegalServiceSchema()} />
-      <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
-      <StructuredData data={createFaqSchema(criminalDefenceLawyerMelbourneFaqs)} />
+    <div className="criminal-defence-lawyer-melbourne-page">
+      <StructuredData data={createCriminalDefenceLawyerMelbournePageGraphSchema()} />
 
       <Breadcrumbs items={breadcrumbs} />
 
@@ -70,6 +75,12 @@ export default function CriminalDefenceLawyerMelbournePage() {
         }
         primaryAction={{ label: "Book a Consultation", href: "/contact/" }}
         secondaryAction={{ label: `Call ${businessDetails.phone}`, href: businessDetails.phoneTel }}
+        aside={
+          <HeroBookingPlaceholder
+            defaultPracticeArea="criminal"
+            turnstileSiteKey={turnstileSiteKey}
+          />
+        }
       />
 
       <TrustBar
@@ -82,6 +93,22 @@ export default function CriminalDefenceLawyerMelbournePage() {
       />
 
       <CriminalDefenceLawyerMelbourneSections />
+
+      <section
+        className="client-testimonials-section client-testimonials-section--corner-badge"
+        id="client-reviews"
+      >
+        <Container>
+          <header className="client-testimonials-section__header">
+            <h2>What Our Clients Say About Us</h2>
+          </header>
+          <ClientTestimonialsCarousel items={criminalLawyersMelbourneTestimonials} />
+          <GoogleReviewSummaryBadge />
+          <p style={{ textAlign: "center", marginTop: "1.5rem" }}>
+            <Link href="/criminal-lawyers-melbourne/">Criminal lawyers in Melbourne</Link>
+          </p>
+        </Container>
+      </section>
 
       <Section tone="white" id="office">
         <Container>
@@ -131,7 +158,32 @@ export default function CriminalDefenceLawyerMelbournePage() {
       </Section>
 
       <CtaSection
-        hideContent
+        id="speak-with-lawyer"
+        title="Speak with a Criminal Defence Lawyer in Melbourne"
+        text={
+          <>
+            <p>
+              If you&apos;d like to talk to a <strong>criminal defence lawyer in Melbourne</strong> about a charge, a
+              summons, a police interview or bail, get in touch. We&apos;ll listen, look at your paperwork and explain
+              your options. Contact us before your court date if you can. When you book, we confirm the consultation fee
+              before any work starts, and later costs depend on the matter.
+            </p>
+            <p className="cta-section__contact">
+              <strong>{businessDetails.name}</strong>
+              <br />
+              {businessDetails.address}
+              <br />
+              Phone:{" "}
+              <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a>
+              <br />
+              Mobile: <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>
+              <br />
+              Email: <a href={`mailto:${businessDetails.email}`}>{businessDetails.email}</a>
+              <br />
+              Hours: Mon–Fri, 9:30 AM–6 PM
+            </p>
+          </>
+        }
         action={{ label: "Book a Consultation", href: "/contact/" }}
         secondaryAction={{
           label: `Call ${businessDetails.phone}`,
@@ -145,19 +197,6 @@ export default function CriminalDefenceLawyerMelbournePage() {
           "Magistrates' Court matters across Victoria",
         ]}
       />
-
-      <RelatedServices currentPath="/criminal-lawyers-melbourne/criminal-defence-lawyer-melbourne" />
-
-      <Section tone="warm" id="faqs">
-        <Faq
-          items={criminalDefenceLawyerMelbourneFaqs}
-          title="Frequently Asked Questions"
-          subtitle="Quick answers about criminal charges, police interviews, bail and court in Victoria."
-          contactTitle="Need advice about a charge or court date?"
-          contactButtonLabel="Book a Consultation"
-          contactHref="/contact/"
-        />
-      </Section>
-    </>
+    </div>
   );
 }

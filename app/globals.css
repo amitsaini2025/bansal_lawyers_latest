@@ -5110,6 +5110,47 @@ a.matter-item:hover .matter-item__arrow {
   padding-block: clamp(1.75rem, 3vw, 2.5rem);
 }
 
+/* Criminal defence lawyer Melbourne — tighter gaps between sections */
+.site-main--refined .criminal-defence-lawyer-melbourne-page .section {
+  padding-block: clamp(1.65rem, 3vw, 2.35rem);
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .section + .section {
+  padding-block-start: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .section-header {
+  margin-bottom: clamp(1rem, 2vw, 1.35rem);
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .section h2 {
+  margin-bottom: 0.65rem;
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .section h3 {
+  margin-top: 1.15rem;
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .section:has(+ .client-testimonials-section) {
+  padding-block-end: clamp(1rem, 2vw, 1.35rem);
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .client-testimonials-section {
+  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .client-testimonials-section + .section {
+  padding-block-start: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page #office.section {
+  padding-block-end: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.site-main--refined .criminal-defence-lawyer-melbourne-page .cta-section {
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
 .deadline-alert-box {
   display: flex;
   align-items: flex-start;

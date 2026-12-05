@@ -15,7 +15,7 @@ const body = {
   color: "var(--ink-secondary)",
   marginTop: "0.75rem",
 } as const;
-const h3 = { marginTop: "2rem", fontSize: "1.25rem", scrollMarginTop: "6rem" } as const;
+const h3 = { marginTop: "1.25rem", fontSize: "1.25rem", scrollMarginTop: "6rem" } as const;
 
 const tableStyle = {
   width: "100%",
