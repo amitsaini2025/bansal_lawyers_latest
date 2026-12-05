@@ -731,50 +731,36 @@ html { scroll-padding-top: 8.5rem; }
 }
 
 .indian-lawyers-shepparton-page .shepparton-courts-path {
+  max-width: 52rem;
   margin-top: clamp(1.35rem, 2.75vw, 1.85rem);
-  padding-top: clamp(1.15rem, 2.25vw, 1.65rem);
-  border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
 }
 
-.shepparton-courts-path__header {
-  max-width: 42rem;
-  margin-bottom: clamp(1.35rem, 3vw, 1.85rem);
+.shepparton-civil-path-intro {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
 }
 
-.shepparton-courts-path__header--compact {
-  margin-bottom: clamp(1rem, 2vw, 1.35rem);
-}
-
-.shepparton-courts-path__header h3 {
-  margin: 0 0 0.65rem;
-  font-size: clamp(1.22rem, 2vw, 1.45rem);
-  line-height: 1.3;
-  color: var(--navy-950);
-}
-
-.shepparton-courts-path__header p {
+.shepparton-civil-path-list {
   margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.65;
+  padding-left: 1.35rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
   color: var(--ink-secondary);
+  list-style-type: decimal;
 }
 
-.shepparton-courts-path .process-grid {
-  margin-top: 0;
+.shepparton-civil-path-list li {
+  padding-left: 0.35rem;
+}
+
+.shepparton-civil-path-list li + li {
+  margin-top: 0.65rem;
 }
 
 @media (max-width: 900px) {
   .indian-lawyers-shepparton-page .shepparton-card-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .shepparton-courts-path .process-grid--four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 560px) {
-  .shepparton-courts-path .process-grid--four {
     grid-template-columns: 1fr;
   }
 }

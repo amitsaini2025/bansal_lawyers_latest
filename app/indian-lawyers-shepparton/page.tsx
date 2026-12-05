@@ -14,7 +14,6 @@ import {
   Faq,
   Hero,
   HeroBookingPlaceholder,
-  ProcessSteps,
   Section,
   SectionHeader,
   TrustBar,
@@ -29,8 +28,6 @@ import {
   INDIAN_LAWYERS_SHEPPARTON_PAGE_TITLE,
 } from "@/lib/schema";
 import { businessDetails, officeHoursDescription } from "@/lib/site";
-import type { ProcessItem } from "@/types/content";
-
 const proseLead = {
   fontSize: "1.08rem",
   lineHeight: "1.75",
@@ -109,25 +106,11 @@ const indiaAustraliaSituations: {
   },
 ];
 
-const civilDisputeSteps: ProcessItem[] = [
-  {
-    title: "Gather your records",
-    description: "Gather the contract, invoices, bank records and messages.",
-  },
-  {
-    title: "Letter of demand",
-    description: "Send a letter of demand stating what is owed and by when.",
-  },
-  {
-    title: "Negotiation or mediation",
-    description:
-      "Try negotiation or mediation. Victorian courts expect parties to make reasonable efforts to resolve a dispute, and the Civil Procedure Act 2010 requires parties to use reasonable endeavours to resolve it once proceedings start.",
-  },
-  {
-    title: "Magistrates' Court or VCAT",
-    description:
-      "If it isn't resolved, start a claim in the Magistrates' Court or VCAT, depending on the amount and type of dispute.",
-  },
+const civilDisputePathSteps = [
+  "Gather the contract, invoices, bank records and messages.",
+  "Send a letter of demand stating what is owed and by when.",
+  "Try negotiation or mediation. Victorian courts expect parties to make reasonable efforts to resolve a dispute, and the Civil Procedure Act 2010 requires parties to use reasonable endeavours to resolve it once proceedings start.",
+  "If it isn't resolved, start a claim in the Magistrates' Court or VCAT, depending on the amount and type of dispute.",
 ];
 
 const chooseLawyerPoints = [
@@ -381,10 +364,12 @@ export default function IndianLawyersSheppartonPage() {
             ))}
           </div>
           <div className="shepparton-courts-path">
-            <div className="shepparton-courts-path__header shepparton-courts-path__header--compact">
-              <h3>Civil disputes tend to follow a similar path:</h3>
-            </div>
-            <ProcessSteps items={civilDisputeSteps} columns={4} />
+            <p className="shepparton-civil-path-intro">Civil disputes tend to follow a similar path:</p>
+            <ol className="shepparton-civil-path-list">
+              {civilDisputePathSteps.map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
           </div>
         </Section>
 
