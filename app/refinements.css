@@ -550,10 +550,6 @@ html { scroll-padding-top: 8.5rem; }
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.indian-lawyers-geelong-page .shepparton-why-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .indian-lawyers-geelong-page .trust-bar--geelong-hub .trust-bar__label {
   font-size: clamp(0.82rem, 1.1vw, 0.92rem);
   line-height: 1.35;
@@ -611,15 +607,13 @@ html { scroll-padding-top: 8.5rem; }
 }
 
 @media (max-width: 1100px) {
-  .indian-lawyers-geelong-page .geelong-why-grid,
-  .indian-lawyers-geelong-page .shepparton-why-grid {
+  .indian-lawyers-geelong-page .geelong-why-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
-  .indian-lawyers-geelong-page .geelong-why-grid,
-  .indian-lawyers-geelong-page .shepparton-why-grid {
+  .indian-lawyers-geelong-page .geelong-why-grid {
     grid-template-columns: 1fr;
   }
 
@@ -629,20 +623,119 @@ html { scroll-padding-top: 8.5rem; }
   }
 }
 
+/* Shepparton hub — layout */
+.indian-lawyers-shepparton-page .shepparton-meet-ajay-section .image-text {
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.indian-lawyers-shepparton-page .shepparton-meet-ajay-section .image-text__content h2 {
+  margin-bottom: 1.25rem;
+}
+
+.indian-lawyers-shepparton-page .shepparton-meet-ajay-section .prose {
+  max-width: none;
+}
+
+.indian-lawyers-shepparton-page .shepparton-services-grid {
+  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.site-main--refined .indian-lawyers-shepparton-page #legal-services .service-text-block {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.indian-lawyers-shepparton-page #legal-services .service-text-block h3 {
+  font-size: clamp(1.28rem, 2.1vw, 1.5rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+}
+
+.indian-lawyers-shepparton-page #legal-services .service-text-block p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.indian-lawyers-shepparton-page #legal-services .service-text-block p + p {
+  margin-top: 1rem;
+}
+
+.indian-lawyers-shepparton-page #legal-services .section-header {
+  max-width: none;
+}
+
+.indian-lawyers-shepparton-page #legal-services .section-header p {
+  max-width: 52rem;
+}
+
+.indian-lawyers-shepparton-page .service-text-block .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.indian-lawyers-shepparton-page .shepparton-why-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.indian-lawyers-shepparton-page .trust-bar--shepparton-hub .trust-bar__label {
+  font-size: clamp(0.82rem, 1.1vw, 0.92rem);
+  line-height: 1.35;
+}
+
+.indian-lawyers-shepparton-page .shepparton-how-to-choose-grid {
+  align-items: center;
+}
+
+.indian-lawyers-shepparton-page .shepparton-choose-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 1.5rem 1.65rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.indian-lawyers-shepparton-page .shepparton-choose-points {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+  gap: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .indian-lawyers-shepparton-page .shepparton-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-shepparton-page .shepparton-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Shepparton — tighter gap between sections */
-.site-main--refined .indian-lawyers-geelong-page.indian-lawyers-shepparton-page .section {
+.site-main--refined .indian-lawyers-shepparton-page .section {
   padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
 }
 
-.site-main--refined .indian-lawyers-geelong-page.indian-lawyers-shepparton-page .section + .section {
+.site-main--refined .indian-lawyers-shepparton-page .section + .section {
   padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
 }
 
-.site-main--refined .indian-lawyers-geelong-page.indian-lawyers-shepparton-page .section-header {
+.site-main--refined .indian-lawyers-shepparton-page .section-header {
   margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
 }
 
-.site-main--refined .indian-lawyers-geelong-page.indian-lawyers-shepparton-page .client-testimonials-section {
+.site-main--refined .indian-lawyers-shepparton-page .client-testimonials-section {
   padding-block: clamp(1.35rem, 2.5vw, 2rem);
 }
 

@@ -144,7 +144,7 @@ export default function IndianLawyersSheppartonPage() {
   const breadcrumbs = [{ label: "Home", href: "/" }, { label: "Indian Lawyers in Shepparton" }];
 
   return (
-    <div className="family-landing-page indian-lawyers-geelong-page indian-lawyers-shepparton-page">
+    <div className="family-landing-page indian-lawyers-shepparton-page">
       <StructuredData data={createIndianLawyersSheppartonPageGraphSchema(indianLawyersSheppartonFaqs)} />
 
       <Breadcrumbs items={breadcrumbs} />
@@ -174,7 +174,7 @@ export default function IndianLawyersSheppartonPage() {
       />
 
       <TrustBar
-        className="trust-bar--geelong-hub"
+        className="trust-bar--shepparton-hub"
         items={[
           {
             label: "English, Hindi and Punjabi Speaking Legal Help",
@@ -227,7 +227,7 @@ export default function IndianLawyersSheppartonPage() {
             title="Our Legal Services in Shepparton"
             intro="We act in family, criminal, civil, commercial and property law, and we can also help with visas and wills. Below is what each area covers for people in Shepparton, and what to do first if you're facing a deadline."
           />
-          <div className="service-detail-grid geelong-services-grid">
+          <div className="service-detail-grid shepparton-services-grid">
             <article className="service-text-block" id="family-law">
               <h3>Family Law</h3>
               <p>
@@ -374,7 +374,7 @@ export default function IndianLawyersSheppartonPage() {
         </Section>
 
         <Section tone="white" id="how-to-choose">
-          <div className="contact-intro-grid geelong-how-to-choose-grid">
+          <div className="contact-intro-grid shepparton-how-to-choose-grid">
             <div className="contact-intro-main">
               <h2>How to Choose an Indian Lawyer in Shepparton</h2>
               <p style={proseLead}>
@@ -383,8 +383,8 @@ export default function IndianLawyersSheppartonPage() {
                 you talk to us or to anyone else.
               </p>
             </div>
-            <div className="geelong-choose-panel">
-              <ul className="points-list geelong-choose-points">
+            <div className="shepparton-choose-panel">
+              <ul className="points-list shepparton-choose-points">
                 {chooseLawyerPoints.map((point) => (
                   <li key={point}>{point}</li>
                 ))}
@@ -466,7 +466,7 @@ export default function IndianLawyersSheppartonPage() {
             title="How to Arrange a Consultation"
             intro="Booking is simple, and you don't need to know the legal area before you call."
           />
-          <div className="service-detail-grid geelong-services-grid">
+          <div className="service-detail-grid shepparton-services-grid">
             <article className="service-text-block">
               <h3>Call or Email Us</h3>
               <p>
@@ -505,7 +505,7 @@ export default function IndianLawyersSheppartonPage() {
           </div>
         </Section>
 
-        <Section tone="white" id="meet-ajay" className="geelong-meet-ajay-section">
+        <Section tone="white" id="meet-ajay" className="shepparton-meet-ajay-section">
           <ImageTextSection
             title="Meet Ajay Bansal"
             imageSrc="/images/team/ajay-bansal-director.webp"
