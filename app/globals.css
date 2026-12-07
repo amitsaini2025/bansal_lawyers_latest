@@ -2525,6 +2525,7 @@ a.who-we-help-chip {
 .site-main--refined .family-landing-page .image-text__media.image-text__media--portrait,
 .site-main--refined .commercial-landing-page .image-text__media.image-text__media--portrait,
 .site-main--refined .indian-lawyers-geelong-page .image-text__media.image-text__media--portrait,
+.site-main--refined .indian-lawyers-ballarat-page .image-text__media.image-text__media--portrait,
 .site-main--refined .indian-lawyers-shepparton-page .image-text__media.image-text__media--portrait {
   min-height: 0 !important;
 }
@@ -4981,6 +4982,8 @@ a.matter-item:hover .matter-item__arrow {
 .family-landing-page .section-header p,
 .indian-lawyers-geelong-page .section-header,
 .indian-lawyers-geelong-page .section-header p,
+.indian-lawyers-ballarat-page .section-header,
+.indian-lawyers-ballarat-page .section-header p,
 .indian-lawyers-shepparton-page .section-header,
 .indian-lawyers-shepparton-page .section-header p {
   max-width: none;
@@ -4990,6 +4993,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section,
 .site-main--refined .family-landing-page .section,
 .site-main--refined .indian-lawyers-geelong-page .section,
+.site-main--refined .indian-lawyers-ballarat-page .section,
 .site-main--refined .indian-lawyers-shepparton-page .section {
   padding-block: clamp(1.65rem, 3vw, 2.35rem);
 }
@@ -4997,6 +5001,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section + .section,
 .site-main--refined .family-landing-page .section + .section,
 .site-main--refined .indian-lawyers-geelong-page .section + .section,
+.site-main--refined .indian-lawyers-ballarat-page .section + .section,
 .site-main--refined .indian-lawyers-shepparton-page .section + .section {
   padding-block-start: clamp(0.85rem, 1.75vw, 1.15rem);
 }
@@ -5004,6 +5009,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section-header,
 .site-main--refined .family-landing-page .section-header,
 .site-main--refined .indian-lawyers-geelong-page .section-header,
+.site-main--refined .indian-lawyers-ballarat-page .section-header,
 .site-main--refined .indian-lawyers-shepparton-page .section-header {
   margin-bottom: clamp(1rem, 2vw, 1.35rem);
 }
@@ -5011,6 +5017,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .service-detail-grid,
 .site-main--refined .family-landing-page .service-detail-grid,
 .site-main--refined .indian-lawyers-geelong-page .service-detail-grid,
+.site-main--refined .indian-lawyers-ballarat-page .service-detail-grid,
 .site-main--refined .indian-lawyers-shepparton-page .service-detail-grid {
   gap: 0.85rem;
 }
@@ -5018,6 +5025,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .service-text-block,
 .site-main--refined .family-landing-page .service-text-block,
 .site-main--refined .indian-lawyers-geelong-page .service-text-block,
+.site-main--refined .indian-lawyers-ballarat-page .service-text-block,
 .site-main--refined .indian-lawyers-shepparton-page .service-text-block {
   padding: 1.5rem 1.65rem;
 }
@@ -5025,6 +5033,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section h2,
 .site-main--refined .family-landing-page .section h2,
 .site-main--refined .indian-lawyers-geelong-page .section h2,
+.site-main--refined .indian-lawyers-ballarat-page .section h2,
 .site-main--refined .indian-lawyers-shepparton-page .section h2 {
   margin-bottom: 0.65rem;
 }
@@ -5032,11 +5041,13 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section h3,
 .site-main--refined .family-landing-page .section h3,
 .site-main--refined .indian-lawyers-geelong-page .section h3,
+.site-main--refined .indian-lawyers-ballarat-page .section h3,
 .site-main--refined .indian-lawyers-shepparton-page .section h3 {
   margin-top: 1.15rem;
 }
 
 .site-main--refined .indian-lawyers-geelong-page .service-text-block > h3:first-child,
+.site-main--refined .indian-lawyers-ballarat-page .service-text-block > h3:first-child,
 .site-main--refined .indian-lawyers-shepparton-page .service-text-block > h3:first-child,
 .site-main--refined .family-landing-page .service-text-block > h3:first-child,
 .site-main--refined .commercial-landing-page .service-text-block > h3:first-child {
@@ -5046,6 +5057,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .points-list,
 .site-main--refined .family-landing-page .points-list,
 .site-main--refined .indian-lawyers-geelong-page .points-list,
+.site-main--refined .indian-lawyers-ballarat-page .points-list,
 .site-main--refined .indian-lawyers-shepparton-page .points-list {
   margin-top: 1rem;
 }
@@ -5053,6 +5065,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .image-text,
 .site-main--refined .family-landing-page .image-text,
 .site-main--refined .indian-lawyers-geelong-page .image-text,
+.site-main--refined .indian-lawyers-ballarat-page .image-text,
 .site-main--refined .indian-lawyers-shepparton-page .image-text {
   gap: clamp(1.35rem, 3.5vw, 2.25rem);
 }
@@ -5060,6 +5073,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .image-text__media,
 .site-main--refined .family-landing-page .image-text__media,
 .site-main--refined .indian-lawyers-geelong-page .image-text__media,
+.site-main--refined .indian-lawyers-ballarat-page .image-text__media,
 .site-main--refined .indian-lawyers-shepparton-page .image-text__media {
   min-height: min(360px, 52vw);
 }
@@ -5067,6 +5081,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .process-grid,
 .site-main--refined .family-landing-page .process-grid,
 .site-main--refined .indian-lawyers-geelong-page .process-grid,
+.site-main--refined .indian-lawyers-ballarat-page .process-grid,
 .site-main--refined .indian-lawyers-shepparton-page .process-grid {
   margin-top: 0.25rem;
 }
@@ -5074,6 +5089,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .client-testimonials-section,
 .site-main--refined .family-landing-page .client-testimonials-section,
 .site-main--refined .indian-lawyers-geelong-page .client-testimonials-section,
+.site-main--refined .indian-lawyers-ballarat-page .client-testimonials-section,
 .site-main--refined .indian-lawyers-shepparton-page .client-testimonials-section {
   padding-block: clamp(1.75rem, 3vw, 2.5rem);
 }
@@ -5081,6 +5097,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .team-clean-header,
 .site-main--refined .family-landing-page .team-clean-header,
 .site-main--refined .indian-lawyers-geelong-page .team-clean-header,
+.site-main--refined .indian-lawyers-ballarat-page .team-clean-header,
 .site-main--refined .indian-lawyers-shepparton-page .team-clean-header {
   margin-bottom: 1.25rem;
 }

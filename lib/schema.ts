@@ -447,6 +447,110 @@ export function createIndianLawyersSheppartonPageGraphSchema(faqs: FaqItem[]) {
   };
 }
 
+export const INDIAN_LAWYERS_BALLARAT_PAGE_TITLE =
+  "Indian Lawyers in Ballarat: Family, Criminal, Civil & Commercial Law";
+export const INDIAN_LAWYERS_BALLARAT_PAGE_DESCRIPTION =
+  "Looking for Indian lawyers in Ballarat? Bansal Lawyers assists with family, divorce, criminal, civil, commercial and property law matters. Contact our team.";
+
+function createBallaratLegalServiceReference() {
+  return {
+    "@type": "LegalService" as const,
+    "@id": legalServiceId,
+    name: businessDetails.name,
+    url: homeUrl,
+    areaServed: {
+      "@type": "City" as const,
+      name: "Ballarat",
+      containedInPlace: {
+        "@type": "State" as const,
+        name: "Victoria",
+      },
+    },
+  };
+}
+
+/** Indian lawyers Ballarat page JSON-LD @graph per service-page schema brief. */
+export function createIndianLawyersBallaratPageGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}/indian-lawyers-ballarat`;
+  const pageId = `${pageUrl}#webpage`;
+  const serviceId = `${pageUrl}#service`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      createBallaratLegalServiceReference(),
+      {
+        "@type": "Service",
+        "@id": serviceId,
+        name: "Indian Legal Services in Ballarat",
+        serviceType: [
+          "Family Law",
+          "Divorce Law",
+          "Criminal Law",
+          "Civil Law",
+          "Commercial Law",
+          "Property Law",
+        ],
+        provider: { "@id": legalServiceId },
+        areaServed: {
+          "@type": "City",
+          name: "Ballarat",
+          containedInPlace: {
+            "@type": "State",
+            name: "Victoria",
+          },
+        },
+      },
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_BALLARAT_PAGE_TITLE,
+        description: INDIAN_LAWYERS_BALLARAT_PAGE_DESCRIPTION,
+        isPartOf: { "@id": websiteId },
+        about: { "@id": serviceId },
+        breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": faqId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Indian Lawyers in Ballarat",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: pageUrl,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              item.answerText ??
+              (typeof item.answer === "string" ? item.answer : ""),
+          },
+        })),
+      },
+    ],
+  };
+}
+
 /** Indian lawyers Melbourne page JSON-LD @graph: WebPage, CreativeWork, FAQPage. */
 export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
   const pageUrl = `${siteUrl}/indian-lawyers-melbourne`;
