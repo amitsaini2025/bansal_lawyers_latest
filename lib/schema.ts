@@ -1987,6 +1987,9 @@ export const HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH =
 export const HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE =
   "How to Appeal a Visa Refusal at the ART in Australia";
 
+/** Short label for hero breadcrumbs (current page); full title stays on H1. */
+export const HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_BREADCRUMB_LABEL = "ART Visa Appeal";
+
 export const HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION =
   "Received an Australian visa refusal? Learn how to apply for ART review, check deadlines and fees, prepare evidence and understand the appeal process.";
 

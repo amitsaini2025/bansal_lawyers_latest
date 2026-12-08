@@ -18,6 +18,7 @@ import {
   createArticleSchema,
   createBreadcrumbSchema,
   createLegalServiceSchema,
+  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_BREADCRUMB_LABEL,
   HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
   HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
 } from "@/lib/schema";
@@ -27,7 +28,7 @@ const REVIEW_BLOG_PATH = "/review-blog";
 const breadcrumbs = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
-  { label: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE },
+  { label: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_BREADCRUMB_LABEL },
 ];
 
 const relatedImmigrationServices = [
@@ -112,7 +113,7 @@ export default function ReviewArtBlogPage() {
         }}
       >
         <Container>
-          <Breadcrumbs items={breadcrumbs} />
+          <Breadcrumbs items={breadcrumbs} embedded />
 
           <div className="art-visa-refusal-blog-hero__grid">
             <div>

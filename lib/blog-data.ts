@@ -424,19 +424,17 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     id: "how-to-appeal-visa-refusal-administrative-review-tribunal",
-    title:
-      "How to Appeal Your Visa Refusal: A Simple Guide to the Administrative Review Tribunal (ART)",
+    title: "How to Appeal a Visa Refusal at the ART in Australia",
     eyebrow: "Immigration Law",
     category: "Immigration Law",
     description:
-      "A simple guide by Bansal Lawyers on how to appeal a visa refusal to the Administrative Review Tribunal (ART): merits review, 28-day time limits, fees, hearing process, and potential decisions.",
+      "Received an Australian visa refusal? Learn how to apply for ART review, check deadlines and fees, prepare evidence and understand the appeal process.",
     href: "/blog/how-to-appeal-visa-refusal-administrative-review-tribunal",
     imageSrc: "/images/cases/court-case-review.webp",
-    imageAlt:
-      "How to Appeal Your Visa Refusal to the Administrative Review Tribunal",
-    publishedDate: "Jan 02, 2025",
-    readTime: "5 min read",
-    wordCount: 997,
+    imageAlt: "How to Appeal a Visa Refusal at the ART in Australia",
+    publishedDate: "Dec 08, 2026",
+    readTime: "17 min read",
+    wordCount: 4200,
   },
   {
     id: "visa-refusal-australia-review-appeal-bansal-lawyers",

@@ -17,14 +17,16 @@ import {
   createArticleSchema,
   createBreadcrumbSchema,
   createLegalServiceSchema,
+  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_BREADCRUMB_LABEL,
+  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH,
+  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
 } from "@/lib/schema";
 
 export const metadata: Metadata = createMetadata({
-  title:
-    "How to Appeal a Visa Refusal at the ART | Bansal Lawyers",
-  description:
-    "A guide by Bansal Lawyers on appealing a visa refusal to the Administrative Review Tribunal (ART): merits review, 28-day deadlines, fees, hearing expectations, and decisions.",
-  path: "/blog/how-to-appeal-visa-refusal-administrative-review-tribunal",
+  title: `${HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE} | Bansal Lawyers`,
+  description: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+  path: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH,
   keywords: [
     "How to Appeal Visa Refusal ART",
     "Administrative Review Tribunal Migration",
@@ -41,10 +43,7 @@ export const metadata: Metadata = createMetadata({
 const breadcrumbs = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
-  {
-    label:
-      "How to Appeal Your Visa Refusal: A Simple Guide to the Administrative Review Tribunal (ART)",
-  },
+  { label: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_BREADCRUMB_LABEL },
 ];
 
 const relatedImmigrationServices = [
@@ -131,13 +130,11 @@ export default function HowToAppealVisaRefusalArtPage() {
       <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
       <StructuredData
         data={createArticleSchema({
-          title:
-            "How to Appeal Your Visa Refusal: A Simple Guide to the Administrative Review Tribunal (ART)",
-          description:
-            "A simple guide by Bansal Lawyers on how to appeal a visa refusal to the Administrative Review Tribunal (ART): merits review, 28-day time limits, fees, hearing process, and potential decisions.",
-          path: "/blog/how-to-appeal-visa-refusal-administrative-review-tribunal",
-          datePublished: "2025-01-02",
-          dateModified: "2025-01-02",
+          title: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
+          description: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+          path: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH,
+          datePublished: "2026-12-08",
+          dateModified: "2026-12-08",
           authorName: "Bansal Lawyers",
         })}
       />
@@ -145,6 +142,7 @@ export default function HowToAppealVisaRefusalArtPage() {
 
       {/* Hero Section - NO BADGE/PILL ABOVE H1 */}
       <section
+        className="art-visa-refusal-blog-hero"
         style={{
           background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
           color: "#ffffff",
@@ -153,9 +151,9 @@ export default function HowToAppealVisaRefusalArtPage() {
         }}
       >
         <Container>
-          <Breadcrumbs items={breadcrumbs} />
+          <Breadcrumbs items={breadcrumbs} embedded />
 
-          <div style={{ maxWidth: "860px", marginTop: "1.5rem" }}>
+          <div style={{ maxWidth: "860px", marginTop: "1.25rem" }}>
             <h1
               style={{
                 fontSize: "clamp(2rem, 3.8vw, 3rem)",
@@ -166,8 +164,7 @@ export default function HowToAppealVisaRefusalArtPage() {
                 marginBottom: "1.25rem",
               }}
             >
-              How to Appeal Your Visa Refusal: A Simple Guide to the
-              Administrative Review Tribunal (ART)
+              {HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE}
             </h1>
 
             <p
@@ -175,22 +172,51 @@ export default function HowToAppealVisaRefusalArtPage() {
                 fontSize: "1.125rem",
                 lineHeight: 1.65,
                 color: "#cbd5e1",
-                marginBottom: "1.75rem",
+                marginBottom: "1rem",
                 maxWidth: "760px",
               }}
             >
-              If you have received a visa refusal from the Department of Home
-              Affairs, you may feel overwhelmed and uncertain about what to do
-              next. However, all hope is not lost. You have the option to appeal
-              this decision to the Migration &amp; Refugee Division of the
-              Administrative Review Tribunal (ART).
+              If you want to appeal a visa refusal in Australia, you apply to the Administrative Review
+              Tribunal (ART). You need to lodge within the time limit in your Department of Home Affairs
+              letter, and the fee has to be paid by that same date. If the ART decides the Department got it
+              wrong, it can change the decision or send it back for another look. Not every refusal can be
+              reviewed, and some deadlines are tight, so the letter is where you start.
             </p>
 
+            <p
+              style={{
+                fontSize: "1.05rem",
+                fontWeight: 600,
+                color: "#e2e8f0",
+                marginBottom: "0.5rem",
+                maxWidth: "760px",
+              }}
+            >
+              Here&apos;s the quick version:
+            </p>
+
+            <ol
+              style={{
+                fontSize: "1.05rem",
+                lineHeight: 1.65,
+                color: "#cbd5e1",
+                margin: "0 0 1.75rem",
+                paddingLeft: "1.35rem",
+                maxWidth: "760px",
+              }}
+            >
+              <li>Read your decision letter and find your review rights and deadline.</li>
+              <li>Write down every reason the Department gave for refusing.</li>
+              <li>Gather evidence that answers each reason.</li>
+              <li>Get advice, then lodge your ART review application and pay the fee on time.</li>
+              <li>Keep sending the ART evidence as your case moves along.</li>
+            </ol>
+
             <DynamicArticleMeta
-              publishedDate="Jan 02, 2025"
+              publishedDate="Dec 08, 2026"
               category="Immigration Law"
-              initialWords={997}
-              initialReadTime="5 min read"
+              initialWords={4200}
+              initialReadTime="17 min read"
             />
           </div>
         </Container>

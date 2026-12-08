@@ -1053,12 +1053,37 @@ h3 {
   padding-block: clamp(4.5rem, 8vw, 6.5rem);
 }
 
+.art-visa-refusal-blog-hero .breadcrumbs--embedded {
+  background: transparent;
+  border-bottom: none;
+  margin-bottom: 0.25rem;
+}
+
+.art-visa-refusal-blog-hero .breadcrumbs--embedded ol {
+  min-height: 0;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.art-visa-refusal-blog-hero .breadcrumbs--embedded a {
+  color: #94a3b8;
+}
+
+.art-visa-refusal-blog-hero .breadcrumbs--embedded a:hover {
+  color: #e2e8f0;
+}
+
+.art-visa-refusal-blog-hero .breadcrumbs--embedded [aria-current="page"] {
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
 .art-visa-refusal-blog-hero__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.8fr);
   align-items: start;
   gap: clamp(2rem, 4vw, 3rem);
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .art-visa-refusal-blog-featured {
