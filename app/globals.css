@@ -1048,7 +1048,7 @@ h3 {
   display: grid;
   min-height: clamp(34rem, 65vh, 42rem);
   grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.8fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(3rem, 6vw, 6rem);
   padding-block: clamp(4.5rem, 8vw, 6.5rem);
 }

@@ -1981,3 +1981,94 @@ export function createHowToResolveACivilDisputeInVictoriaBlogGraphSchema(faqs: F
   };
 }
 
+export const HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH =
+  "/blog/how-to-appeal-visa-refusal-administrative-review-tribunal";
+
+export const HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE =
+  "How to Appeal a Visa Refusal at the ART in Australia";
+
+export const HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION =
+  "Received an Australian visa refusal? Learn how to apply for ART review, check deadlines and fees, prepare evidence and understand the appeal process.";
+
+/** ART visa refusal appeal blog JSON-LD @graph: LegalService, WebPage, BlogPosting, BreadcrumbList, FAQPage. */
+export function createHowToAppealVisaRefusalArtBlogGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}${HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH}`;
+  const webpageId = `${pageUrl}#webpage`;
+  const articleId = `${pageUrl}#article`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": legalServiceId,
+        name: businessDetails.name,
+        url: homeUrl,
+      },
+      {
+        "@type": "WebPage",
+        "@id": webpageId,
+        url: pageUrl,
+        name: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
+        description: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+        inLanguage: "en-AU",
+        about: { "@id": legalServiceId },
+        breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": articleId },
+      },
+      {
+        "@type": "BlogPosting",
+        "@id": articleId,
+        mainEntityOfPage: { "@id": webpageId },
+        headline: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
+        description: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+        publisher: { "@id": legalServiceId },
+        inLanguage: "en-AU",
+        articleSection: "Immigration Law",
+        keywords: [
+          "How to Appeal a Visa Refusal at the ART",
+          "ART Visa Refusal Appeal",
+          "Administrative Review Tribunal Visa Appeal",
+          "Australian Visa Refusal Review",
+          "ART Migration Review Process",
+          "ART Appeal Time Limit",
+          "ART Application Fee",
+          "Visa Refusal Lawyer Melbourne",
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: typeof item.answer === "string" ? item.answer : "",
+          },
+        })),
+      },
+    ],
+  };
+}
+
