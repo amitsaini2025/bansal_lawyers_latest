@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import { createMetadata } from "@/lib/metadata";
-import {
-  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
-  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
-} from "@/lib/schema";
-import ArtVisaRefusalReviewPost from "./art-visa-refusal-review-post";
+import ReviewArtBlogPage from "./ReviewArtBlogPage";
 
-/** Temporary client review URL; remove after sign-off. Canonical live article stays on /blog/… */
+/** Temporary client review URL; remove after sign-off. Live article: /blog/how-to-appeal-visa-refusal-administrative-review-tribunal */
 export const metadata: Metadata = createMetadata({
-  title: `[Review] ${HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE}`,
-  description: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+  title: "[Review] How to Appeal a Visa Refusal at the ART | Bansal Lawyers",
+  description:
+    "Received an Australian visa refusal? Learn how to apply for ART review, check deadlines and fees, prepare evidence and understand the appeal process.",
   path: "/review-blog",
   noIndex: true,
   image: "/images/cases/court-case-review.webp",
 });
 
-export default ArtVisaRefusalReviewPost;
+export default ReviewArtBlogPage;
