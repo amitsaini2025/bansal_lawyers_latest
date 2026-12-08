@@ -170,6 +170,7 @@ export default function HowToAppealVisaRefusalArtPage() {
               category="Immigration Law"
               initialWords={4200}
               initialReadTime="17 min read"
+              freezeCounts
             />
           </div>
         </Container>

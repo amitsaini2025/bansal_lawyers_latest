@@ -133,6 +133,7 @@ export default function ReviewArtBlogPage() {
                 category="Immigration Law"
                 initialWords={4200}
                 initialReadTime="17 min read"
+                freezeCounts
               />
             </div>
 
@@ -168,7 +169,7 @@ export default function ReviewArtBlogPage() {
               <div className="art-visa-refusal-blog-featured">
                 <Image
                   src="/images/cases/court-case-review.webp"
-                  alt="How to Appeal Your Visa Refusal to the Administrative Review Tribunal"
+                  alt={HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE}
                   width={1200}
                   height={675}
                   priority

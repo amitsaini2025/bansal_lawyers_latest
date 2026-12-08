@@ -9,6 +9,8 @@ interface DynamicArticleMetaProps {
   initialReadTime?: string;
   authorName?: string;
   contentSelector?: string;
+  /** Keep published length/read time from CMS instead of client-side recount. */
+  freezeCounts?: boolean;
 }
 
 export function DynamicArticleMeta({
@@ -18,11 +20,15 @@ export function DynamicArticleMeta({
   initialReadTime,
   authorName = "Bansal Lawyers",
   contentSelector = "[data-blog-content]",
+  freezeCounts = false,
 }: DynamicArticleMetaProps) {
   const [words, setWords] = useState<number | undefined>(initialWords);
   const [readTime, setReadTime] = useState<string | undefined>(initialReadTime);
 
   useEffect(() => {
+    if (freezeCounts) {
+      return;
+    }
     // 1. Locate the article text container
     const element =
       document.querySelector(contentSelector) ||
@@ -36,7 +42,7 @@ export function DynamicArticleMeta({
       const clone = element.cloneNode(true) as HTMLElement;
       clone
         .querySelectorAll(
-          "script, style, aside, nav, button, svg, [aria-hidden='true'], footer"
+          "script, style, aside, nav, button, svg, [aria-hidden='true'], footer, .faq-split-layout, .faq-centered-layout"
         )
         .forEach((el) => el.remove());
 
@@ -58,7 +64,7 @@ export function DynamicArticleMeta({
         return () => window.cancelAnimationFrame(animationFrame);
       }
     }
-  }, [contentSelector]);
+  }, [contentSelector, freezeCounts]);
 
   return (
     <div

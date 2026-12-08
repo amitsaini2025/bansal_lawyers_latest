@@ -1083,8 +1083,6 @@ h3 {
   grid-template-columns: minmax(0, 1.3fr) minmax(18rem, 0.8fr);
   align-items: start;
   gap: clamp(2rem, 4vw, 3rem);
-  max-width: 56rem;
-  margin: 0 auto;
 }
 
 .art-visa-refusal-blog-featured {
