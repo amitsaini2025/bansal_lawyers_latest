@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { ArtVisaRefusalBlogLeadIntro } from "@/components/blog/ArtVisaRefusalBlogLeadIntro";
 import { ButtonLink, Faq } from "@/components/ui";
 import { howToAppealVisaRefusalArtFaqs } from "@/lib/how-to-appeal-visa-refusal-art-faqs";
 
@@ -35,6 +36,8 @@ const linkStyle = { color: "#0284c7", textDecoration: "underline" } as const;
 export function ArtVisaRefusalArtDocArticleBody() {
   return (
     <article data-blog-content style={{ width: "100%", display: "grid", gap: "0.25rem" }}>
+            <ArtVisaRefusalBlogLeadIntro />
+
             <div style={sectionWrap}>
               <h2 style={{ ...h2Style, marginTop: 0 }}>
                 What Is the Administrative Review Tribunal (ART)?

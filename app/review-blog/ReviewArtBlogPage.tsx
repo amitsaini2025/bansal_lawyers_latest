@@ -18,7 +18,6 @@ import {
   createArticleSchema,
   createBreadcrumbSchema,
   createLegalServiceSchema,
-  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_BREADCRUMB_LABEL,
   HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
   HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
 } from "@/lib/schema";
@@ -28,7 +27,7 @@ const REVIEW_BLOG_PATH = "/review-blog";
 const breadcrumbs = [
   { label: "Home", href: "/" },
   { label: "Blog", href: "/blog" },
-  { label: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_BREADCRUMB_LABEL },
+  { label: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE },
 ];
 
 const relatedImmigrationServices = [
@@ -102,85 +101,39 @@ export default function ReviewArtBlogPage() {
         }}
       />
 
-      {/* Hero Section - NO BADGE/PILL ABOVE H1 */}
+      <Breadcrumbs items={breadcrumbs} />
+
       <section
         className="art-visa-refusal-blog-hero"
         style={{
-          background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
-          color: "#ffffff",
-          padding: "3.5rem 0 3rem",
-          borderBottom: "1px solid rgba(255,255,255,0.08)",
+          background: "var(--navy-900)",
+          color: "var(--white)",
+          padding: "clamp(2.75rem, 5.5vw, 4.25rem) 0 clamp(2.25rem, 4.5vw, 3.25rem)",
+          position: "relative",
+          overflow: "hidden",
         }}
       >
         <Container>
-          <Breadcrumbs items={breadcrumbs} embedded />
-
           <div className="art-visa-refusal-blog-hero__grid">
             <div>
-            <h1
-              style={{
-                fontSize: "clamp(2rem, 3.8vw, 3rem)",
-                fontWeight: 800,
-                lineHeight: 1.2,
-                color: "#ffffff",
-                letterSpacing: "-0.02em",
-                marginBottom: "1.25rem",
-              }}
-            >
-              {HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE}
-            </h1>
-
-            <p
-              style={{
-                fontSize: "1.125rem",
-                lineHeight: 1.65,
-                color: "#cbd5e1",
-                marginBottom: "1rem",
-                maxWidth: "760px",
-              }}
-            >
-              If you want to appeal a visa refusal in Australia, you apply to the Administrative Review
-              Tribunal (ART). You need to lodge within the time limit in your Department of Home Affairs
-              letter, and the fee has to be paid by that same date. If the ART decides the Department got it
-              wrong, it can change the decision or send it back for another look. Not every refusal can be
-              reviewed, and some deadlines are tight, so the letter is where you start.
-            </p>
-
-            <p
-              style={{
-                fontSize: "1.05rem",
-                fontWeight: 600,
-                color: "#e2e8f0",
-                marginBottom: "0.5rem",
-                maxWidth: "760px",
-              }}
-            >
-              Here&apos;s the quick version:
-            </p>
-
-            <ol
-              style={{
-                fontSize: "1.05rem",
-                lineHeight: 1.65,
-                color: "#cbd5e1",
-                margin: "0 0 1.75rem",
-                paddingLeft: "1.35rem",
-                maxWidth: "760px",
-              }}
-            >
-              <li>Read your decision letter and find your review rights and deadline.</li>
-              <li>Write down every reason the Department gave for refusing.</li>
-              <li>Gather evidence that answers each reason.</li>
-              <li>Get advice, then lodge your ART review application and pay the fee on time.</li>
-              <li>Keep sending the ART evidence as your case moves along.</li>
-            </ol>
-
-            <DynamicArticleMeta
-              publishedDate="Dec 08, 2026"
-              category="Immigration Law"
-              initialWords={4200}
-              initialReadTime="17 min read"
-            />
+              <h1
+                style={{
+                  fontFamily: "var(--font-serif)",
+                  fontSize: "clamp(1.85rem, 4vw, 2.75rem)",
+                  lineHeight: 1.22,
+                  color: "var(--white)",
+                  margin: "0 0 1.25rem",
+                  fontWeight: 700,
+                }}
+              >
+                {HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE}
+              </h1>
+              <DynamicArticleMeta
+                publishedDate="Dec 08, 2026"
+                category="Immigration Law"
+                initialWords={4200}
+                initialReadTime="17 min read"
+              />
             </div>
 
             <HeroBookingPlaceholder
