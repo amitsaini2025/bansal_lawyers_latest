@@ -4,6 +4,7 @@ import { StructuredData } from "@/components/seo";
 import { DynamicArticleMeta } from "@/components/blog/DynamicArticleMeta";
 import { RecommendedArticles } from "@/components/blog/RecommendedArticles";
 import { ArtVisaRefusalArtDocArticleBody } from "@/components/blog/ArtVisaRefusalArtDocArticleBody";
+import { ArtVisaRefusalBlogLeadIntro } from "@/components/blog/ArtVisaRefusalBlogLeadIntro";
 import { howToAppealVisaRefusalArtFaqs } from "@/lib/how-to-appeal-visa-refusal-art-faqs";
 
 import {
@@ -135,6 +136,7 @@ export default function ReviewArtBlogPage() {
                 initialReadTime="17 min read"
                 freezeCounts
               />
+              <ArtVisaRefusalBlogLeadIntro variant="hero" />
             </div>
 
             <HeroBookingPlaceholder
