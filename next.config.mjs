@@ -72,6 +72,11 @@ const nextConfig = {
     };
     const manual = [
       {
+        source: "/review-blog",
+        destination: "/blog/how-to-appeal-visa-refusal-administrative-review-tribunal",
+        permanent: true,
+      },
+      {
         source: "/recent-cases",
         destination: "/success-stories",
         permanent: true,

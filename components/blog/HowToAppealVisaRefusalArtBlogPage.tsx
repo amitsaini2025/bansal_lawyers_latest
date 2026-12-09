@@ -1,12 +1,11 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 import { StructuredData } from "@/components/seo";
-import { DynamicArticleMeta } from "@/components/blog/DynamicArticleMeta";
-import { RecommendedArticles } from "@/components/blog/RecommendedArticles";
 import { ArtVisaRefusalArtDocArticleBody } from "@/components/blog/ArtVisaRefusalArtDocArticleBody";
 import { ArtVisaRefusalBlogLeadIntro } from "@/components/blog/ArtVisaRefusalBlogLeadIntro";
+import { DynamicArticleMeta } from "@/components/blog/DynamicArticleMeta";
+import { RecommendedArticles } from "@/components/blog/RecommendedArticles";
 import { howToAppealVisaRefusalArtFaqs } from "@/lib/how-to-appeal-visa-refusal-art-faqs";
-
 import {
   Breadcrumbs,
   Container,
@@ -16,14 +15,10 @@ import {
 } from "@/components/ui";
 import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import {
-  createArticleSchema,
-  createBreadcrumbSchema,
-  createLegalServiceSchema,
-  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+  createHowToAppealVisaRefusalArtBlogGraphSchema,
+  HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH,
   HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
 } from "@/lib/schema";
-
-const REVIEW_BLOG_PATH = "/review-blog";
 
 const breadcrumbs = [
   { label: "Home", href: "/" },
@@ -70,36 +65,13 @@ const relatedImmigrationServices = [
   },
 ];
 
-export default function ReviewArtBlogPage() {
+export function HowToAppealVisaRefusalArtBlogPage() {
   const turnstileSiteKey = getTurnstileSiteKey();
 
   return (
     <>
-      <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
       <StructuredData
-        data={createArticleSchema({
-          title: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
-          description: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
-          path: REVIEW_BLOG_PATH,
-          datePublished: "2026-12-08",
-          dateModified: "2026-12-08",
-          authorName: "Bansal Lawyers",
-        })}
-      />
-      <StructuredData data={createLegalServiceSchema()} />
-      <StructuredData
-        data={{
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: howToAppealVisaRefusalArtFaqs.map((item) => ({
-            "@type": "Question",
-            name: item.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: typeof item.answer === "string" ? item.answer : "",
-            },
-          })),
-        }}
+        data={createHowToAppealVisaRefusalArtBlogGraphSchema(howToAppealVisaRefusalArtFaqs)}
       />
 
       <Breadcrumbs items={breadcrumbs} />
@@ -147,7 +119,6 @@ export default function ReviewArtBlogPage() {
         </Container>
       </section>
 
-      {/* Trust bar */}
       <TrustBar
         items={[
           "Registered Australian Legal Practitioners",
@@ -157,7 +128,6 @@ export default function ReviewArtBlogPage() {
         ]}
       />
 
-      {/* Main Content Area */}
       <Section tone="white">
         <Container>
           <div
@@ -187,7 +157,6 @@ export default function ReviewArtBlogPage() {
 
               <ArtVisaRefusalArtDocArticleBody />
 
-              {/* Author / Legal Practice Box */}
               <div
                 style={{
                   display: "flex",
@@ -236,15 +205,13 @@ export default function ReviewArtBlogPage() {
                       margin: 0,
                     }}
                   >
-                    Bansal Lawyers provides specialized immigration law counsel,
-                    handling visa refusal appeals, character cancellation hearings,
-                    and complex jurisdictional matters before the Administrative
+                    Bansal Lawyers provides specialized immigration law counsel, handling visa refusal appeals,
+                    character cancellation hearings, and complex jurisdictional matters before the Administrative
                     Review Tribunal and the Federal Courts.
                   </p>
                 </div>
               </div>
 
-              {/* Related Immigration Practice Areas */}
               <div>
                 <h3
                   style={{
@@ -297,8 +264,7 @@ export default function ReviewArtBlogPage() {
               </div>
             </div>
 
-            {/* Recommended Articles Grid */}
-            <RecommendedArticles currentHref={REVIEW_BLOG_PATH} />
+            <RecommendedArticles currentHref={HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_PATH} />
           </div>
         </Container>
       </Section>
