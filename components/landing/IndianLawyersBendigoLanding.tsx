@@ -350,13 +350,14 @@ export function IndianLawyersBendigoLanding({
               </>
             }
           />
-          <ul className="points-list" style={{ marginTop: "1.25rem" }}>
+          <div className="shepparton-card-grid bendigo-india-australia-grid" role="list">
             {indiaAustraliaMatterPoints.map((item) => (
-              <li key={item.title} style={{ marginBottom: "1rem" }}>
-                <strong>{item.title}.</strong> {item.body}
-              </li>
+              <article key={item.title} className="shepparton-topic-card" role="listitem">
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </article>
             ))}
-          </ul>
+          </div>
         </Section>
 
         <Section tone="warm" id="courts-and-processes" className="shepparton-courts-section shepparton-card-section">
@@ -540,12 +541,12 @@ export function IndianLawyersBendigoLanding({
                 join.
               </p>
             </article>
-            <article className="service-text-block">
+            <article className="service-text-block bendigo-consultation-documents">
               <h3>Documents to Prepare Before Your Consultation</h3>
               <p>
                 Bring what you have. If something&apos;s missing, come anyway, and we&apos;ll tell you what else to look for.
               </p>
-              <ul className="points-list">
+              <ul className="bendigo-documents-list">
                 {consultationDocuments.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -631,7 +632,14 @@ export function IndianLawyersBendigoLanding({
           </>
         }
         action={{ label: "Book a Consultation", href: "/contact" }}
-        hideCard
+        secondaryAction={{ label: `Call ${businessDetails.nationalLine}`, href: businessDetails.nationalLineTel }}
+        phone={businessDetails.nationalLine}
+        phoneLabel="Call the Office"
+        badges={[
+          "English, Hindi and Punjabi",
+          "Phone and video from Bendigo",
+          "Family, criminal, civil, commercial and property law",
+        ]}
       />
 
       <Section tone="warm" id="office" className="bendigo-office-section">

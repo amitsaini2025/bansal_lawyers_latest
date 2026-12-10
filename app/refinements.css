@@ -694,10 +694,14 @@ html { scroll-padding-top: 8.5rem; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.indian-lawyers-ballarat-page .shepparton-why-grid,
-.indian-lawyers-bendigo-page .shepparton-why-grid {
+.indian-lawyers-ballarat-page .shepparton-why-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.85rem, 1.75vw, 1.25rem);
+}
+
+.indian-lawyers-bendigo-page .shepparton-why-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.45rem);
 }
 
 .indian-lawyers-ballarat-page #why-choose .service-text-block {
@@ -807,8 +811,9 @@ html { scroll-padding-top: 8.5rem; }
   max-width: none;
 }
 
-.indian-lawyers-shepparton-page,
-.indian-lawyers-ballarat-page .shepparton-card-grid {
+.indian-lawyers-shepparton-page .shepparton-card-grid,
+.indian-lawyers-ballarat-page .shepparton-card-grid,
+.indian-lawyers-bendigo-page .bendigo-india-australia-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.15rem, 2.5vw, 1.65rem);
@@ -899,10 +904,107 @@ html { scroll-padding-top: 8.5rem; }
 }
 
 @media (max-width: 900px) {
-  .indian-lawyers-shepparton-page,
-.indian-lawyers-ballarat-page .shepparton-card-grid {
+  .indian-lawyers-shepparton-page .shepparton-card-grid,
+  .indian-lawyers-ballarat-page .shepparton-card-grid,
+  .indian-lawyers-bendigo-page .bendigo-india-australia-grid {
     grid-template-columns: 1fr;
   }
+}
+
+.indian-lawyers-bendigo-page #india-australia-matters .shepparton-topic-card p {
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.indian-lawyers-bendigo-page #india-australia-matters .shepparton-topic-card p a {
+  font-weight: 500;
+}
+
+/* Bendigo — Meet Ajay: pull text closer to portrait */
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: clamp(1.1rem, 2.25vw, 1.75rem);
+  align-items: start;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__media--portrait {
+  width: min(100%, 21rem);
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__content h2 {
+  margin-bottom: 0.85rem;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .prose {
+  max-width: none;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .prose p + p {
+  margin-top: 0.85rem;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__action {
+  margin-top: 1.35rem;
+}
+
+@media (max-width: 960px) {
+  .indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__media--portrait {
+    justify-self: center;
+    width: min(100%, 19rem);
+  }
+}
+
+/* Bendigo — consultation: row 1 = three cards, row 2 = documents */
+.indian-lawyers-bendigo-page #consultation .service-detail-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+  align-items: stretch;
+}
+
+.indian-lawyers-bendigo-page #consultation .bendigo-consultation-documents {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1024px) {
+  .indian-lawyers-bendigo-page #consultation .service-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-bendigo-page #consultation .service-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bendigo — consultation documents list (matches content brief: simple bullets) */
+
+.indian-lawyers-bendigo-page .bendigo-documents-list {
+  margin: 1rem 0 0;
+  padding-left: 1.35rem;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.indian-lawyers-bendigo-page .bendigo-documents-list li {
+  padding-left: 0.35rem;
+  font-weight: 400;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.indian-lawyers-bendigo-page .bendigo-documents-list li + li {
+  margin-top: 0.5rem;
+}
+
+.indian-lawyers-bendigo-page .bendigo-documents-list li::marker {
+  color: var(--navy-950);
 }
 
 /* Bendigo — tighter footer: Speak with us + Melbourne office */
