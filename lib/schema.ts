@@ -551,6 +551,154 @@ export function createIndianLawyersBallaratPageGraphSchema(faqs: FaqItem[]) {
   };
 }
 
+export const INDIAN_LAWYERS_BENDIGO_PAGE_TITLE =
+  "Indian Lawyers in Bendigo: Family, Criminal, Civil & Commercial Law";
+export const INDIAN_LAWYERS_BENDIGO_PAGE_DESCRIPTION =
+  "Looking for Indian lawyers in Bendigo? Bansal Lawyers assists with family, divorce, criminal, civil, commercial and property law matters. Contact our team.";
+
+const INDIAN_LAWYERS_BENDIGO_SERVICE_DESCRIPTION =
+  "Bansal Lawyers provides legal advice and assistance to clients in Bendigo through phone and secure video consultations, covering family, divorce, criminal, civil, commercial and property matters.";
+
+/** Indian lawyers Bendigo page JSON-LD @graph per content brief. */
+export function createIndianLawyersBendigoPageGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}/indian-lawyers-bendigo`;
+  const pageId = `${pageUrl}#webpage`;
+  const serviceId = `${pageUrl}#service`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+  const melbourneOfficeAddress = {
+    "@type": "PostalAddress" as const,
+    streetAddress: businessDetails.streetAddress,
+    addressLocality: businessDetails.addressLocality,
+    addressRegion: businessDetails.addressRegion,
+    postalCode: businessDetails.postalCode,
+    addressCountry: businessDetails.addressCountry,
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": legalServiceId,
+        name: businessDetails.name,
+        url: homeUrl,
+        telephone: ["1300 226 725", "+61 422 905 860"],
+        email: businessDetails.email,
+        address: melbourneOfficeAddress,
+        areaServed: {
+          "@type": "City",
+          name: "Bendigo",
+          containedInPlace: {
+            "@type": "State",
+            name: "Victoria",
+          },
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:30",
+          closes: "18:00",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: "+61 422 905 860",
+          email: businessDetails.email,
+          contactType: "Legal enquiries",
+          availableLanguage: ["en", "hi", "pa"],
+        },
+      },
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_BENDIGO_PAGE_TITLE,
+        description: INDIAN_LAWYERS_BENDIGO_PAGE_DESCRIPTION,
+        inLanguage: "en-AU",
+        about: { "@id": legalServiceId },
+        mainEntity: { "@id": serviceId },
+        breadcrumb: { "@id": breadcrumbId },
+      },
+      {
+        "@type": "Service",
+        "@id": serviceId,
+        name: "Legal Services for Clients in Bendigo",
+        serviceType: [
+          "Family Law",
+          "Divorce Law",
+          "Criminal Law",
+          "Civil Law",
+          "Debt Disputes",
+          "Commercial Law",
+          "Property Law",
+          "Conveyancing-related Legal Advice",
+        ],
+        description: INDIAN_LAWYERS_BENDIGO_SERVICE_DESCRIPTION,
+        provider: { "@id": legalServiceId },
+        areaServed: {
+          "@type": "City",
+          name: "Bendigo",
+          containedInPlace: {
+            "@type": "State",
+            name: "Victoria",
+          },
+        },
+        availableChannel: [
+          {
+            "@type": "ServiceChannel",
+            name: "Phone Consultation",
+          },
+          {
+            "@type": "ServiceChannel",
+            name: "Video Consultation",
+          },
+          {
+            "@type": "ServiceChannel",
+            name: "In-person Consultation at Melbourne Office",
+            serviceLocation: {
+              "@type": "Place",
+              name: "Bansal Lawyers Melbourne Office",
+              address: melbourneOfficeAddress,
+            },
+          },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Indian Lawyers in Bendigo",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              item.answerText ??
+              (typeof item.answer === "string" ? item.answer : ""),
+          },
+        })),
+      },
+    ],
+  };
+}
+
 /** Indian lawyers Melbourne page JSON-LD @graph: WebPage, CreativeWork, FAQPage. */
 export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
   const pageUrl = `${siteUrl}/indian-lawyers-melbourne`;

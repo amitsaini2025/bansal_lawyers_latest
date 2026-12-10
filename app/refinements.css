@@ -694,7 +694,8 @@ html { scroll-padding-top: 8.5rem; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.indian-lawyers-ballarat-page .shepparton-why-grid {
+.indian-lawyers-ballarat-page .shepparton-why-grid,
+.indian-lawyers-bendigo-page .shepparton-why-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.85rem, 1.75vw, 1.25rem);
 }
@@ -709,7 +710,8 @@ html { scroll-padding-top: 8.5rem; }
 }
 
 .indian-lawyers-shepparton-page .trust-bar--shepparton-hub .trust-bar__label,
-.indian-lawyers-ballarat-page .trust-bar--ballarat-hub .trust-bar__label {
+.indian-lawyers-ballarat-page .trust-bar--ballarat-hub .trust-bar__label,
+.indian-lawyers-bendigo-page .trust-bar--bendigo-hub .trust-bar__label {
   font-size: clamp(0.82rem, 1.1vw, 0.92rem);
   line-height: 1.35;
 }
@@ -741,14 +743,16 @@ html { scroll-padding-top: 8.5rem; }
 
 @media (max-width: 1100px) {
   .indian-lawyers-shepparton-page .shepparton-why-grid,
-  .indian-lawyers-ballarat-page .shepparton-why-grid {
+  .indian-lawyers-ballarat-page .shepparton-why-grid,
+.indian-lawyers-bendigo-page .shepparton-why-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .indian-lawyers-shepparton-page .shepparton-why-grid,
-  .indian-lawyers-ballarat-page .shepparton-why-grid {
+  .indian-lawyers-ballarat-page .shepparton-why-grid,
+.indian-lawyers-bendigo-page .shepparton-why-grid {
     grid-template-columns: 1fr;
   }
 }
