@@ -3464,6 +3464,10 @@ a.who-we-help-chip {
   min-height: 0;
 }
 
+.cta-section__grid--text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 @media (max-width: 768px) {
   .cta-section__grid--hide-content .cta-section__content {
     display: none;

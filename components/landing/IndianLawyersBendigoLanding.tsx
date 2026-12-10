@@ -21,7 +21,7 @@ import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { indianLawyersBendigoFaqs } from "@/lib/indian-lawyers-bendigo-faqs";
 import { indianLawyersMelbourneTestimonials } from "@/lib/indian-lawyers-melbourne-testimonials";
 import { createIndianLawyersBendigoPageGraphSchema } from "@/lib/schema";
-import { businessDetails, officeHoursDescription } from "@/lib/site";
+import { businessDetails } from "@/lib/site";
 
 const proseLead = {
   fontSize: "1.08rem",
@@ -589,31 +589,26 @@ export function IndianLawyersBendigoLanding({
         text={
           <>
             <p>
-              Some legal matters run on strict time limits, so it is far easier to talk before a deadline than after
-              one. If you want <strong>Indian lawyers in Bendigo</strong> who will explain things in your language, we
-              are here to listen and tell you where you stand. We meet Bendigo clients by phone or video, in English,
-              Hindi or Punjabi.
+              Some legal matters run on strict time limits, so it&apos;s far easier to talk before a deadline than after
+              one. If you want <strong>Indian lawyers in Bendigo</strong> who&apos;ll explain things in your language,
+              we&apos;re here to listen and tell you where you stand. We meet Bendigo clients by phone or video, in
+              English, Hindi or Punjabi.
             </p>
-            <p style={{ marginTop: "0.75rem" }}>
+            <p className="bendigo-speak-cta__contact-line">
               Call <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
               <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>, or email{" "}
-              <a href={businessDetails.emailMailto}>{businessDetails.email}</a>. Our office is at {businessDetails.address}
-              . {officeHoursDescription} Melbourne time.
+              <a href={businessDetails.emailMailto}>{businessDetails.email}</a>.
+            </p>
+            <p className="bendigo-speak-cta__hours-line">
+              <strong>Hours:</strong> Monday to Friday, 9:30 am to 6 pm Melbourne time.
             </p>
           </>
         }
         action={{ label: "Book a Consultation", href: "/contact" }}
-        secondaryAction={{ label: `Call ${businessDetails.nationalLine}`, href: businessDetails.nationalLineTel }}
-        phone={businessDetails.nationalLine}
-        phoneLabel="Call the Office"
-        badges={[
-          "English, Hindi and Punjabi",
-          "Phone and video from Bendigo",
-          "Family, criminal, civil, commercial and property law",
-        ]}
+        hideCard
       />
 
-      <Section tone="warm" id="office">
+      <Section tone="warm" id="office" className="bendigo-office-section">
         <Container>
           <div className="location-grid">
             <div>

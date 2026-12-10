@@ -14,6 +14,8 @@ export type CtaSectionProps = {
   phone?: string;
   phoneLabel?: string;
   badges?: string[];
+  /** Hide the right-hand phone/actions card (text-only CTA layout). */
+  hideCard?: boolean;
 };
 
 export function CtaSection({
@@ -31,6 +33,7 @@ export function CtaSection({
     "Prompt response to urgent matters",
     "Melbourne CBD & virtual appointments",
   ],
+  hideCard = false,
 }: CtaSectionProps) {
   const telDigits = phone.replace(/[^+\d]/g, "");
 
@@ -39,9 +42,11 @@ export function CtaSection({
       <Container>
         <div
           className={
-            hideContent
-              ? "cta-section__grid cta-section__grid--hide-content"
-              : "cta-section__grid"
+            hideCard
+              ? "cta-section__grid cta-section__grid--text-only"
+              : hideContent
+                ? "cta-section__grid cta-section__grid--hide-content"
+                : "cta-section__grid"
           }
         >
           <div
@@ -61,6 +66,7 @@ export function CtaSection({
             )}
           </div>
 
+          {!hideCard && (
           <div className="cta-section__card">
             <div className="cta-card__badge-row">
               <span className="cta-card__pulse-dot" aria-hidden="true" />
@@ -121,6 +127,7 @@ export function CtaSection({
               </ul>
             )}
           </div>
+          )}
         </div>
       </Container>
     </section>

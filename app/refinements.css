@@ -904,3 +904,24 @@ html { scroll-padding-top: 8.5rem; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Bendigo — tighter footer: Speak with us + Melbourne office */
+.site-main--refined .indian-lawyers-bendigo-page #faqs.section {
+  padding-bottom: clamp(1rem, 2vw, 1.35rem);
+}
+
+.site-main--refined .indian-lawyers-bendigo-page #speak-with-us.cta-section {
+  padding-block: clamp(1.75rem, 3.5vw, 2.35rem) clamp(1rem, 2vw, 1.35rem);
+}
+
+.indian-lawyers-bendigo-page #speak-with-us .cta-section__text p + p {
+  margin-top: 0.5rem;
+}
+
+.indian-lawyers-bendigo-page #speak-with-us .cta-section__content h2 {
+  margin-bottom: 0.85rem;
+}
+
+.site-main--refined .indian-lawyers-bendigo-page #office.bendigo-office-section.section {
+  padding-top: clamp(1rem, 2vw, 1.35rem);
+}
