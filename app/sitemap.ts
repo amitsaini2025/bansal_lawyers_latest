@@ -608,6 +608,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/indian-lawyers-geelong",
     "/indian-lawyers-shepparton",
     "/indian-lawyers-ballarat",
+    "/indian-lawyers-bendigo",
   ] as const;
 
   const additionalRoutes: MetadataRoute.Sitemap = additionalPublicRoutes.map(
