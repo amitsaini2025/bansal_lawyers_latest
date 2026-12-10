@@ -54,74 +54,62 @@ const thTdStyle = {
 
 const bendigoCourtRows = [
   {
-    matter: "Criminal charges (most matters)",
-    venue: "Magistrates' Court of Victoria, at Bendigo Law Courts, 188 Hargreaves Street",
-    note: "Arrive about 30 minutes early for criminal court dates",
+    matter: "Criminal charges (most)",
+    venue: "Magistrates' Court of Victoria, at Bendigo Law Courts",
   },
   {
     matter: "Family violence and personal safety intervention orders",
     venue: "Magistrates' Court of Victoria, at Bendigo Law Courts",
-    note: "Call 000 if you are in immediate danger",
   },
   {
     matter: "Civil claims up to $100,000",
     venue: "Magistrates' Court of Victoria",
-    note: "Check your court papers for the exact court and date",
   },
   {
-    matter: "Tenancy, consumer and building disputes",
+    matter: "Some smaller civil disputes (tenancy, consumer, building)",
     venue: "VCAT, which also sits at Bendigo Law Courts",
-    note: "The tribunal depends on the type of dispute",
   },
   {
-    matter: "Criminal charges against young people and child protection",
+    matter: "Criminal charges against young people and child protection matters",
     venue: "Children's Court of Victoria",
-    note: "Separate from adult criminal matters",
   },
   {
     matter: "Divorce, parenting and property",
-    venue: "Federal Circuit and Family Court of Australia",
-    note: "Sits in Bendigo on a visiting basis. Documents are filed on the Commonwealth Courts Portal or at the Melbourne registry",
+    venue:
+      "Federal Circuit and Family Court of Australia (sits in Bendigo on a visiting basis; documents are filed on the Commonwealth Courts Portal or at the Melbourne registry)",
   },
   {
     matter: "Serious or higher-value matters and appeals",
     venue: "County Court and Supreme Court of Victoria, at Bendigo Law Courts",
-    note: "Not every matter starts in these courts",
   },
 ] as const;
 
-const indiaAustraliaTopics: {
-  eyebrow: string;
-  title: string;
-  description: ReactNode;
-}[] = [
+const indiaAustraliaMatterPoints: { title: string; body: ReactNode }[] = [
   {
-    eyebrow: "Overseas property",
     title: "Property in India and a separation",
-    description:
-      "The Federal Circuit and Family Court can take overseas property into account in a settlement, such as a house, land or business interest. An Australian order binds the spouses but does not automatically change title records in India, which usually needs a transfer and advice from a lawyer in India.",
+    body:
+      "When the Federal Circuit and Family Court decides a property settlement, it can take overseas property into account. That can include a house, land or a business interest in India. An Australian order binds you and your spouse, but it does not by itself change title records in India. A transfer there can need further steps, and a lawyer in India is usually needed for those.",
   },
   {
-    eyebrow: "Money between families",
     title: "Gifts, loans and dowry",
-    description:
-      "Money from parents or relatives is often part of a settlement dispute. Since 10 June 2025, the Family Law Act treats dowry abuse as an example of economic or financial abuse, which the court can consider as family violence.",
+    body:
+      "Money from parents or relatives often comes up in a property settlement. Since 10 June 2025, the Family Law Act has named dowry abuse as an example of economic or financial abuse, which the court can consider as family violence.",
   },
   {
-    eyebrow: "Estate planning",
     title: "Wills for assets in both countries",
-    description:
-      "Land in India is governed by Indian law, so an Australian will may not be enough on its own. Many people need both an Australian and an Indian will, drafted so one does not cancel out the other. Indian succession rules can differ by religion.",
+    body:
+      "Land in India is dealt with under the law of the place where it sits, so an Australian will may not be enough on its own. Many people need both an Australian will and an Indian will, drafted carefully so one does not cancel out the other. Indian succession rules can differ by religion.",
   },
   {
-    eyebrow: "Documents for India",
     title: "Power of attorney for use in India",
-    description: (
+    body: (
       <>
-        A power of attorney for India may need to be signed before a notary public, apostilled through DFAT because both
-        countries are parties to the Apostille Convention, and completed with stamping or registration in India. We can{" "}
+        If you need someone to act for you in India, a power of attorney for that purpose may need to be signed before a
+        notary public. We are not a notary public, so we will refer you to one. Both Australia and India are parties to
+        the Apostille Convention, so a DFAT apostille is usually the next step, followed by stamping or registration in
+        India. We can help with the Australian side of preparing the document. See also our{" "}
         <Link href="/property-lawyers-melbourne/indian-power-of-attorney-lawyer-melbourne/">
-          advise on preparing documents for use overseas
+          Indian power of attorney advice
         </Link>
         .
       </>
@@ -130,11 +118,11 @@ const indiaAustraliaTopics: {
 ];
 
 const chooseLawyerQuestions = [
-  "Do you regularly act in matters like mine, whether family, criminal, civil, commercial or property?",
-  "Are you a registered lawyer? You can check the Victorian Legal Services Board and Commissioner's register.",
-  "Who will I speak to, and do they speak Hindi or Punjabi? Court documents are still in English, so interpreters may still be needed.",
-  "Does any part of my matter need a lawyer in India, for example to transfer title?",
-  "Can I have the costs in writing before work starts?",
+  "Do you regularly act in matters like mine, whether that's family, criminal, civil, commercial or property?",
+  "Are you a registered lawyer? You can check the Victorian Legal Services Board and Commissioner's register of lawyers.",
+  "Who will I speak to, and do they speak Hindi or Punjabi? Court documents are still in English, and some hearings may still need an interpreter.",
+  "Does any part of my matter need a lawyer in India, such as a transfer of title or a case already filed there?",
+  "Can I have the costs in writing, and what happens if they change?",
 ];
 
 const consultationDocuments = [
@@ -171,14 +159,19 @@ export function IndianLawyersBendigoLanding({
         intro={
           <>
             <p>
-              Bansal Lawyers helps people in Bendigo with family, divorce, criminal, civil, commercial and property
-              matters. Our office is in the Melbourne CBD, but you can speak with us by phone or secure video if you
-              have been searching for <strong>Indian lawyers in Bendigo</strong>.
+              Bansal Lawyers is a Melbourne law firm that assists individuals, families and business owners with
+              family, divorce, criminal, civil, commercial and property matters. If you are looking for{" "}
+              <strong>Indian lawyers in Bendigo</strong>, you can speak with us in English, Hindi or Punjabi by phone or
+              secure video.
             </p>
             <p style={{ marginTop: "0.75rem" }}>
-              We advise on Australian and Victorian law only. When your situation also involves India, such as a
-              marriage there, family property or relatives overseas, we explain what can be handled here and when you
-              may need a lawyer in India as well.
+              Our office is at Level 8, 278 Collins Street in Melbourne, so we are not in Bendigo itself. You can visit
+              us in the city when you need to, or get started remotely from Bendigo.
+            </p>
+            <p style={{ marginTop: "0.75rem" }}>
+              We also help when your situation involves both countries, such as a marriage in India, property overseas
+              or relatives abroad. We advise on Australian and Victorian law, and we will tell you early when you need a
+              lawyer in India too.
             </p>
           </>
         }
@@ -215,13 +208,18 @@ export function IndianLawyersBendigoLanding({
             body={
               <>
                 <p style={proseLead}>
-                  Legal problems rarely stay in one box. A separation can affect a visa, and a business dispute can
-                  involve property in two countries.
+                  Many people searching for <strong>Indian lawyers in Bendigo</strong> need help with matters that
+                  cross borders, whether that is family, money, property or relatives in two countries.
                 </p>
                 <p style={proseBody}>
-                  If you would be more comfortable in Hindi or Punjabi, tell us when you book. Court documents are
-                  prepared in English, but we can talk through them with you before you sign or respond. We advise on
-                  Australian law only, and we will tell you clearly where you will also need a lawyer in India.
+                  <Link href="/about/ajay-bansal/">Ajay Bansal</Link>, Director and Principal Lawyer, speaks English,
+                  Hindi and Punjabi. Tell us your language preference when you book. Our office is in the Melbourne CBD,
+                  and we act for clients across Victoria. Family members in India can often join a consultation by phone
+                  or video if you let us know when you book.
+                </p>
+                <p style={proseBody}>
+                  We advise on <strong>Australian law only</strong>, and we will explain clearly when part of your matter
+                  also needs a lawyer in India.
                 </p>
               </>
             }
@@ -231,101 +229,110 @@ export function IndianLawyersBendigoLanding({
         <Section tone="warm" id="legal-services">
           <SectionHeader
             title="Our Legal Services in Bendigo"
-            intro="Here's what we can help with, and what usually comes up in each area. Not sure where your problem fits? Tell us what happened and we'll work it out together."
+            intro="We work across six areas of law so we can look at your situation as a whole, not just one issue at a time."
           />
           <div className="service-detail-grid shepparton-services-grid">
             <article className="service-text-block" id="family-law">
-              <h3>Indian Divorce Lawyers in Bendigo – Family Law</h3>
+              <h3>Family Lawyers for Indian Families in Bendigo</h3>
               <p>
-                Family law covers children, money and safety when a relationship ends. People looking for{" "}
-                <strong>Indian family lawyers in Bendigo</strong> often have relatives in two countries, which adds
-                another layer.
+                Separation is rarely tidy, especially when you married in India, your parents helped buy the house and
+                relatives overseas have strong views. If you are looking for <strong>Indian family lawyers in Bendigo</strong>
+                , we advise on separation, parenting arrangements, property settlement, consent orders and family violence
+                matters.
               </p>
               <p>
-                We advise on parenting arrangements,{" "}
-                <Link href="/family-lawyers-melbourne/property-settlement-lawyer-melbourne/">
-                  property settlements
+                Most parents must try family dispute resolution before asking a court for parenting orders, with
+                exceptions for urgency and family violence. We can help you{" "}
+                <Link href="/family-lawyers-melbourne/child-custody-lawyer-melbourne/">
+                  sort out parenting arrangements
                 </Link>
-                , consent orders and family violence matters, including intervention orders. Most parents must try
-                family dispute resolution before asking a court for parenting orders, with exceptions for urgency and
-                family violence. In danger now? Call 000.
+                . Intervention orders are decided in the Magistrates&apos; Court. In danger now? Call 000.
               </p>
             </article>
 
             <article className="service-text-block" id="divorce-law">
-              <h3>Divorce Lawyers in Bendigo</h3>
+              <h3>Indian Divorce Lawyers in Bendigo</h3>
               <p>
-                You can apply for divorce in Australia after 12 months of separation if you meet the eligibility rules.
-                People searching for <strong>Indian divorce lawyers in Bendigo</strong> often ask whether an overseas
-                marriage or divorce is recognised here.
+                Did you marry in India and separate here? You can generally apply for a divorce in Australia once you have
+                been separated for 12 months. You or your spouse also needs to be an Australian citizen, treat Australia as
+                your permanent home, or have lived here ordinarily for the 12 months before applying.
               </p>
               <p>
-                If your marriage was registered in India, you can generally still apply here if you meet the citizenship
-                or residence tests. Bring your marriage certificate, with translation if it is not in English, your
-                separation date and details of any children. We explain{" "}
-                <Link href="/family-lawyers-melbourne/divorce-lawyer-melbourne/">what a divorce application involves</Link>
-                .
+                If you are after <strong>Indian divorce lawyers in Bendigo</strong>, we can{" "}
+                <Link href="/family-lawyers-melbourne/divorce-lawyer-melbourne/">
+                  prepare your divorce application
+                </Link>
+                , explain what the court looks at, and plan what comes next. A divorce only ends the marriage. Property
+                and parenting are separate. Married couples generally have 12 months from the day the divorce order takes
+                effect to apply for property orders, so do not let that date slip.
               </p>
             </article>
 
             <article className="service-text-block" id="criminal-law">
               <h3>Indian Criminal Lawyers in Bendigo</h3>
               <p>
-                Get advice before you explain your side to police. If you are looking for{" "}
-                <strong>Indian criminal lawyers in Bendigo</strong>, timing matters.
+                A charge, a police interview or a court date can knock the wind out of you. If you need{" "}
+                <strong>Indian criminal lawyers in Bendigo</strong>, we advise on assault and property charges, traffic
+                offences and licence suspensions, bail applications and breaches of intervention orders.
               </p>
               <p>
-                You must give your name and address when police have a lawful reason to ask, but you can generally
-                answer &quot;no comment&quot; to other questions, with some exceptions. We review charges, evidence and
-                options <Link href="/criminal-lawyers-melbourne/">before your first court hearing</Link>. Many Bendigo
-                criminal matters are heard at Bendigo Law Courts. For language help at court, TIS National is 131 450. The
-                court registry can be reached on (03) 9087 5733.
+                Most criminal charges start in the Magistrates&apos; Court, which deals with all summary offences and some
+                more serious ones. We will read the charge sheet with you, explain what the police have to prove and go
+                through your options in English, Hindi or Punjabi. If you would like a lawyer to{" "}
+                <Link href="/criminal-lawyers-melbourne/court-representation-lawyer-melbourne/">
+                  speak for you in court
+                </Link>
+                , tell us the court and your date early. Victoria Legal Aid duty lawyers are sometimes available at court
+                for people who qualify.
               </p>
             </article>
 
             <article className="service-text-block" id="civil-law">
               <h3>Civil and Debt Dispute Lawyers in Bendigo</h3>
               <p>
-                A civil dispute is a non-criminal argument about money, contracts or property. If you are searching for{" "}
-                <strong>Indian civil lawyers in Bendigo</strong>, start by gathering the paperwork.
+                Money disputes with relatives, landlords or business partners are stressful. If you are searching for{" "}
+                <strong>Indian civil lawyers in Bendigo</strong>, we help with contract disputes, unpaid invoices, letters
+                of demand and legal notices.
               </p>
               <p>
-                We help with contract disagreements, debt recovery and property disputes. Many matters settle through{" "}
-                <Link href="/civil-lawyers-melbourne/">negotiation and mediation</Link>. VCAT hears some disputes; the
-                Magistrates&apos; Court hears civil claims up to $100,000.
+                The Magistrates&apos; Court hears civil claims up to $100,000. Smaller disputes can go to VCAT depending
+                on the type of matter. Many cases settle through{" "}
+                <Link href="/civil-lawyers-melbourne/">negotiation and mediation</Link> once the paperwork is clear.
               </p>
             </article>
 
             <article className="service-text-block" id="commercial-law">
               <h3>Indian Commercial Lawyers in Bendigo</h3>
               <p>
-                Commercial law covers how businesses run and what happens when owners disagree. People looking for{" "}
-                <strong>Indian commercial lawyers in Bendigo</strong> often run businesses with family.
+                Family businesses, supplier problems and unpaid invoices come up often. People looking for{" "}
+                <strong>Indian commercial lawyers in Bendigo</strong> often need contracts reviewed or disputes sorted
+                before they escalate.
               </p>
               <p>
-                In a partner dispute, we look at the records and payments first. We assist with shareholder disputes
-                such as deadlocks and buy-outs, and we review supplier and customer contracts. If you are{" "}
+                We review and draft contracts, partnership and shareholder agreements, loan agreements and documents for{" "}
                 <Link href="/commercial-lawyers-melbourne/business-sale-purchase-lawyer-melbourne/">
                   buying or selling a business
                 </Link>
-                , have the contract reviewed before you sign.
+                , and we advise on debt recovery when money is owed.
               </p>
             </article>
 
             <article className="service-text-block" id="property-law">
               <h3>Property and Conveyancing Lawyers in Bendigo</h3>
               <p>
-                We review contracts of sale and Section 32 vendor statements and provide conveyancing-related legal
-                advice. Buyers who look for <strong>Indian property lawyers in Bendigo</strong> often want the contract
-                checked before signing.
+                Buying, selling or leasing is a big decision, and the small print is where problems hide. If you want{" "}
+                <strong>Indian property lawyers in Bendigo</strong>, we review contracts of sale and Section 32 vendor
+                statements and give conveyancing-related legal advice. We also help with commercial leases, residential
+                tenancy issues and property disputes.
               </p>
               <p>
-                We also help with commercial leases, residential tenancy issues and property disputes. Property in India
-                works differently, and we cover cross-border points in the section below. We can{" "}
+                If you are buying, we compare the Section 32 statement with what you have been told. If you are selling,
+                we check your disclosure is complete. We can go through the paperwork with you by phone or video, and it
+                is far easier to{" "}
                 <Link href="/property-lawyers-melbourne/property-contract-review-lawyer-melbourne/">
                   check the contract before signing
-                </Link>
-                .
+                </Link>{" "}
+                than to unpick it later. Property in India works differently, and we cover that below.
               </p>
             </article>
           </div>
@@ -336,27 +343,26 @@ export function IndianLawyersBendigoLanding({
             title="Legal Matters Involving India and Australia"
             intro={
               <>
-                Many clients married in India, own property there or run businesses with relatives.{" "}
+                Many of our clients married in India, own a flat or land there, or run a business with relatives. Some of
+                those questions are answered by Australian law and others by Indian law.{" "}
                 <strong>We advise on Australian law only</strong>, and we will tell you where you will also need a lawyer
                 in India.
               </>
             }
           />
-          <div className="shepparton-card-grid" role="list">
-            {indiaAustraliaTopics.map((topic) => (
-              <article key={topic.title} className="shepparton-topic-card" role="listitem">
-                <span className="eyebrow">{topic.eyebrow}</span>
-                <h3>{topic.title}</h3>
-                <p>{topic.description}</p>
-              </article>
+          <ul className="points-list" style={{ marginTop: "1.25rem" }}>
+            {indiaAustraliaMatterPoints.map((item) => (
+              <li key={item.title} style={{ marginBottom: "1rem" }}>
+                <strong>{item.title}.</strong> {item.body}
+              </li>
             ))}
-          </div>
+          </ul>
         </Section>
 
         <Section tone="warm" id="courts-and-processes" className="shepparton-courts-section shepparton-card-section">
           <SectionHeader
             title="Courts and Legal Processes for Bendigo Clients"
-            intro="Bendigo Law Courts at 188 Hargreaves Street houses five courts and tribunals. The table below is a guide only. Always check your own court papers for the exact place and date."
+            intro="If you are dealing with a charge or a court date in Bendigo, the venue depends on the matter. Most local hearings are at Bendigo Law Courts, 188 Hargreaves Street. The building houses five courts and tribunals. The table below is a guide only. Always check your own court papers for the exact place and date."
           />
           <div style={{ overflowX: "auto" }}>
             <table style={tableStyle}>
@@ -364,9 +370,8 @@ export function IndianLawyersBendigoLanding({
                 <tr>
                   <th style={{ ...thTdStyle, background: "var(--surface-alt)", fontWeight: 600 }}>Your matter</th>
                   <th style={{ ...thTdStyle, background: "var(--surface-alt)", fontWeight: 600 }}>
-                    Where it generally goes
+                    Where it&apos;s usually heard
                   </th>
-                  <th style={{ ...thTdStyle, background: "var(--surface-alt)", fontWeight: 600 }}>Good to know</th>
                 </tr>
               </thead>
               <tbody>
@@ -374,12 +379,15 @@ export function IndianLawyersBendigoLanding({
                   <tr key={row.matter}>
                     <td style={thTdStyle}>{row.matter}</td>
                     <td style={thTdStyle}>{row.venue}</td>
-                    <td style={thTdStyle}>{row.note}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p style={{ ...proseBody, marginTop: "1.25rem" }}>
+            For criminal court dates, aim to arrive about 30 minutes early. If you need language help at court, TIS
+            National is 131 450. The Bendigo Law Courts registry can be reached on (03) 9087 5733.
+          </p>
         </Section>
 
         <Section tone="white" id="how-to-choose">
@@ -387,11 +395,18 @@ export function IndianLawyersBendigoLanding({
             <div className="contact-intro-main">
               <h2>How to Choose the Right Indian Lawyer in Bendigo</h2>
               <p style={proseLead}>
-                Choose a lawyer with regular experience in your type of matter, knowledge of Victorian law and courts,
-                language support if you need it, and written cost estimates. There is no official ranking for the{" "}
-                <strong>best Indian lawyer in Bendigo</strong>, so compare lawyers on things you can actually check.
+                Choose a lawyer who regularly handles your type of matter, knows Victorian law and courts, can speak your
+                language if you need that, and gives you a written cost estimate. There is no official ranking for the{" "}
+                <strong>best Indian lawyer in Bendigo</strong>. Compare lawyers on how they listen, explain things and
+                handle deadlines.
               </p>
-              <p style={proseBody}>Questions to ask when you speak to a lawyer:</p>
+              <p style={proseBody}>
+                Questions to ask:
+              </p>
+              <p style={proseBody}>
+                Be wary of anyone who promises a particular result. A good lawyer explains the risks and what could happen
+                next.
+              </p>
             </div>
             <div className="shepparton-choose-panel">
               <ol className="shepparton-civil-path-list shepparton-choose-points">
@@ -406,7 +421,7 @@ export function IndianLawyersBendigoLanding({
         <Section tone="warm" id="why-choose">
           <SectionHeader
             title="Why Choose Bansal Lawyers for Bendigo Clients"
-            intro="You have choices, so here is what we offer in plain terms. We won't promise results, because no honest lawyer can. We will explain where you stand and what could happen next."
+            intro="You have choices, so here's what we offer in plain terms. We won't promise results, because no honest lawyer can. We will explain where you stand and what could happen next."
           />
           <div className="service-detail-grid shepparton-why-grid">
             <article className="service-text-block">
@@ -428,26 +443,25 @@ export function IndianLawyersBendigoLanding({
             <article className="service-text-block">
               <h3>Advice in Hindi, Punjabi and English</h3>
               <p>
-                <Link href="/about/ajay-bansal/">Ajay Bansal</Link> speaks English, Hindi and Punjabi, so you can
-                explain what happened in the language you are most comfortable with. Tell us your preference when you
-                book and we will confirm availability. Court documents are still in English, so we will go through them
-                with you.
+                Ajay Bansal speaks English, Hindi and Punjabi, so you can explain what happened in the language you are
+                most comfortable with. Tell us your preference when you book and we will confirm availability. Court
+                documents are still in English, so we will go through them with you.
               </p>
             </article>
             <article className="service-text-block">
               <h3>Clear Communication and Practical Advice</h3>
               <p>
-                You should leave a meeting knowing your options, the risks and the likely next steps. We flag deadlines
-                and court dates early. If a fight may cost more than it is worth, you deserve to hear that too. The
-                decision stays with you.
+                We explain your options, the risks and the likely next steps in plain English. If there is a deadline or a
+                court date, we will point it out early. We will also tell you straight if a matter probably is not worth
+                the time and cost. We cannot promise an outcome.
               </p>
             </article>
             <article className="service-text-block">
-              <h3>Flexible Phone and Video Consultations</h3>
+              <h3>Flexible Phone and Video Consultations for Bendigo Clients</h3>
               <p>
-                We meet Bendigo clients by phone or secure video, or in person at Level 8, 278 Collins Street, Melbourne.
-                Family members in India can join a call if you tell us when you book. That saves a trip when you just
-                need a first conversation.
+                You can meet us by phone or secure video from Bendigo, or at our Collins Street office if you are in
+                Melbourne. Family members in India can join the call too. What you tell us is confidential, so we will
+                check who is on the line before we start.
               </p>
             </article>
           </div>
@@ -456,28 +470,21 @@ export function IndianLawyersBendigoLanding({
         <Section tone="white" id="legal-fees">
           <SectionHeader
             title="Legal Fees and First Consultation"
-            intro="Fees depend on the matter and the amount of work required. We cannot promise an outcome, timeframe or total fee until we have reviewed your situation."
+            intro="What you pay depends on your matter and how much work it needs, so there is not one price for everything. We cannot promise an outcome, timeframe or total fee until we have reviewed your situation."
           />
           <p style={proseBody}>
-            In the first consultation we review your documents if you have them, set out options, time limits and next
-            steps. Under Victorian law, if legal costs are likely to exceed $750 excluding GST and disbursements, we
-            provide a written estimate. Victoria Legal Aid may help some people with certain matters, depending on income
-            and the case.
+            In the first consultation we go through your documents if you have them, set out your options, any time limits
+            and sensible next steps. Under Victorian law, if legal costs are likely to be more than $750 excluding GST and
+            disbursements, we must give you a written estimate. You can{" "}
+            <a href="https://www.lsc.vic.gov.au/" rel="noopener noreferrer" target="_blank">
+              read more about your right to a written costs estimate
+            </a>{" "}
+            from the Legal Services Commissioner.
+          </p>
+          <p style={proseBody}>
+            Victoria Legal Aid may help some people with certain matters, depending on income and the type of case.
           </p>
         </Section>
-
-        <section
-          className="client-testimonials-section client-testimonials-section--corner-badge"
-          id="client-reviews"
-        >
-          <Container>
-            <header className="client-testimonials-section__header">
-              <h2>What Our Clients Say About Us</h2>
-            </header>
-            <ClientTestimonialsCarousel items={indianLawyersMelbourneTestimonials} />
-            <GoogleReviewSummaryBadge />
-          </Container>
-        </section>
 
         <Section tone="warm" id="consultation">
           <SectionHeader
@@ -488,28 +495,27 @@ export function IndianLawyersBendigoLanding({
             <article className="service-text-block">
               <h3>Call or Email Bansal Lawyers</h3>
               <p>
-                Phone{" "}
-                <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
+                Call <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> (1300 BANSAL) or{" "}
                 <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>, or email{" "}
-                <a href={businessDetails.emailMailto}>{businessDetails.email}</a>. Tell us the nature of the matter,
-                any court dates and whether you prefer Hindi or Punjabi. Our office hours are {officeHoursDescription}{" "}
-                Melbourne time. You can also{" "}
+                <a href={businessDetails.emailMailto}>{businessDetails.email}</a>. Tell us what the matter is about, any
+                court dates, and if you prefer to speak in Hindi or Punjabi. Our office hours are Monday to Friday, 9:30
+                am to 6 pm Melbourne time. You can also{" "}
                 <Link href="/contact/">send a short message online</Link>.
               </p>
             </article>
             <article className="service-text-block">
               <h3>Book a Legal Consultation Online</h3>
               <p>
-                You can <Link href="/contact/">pick a time online</Link> and choose the duration and the person you
-                would like to meet. Add a short note about your matter and any urgent dates.
+                You can <Link href="/contact/">pick a time online</Link> and choose how long you need and who you would
+                like to meet. Add a short summary of what has happened and any urgent dates.
               </p>
             </article>
             <article className="service-text-block">
               <h3>Choose Phone, Video or Melbourne Office Consultation</h3>
               <p>
-                Phone, secure video or an in-person meeting at Level 8, 278 Collins Street, Melbourne, between Swanston
-                and Elizabeth Streets. For clients in Bendigo who cannot travel to the city, phone or video is usually the
-                simplest way to start.
+                Phone, secure video, or visit in person at Level 8, 278 Collins Street, Melbourne, between Swanston and
+                Elizabeth Streets. If you are in Bendigo and cannot easily get to the city, phone or video is usually the
+                simplest way to start. Tell us which you would prefer when you book.
               </p>
             </article>
             <article className="service-text-block">
@@ -551,6 +557,19 @@ export function IndianLawyersBendigoLanding({
             action={{ label: "View Ajay's profile", href: "/about/ajay-bansal/" }}
           />
         </Section>
+
+        <section
+          className="client-testimonials-section client-testimonials-section--corner-badge"
+          id="client-reviews"
+        >
+          <Container>
+            <header className="client-testimonials-section__header">
+              <h2>What Our Clients Say About Us</h2>
+            </header>
+            <ClientTestimonialsCarousel items={indianLawyersMelbourneTestimonials} />
+            <GoogleReviewSummaryBadge />
+          </Container>
+        </section>
 
         <Section tone="white" id="faqs">
           <Faq
