@@ -8,89 +8,78 @@ export const indianLawyersBendigoFaqs: FaqItem[] = [
     question: "Can I consult Indian lawyers in Bendigo without travelling to Melbourne?",
     answer: (
       <>
-        Yes. Bansal Lawyers offers phone and secure video consultations for clients in Bendigo. You can talk in English,
-        Hindi or Punjabi. Family members in India can join the call if you tell us when you book. In-person meetings are
-        available at our Collins Street office in Melbourne. Call{" "}
+        Yes. Bansal Lawyers offers phone and secure video consultations, so you can get advice from home in Bendigo.
+        You can talk to us in English, Hindi or Punjabi, and family members in India can join the call too. If you&apos;d
+        like to meet in person, our Collins Street office in Melbourne is available. Call{" "}
         <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
-        <Link href="/contact/">book online</Link>.
+        <Link href="/contact/">book a time online</Link> to choose what suits you.
       </>
     ),
     answerText:
-      "Yes. Bansal Lawyers offers phone and secure video consultations for clients in Bendigo, allowing you to discuss your legal matter remotely.",
+      "Yes. Bansal Lawyers offers phone and secure video consultations, so you can get advice from home in Bendigo. You can talk to us in English, Hindi or Punjabi, and family members in India can join the call too. If you'd like to meet in person, our Collins Street office in Melbourne is available. Call 1300 226 725 or book a time online to choose what suits you.",
   },
   {
     question: "Does Bansal Lawyers have an office in Bendigo?",
     answer:
-      "No. Our office is at Level 8, 278 Collins Street, Melbourne VIC 3000. We act for clients across Victoria, including Bendigo, by phone or secure video.",
+      "No. Our office is at Level 8, 278 Collins Street, Melbourne VIC 3000. We act for clients across Victoria, so you can still get advice by phone or video without travelling. If you'd rather meet face to face, you're welcome at the Melbourne office. Tell us what suits you when you get in touch, and we'll arrange it.",
     answerText:
-      "No. Bansal Lawyers is based at Level 8, 278 Collins Street, Melbourne VIC 3000, and assists Bendigo clients through phone and video consultations.",
+      "No. Our office is at Level 8, 278 Collins Street, Melbourne VIC 3000. We act for clients across Victoria, so you can still get advice by phone or video without travelling. If you'd rather meet face to face, you're welcome at the Melbourne office. Tell us what suits you when you get in touch, and we'll arrange it.",
   },
   {
     question: "Can I speak with a Hindi or Punjabi-speaking lawyer in Bendigo?",
     answer: (
       <>
-        Yes, by phone or secure video. <Link href="/about/ajay-bansal/">Ajay Bansal</Link>, Director and Principal Lawyer,
-        speaks English, Hindi and Punjabi. Court documents are prepared in English, but Ajay can explain them in your
-        preferred language when you meet.
+        Yes, you can speak with a Hindi or Punjabi-speaking lawyer by phone or video.{" "}
+        <Link href="/about/ajay-bansal/">Ajay Bansal</Link>, our Director and Principal Lawyer, speaks English, Hindi and
+        Punjabi. Tell us your preferred language when you book, and we&apos;ll confirm availability. Court documents are
+        still prepared in English, so Ajay will go through them with you in the language you&apos;re most comfortable
+        with.
       </>
     ),
     answerText:
-      "Yes. Ajay Bansal, Director and Principal Lawyer, speaks English, Hindi and Punjabi. You can request your preferred language when arranging a consultation.",
+      "Yes, you can speak with a Hindi or Punjabi-speaking lawyer by phone or video. Ajay Bansal, our Director and Principal Lawyer, speaks English, Hindi and Punjabi. Tell us your preferred language when you book, and we'll confirm availability. Court documents are still prepared in English, so Ajay will go through them with you in the language you're most comfortable with.",
   },
   {
     question: "What legal services does Bansal Lawyers offer to clients in Bendigo?",
     answer:
-      "We assist with family law and divorce, criminal charges, civil and debt disputes, commercial and business matters, and property and conveyancing-related work. We also advise on wills for assets in Australia and India and powers of attorney for use in India.",
+      "We help with family law and divorce, criminal charges, civil and debt disputes, commercial and business matters, and property and conveyancing-related work. We also prepare wills for assets in Australia and India, and powers of attorney for use in India. We advise on Australian law only, so we'll tell you if part of your matter needs a lawyer in India. Tell us what's happening, and we'll point you to the right person on the team.",
     answerText:
-      "Bansal Lawyers assists clients with family law, divorce, criminal law, civil disputes, debt disputes, commercial matters and property-related legal issues.",
-  },
-  {
-    question: "Can an Indian lawyer help with divorce matters involving India and Australia?",
-    answer:
-      "Yes. We can advise on an Australian divorce when you married in India, whether an overseas divorce may be recognised here, and what you need for property and parenting after separation. Indian law questions, such as title in India, usually need a lawyer in India as well.",
-    answerText:
-      "A lawyer can advise on Australian legal issues involving marriages and divorces connected with India, including questions about recognition of overseas divorces.",
+      "We help with family law and divorce, criminal charges, civil and debt disputes, commercial and business matters, and property and conveyancing-related work. We also prepare wills for assets in Australia and India, and powers of attorney for use in India. We advise on Australian law only, so we'll tell you if part of your matter needs a lawyer in India. Tell us what's happening, and we'll point you to the right person on the team.",
   },
   {
     question: "Can property in India be considered during an Australian property settlement?",
     answer:
-      "Often yes. The Federal Circuit and Family Court can take overseas property into account in a settlement, such as a house, land or business interest in India. An Australian order binds the spouses but does not automatically change title records in India. Married couples generally have 12 months from divorce to apply for property orders; de facto couples generally have two years from the end of the relationship.",
+      "Yes, it can. When the Federal Circuit and Family Court decides a property settlement, it can take overseas property into account, including a house, land or a business interest in India. The catch is enforcement. An Australian order binds you and your spouse, but it doesn't by itself change title records in India, so you may need a lawyer there too. Time limits also apply, generally 12 months from the day a divorce order takes effect for married couples and two years from the end of a de facto relationship, so speak to a lawyer early.",
     answerText:
-      "Property located in India may be relevant to an Australian property settlement, depending on the circumstances. An Australian order may not automatically change property title records in India.",
+      "Yes, it can. When the Federal Circuit and Family Court decides a property settlement, it can take overseas property into account, including a house, land or a business interest in India. The catch is enforcement. An Australian order binds you and your spouse, but it doesn't by itself change title records in India, so you may need a lawyer there too. Time limits also apply, generally 12 months from the day a divorce order takes effect for married couples and two years from the end of a de facto relationship, so speak to a lawyer early.",
   },
   {
     question: "Can Bansal Lawyers assist with criminal charges at Bendigo Magistrates' Court?",
-    answer: (
-      <>
-        Yes. We advise on charges in the Magistrates&apos; Court of Victoria, including matters listed at Bendigo Law
-        Courts. Call early with your charge, court and date so we can confirm whether we can act for you. Duty lawyers
-        from Victoria Legal Aid are sometimes available at court for people who qualify. You can{" "}
-        <Link href="/contact/">send us your court date</Link> when you book.
-      </>
-    ),
+    answer:
+      "Yes. We advise on charges in the Magistrates' Court, including matters listed at the Bendigo Law Courts, and we'll confirm whether we can act once we know your charge, court and date. Call us as early as you can, ideally before your first court date. Victoria Legal Aid duty lawyers are sometimes available at court for people who qualify. We can't promise an outcome, but we'll explain your options clearly.",
     answerText:
-      "Bansal Lawyers can discuss criminal law matters and representation options for clients dealing with proceedings at Bendigo Magistrates' Court.",
+      "Yes. We advise on charges in the Magistrates' Court, including matters listed at the Bendigo Law Courts, and we'll confirm whether we can act once we know your charge, court and date. Call us as early as you can, ideally before your first court date. Victoria Legal Aid duty lawyers are sometimes available at court for people who qualify. We can't promise an outcome, but we'll explain your options clearly.",
   },
   {
     question: "Can Bansal Lawyers help with business partnership disputes in Bendigo?",
     answer:
-      "Yes. We help with partnership and shareholder disputes, deadlocks and ownership arguments. We review partnership or shareholder agreements, company records and payment records, then explain options such as negotiation, mediation or a buy-out.",
+      "Yes. We help with partnership and shareholder disputes, including deadlocks, ownership arguments and exits where there's no written agreement. We start with your agreement, the company records and the payment records. Then we explain whether negotiation, a buy-out or a formal claim makes sense. Get advice before you move money out of the business or resign as a director, and bring any agreements, accounts and messages to your first consultation.",
     answerText:
-      "Bansal Lawyers can discuss commercial disputes involving business partnerships, contractual obligations, shareholder disagreements and other business-related matters.",
+      "Yes. We help with partnership and shareholder disputes, including deadlocks, ownership arguments and exits where there's no written agreement. We start with your agreement, the company records and the payment records. Then we explain whether negotiation, a buy-out or a formal claim makes sense. Get advice before you move money out of the business or resign as a director, and bring any agreements, accounts and messages to your first consultation.",
   },
   {
     question: "Can I get legal help with property disputes in Bendigo?",
     answer:
-      "Yes. We review contracts, leases and correspondence, and look at negotiation and mediation first. If the dispute is unresolved, we explain tribunal or court steps, including VCAT where that applies.",
+      "Yes. We review the contract or lease, any notices and the correspondence, then tell you where you stand and look at practical options. That usually starts with negotiation and, where it suits, mediation. If a notice has to be sent or answered, we prepare it. If the dispute can't be settled, we explain the tribunal or court steps, which could be VCAT or a Victorian court depending on the issue.",
     answerText:
-      "Bansal Lawyers can discuss property-related disputes, including disagreements over ownership, contractual obligations and other property matters.",
+      "Yes. We review the contract or lease, any notices and the correspondence, then tell you where you stand and look at practical options. That usually starts with negotiation and, where it suits, mediation. If a notice has to be sent or answered, we prepare it. If the dispute can't be settled, we explain the tribunal or court steps, which could be VCAT or a Victorian court depending on the issue.",
   },
   {
     question: "How much does a legal consultation with Bansal Lawyers cost?",
     answer:
-      "The cost depends on how long the consultation takes and the type of matter. We confirm the fee when you book. If total legal costs are likely to exceed $750 excluding GST and disbursements, we provide a written estimate under Victorian law. Victoria Legal Aid may help some people with certain matters.",
+      "It depends on how long you need. The cost of ongoing work depends on your matter, and we'll give you a written estimate before we start if costs are likely to exceed $750. If cost is a worry, you can ask Victoria Legal Aid whether you qualify for free advice.",
     answerText:
-      "Consultation fees may depend on the type and complexity of your legal matter. Contact Bansal Lawyers to confirm the applicable fee before booking.",
+      "It depends on how long you need. The cost of ongoing work depends on your matter, and we'll give you a written estimate before we start if costs are likely to exceed $750. If cost is a worry, you can ask Victoria Legal Aid whether you qualify for free advice.",
   },
   {
     question: "How can I book a consultation with Bansal Lawyers from Bendigo?",
@@ -98,12 +87,13 @@ export const indianLawyersBendigoFaqs: FaqItem[] = [
       <>
         Call <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
         <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>, email{" "}
-        <a href={businessDetails.emailMailto}>{businessDetails.email}</a>, or{" "}
-        <Link href="/contact/">book online</Link>. Tell us if you need Hindi or Punjabi and whether you want a phone or
-        video consultation or a meeting at our Collins Street office.
+        <a href={businessDetails.emailMailto}>{businessDetails.email}</a>, or book a time{" "}
+        <Link href="/contact/">online</Link>. Tell us briefly what&apos;s happened, whether you have a court date or
+        deadline, and whether you&apos;d like Hindi or Punjabi. Then choose phone, video or the Collins Street office.
+        Having your documents ready helps, but come along even if some are missing.
       </>
     ),
     answerText:
-      "You can contact Bansal Lawyers by calling 1300 226 725 or 0422 905 860, emailing info@bansallawyers.com.au, or arranging a consultation through the website.",
+      "Call 1300 226 725 or 0422 905 860, email info@bansallawyers.com.au, or book a time online. Tell us briefly what's happened, whether you have a court date or deadline, and whether you'd like Hindi or Punjabi. Then choose phone, video or the Collins Street office. Having your documents ready helps, but come along even if some are missing.",
   },
 ];
