@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { IndianLawyersMelbourneHubContent } from "@/components/landing/IndianLawyersMelbourneHubContent";
 import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
 import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
 import { StructuredData } from "@/components/seo";
@@ -75,7 +76,7 @@ export default function IndianLawyersMelbournePage() {
   ];
 
   return (
-    <>
+    <div className="family-landing-page indian-lawyers-melbourne-page">
       <StructuredData data={createIndianLawyersMelbournePageGraphSchema(indianLawyersMelbourneFaqs)} />
 
       <Breadcrumbs items={breadcrumbs} />
@@ -99,16 +100,28 @@ export default function IndianLawyersMelbournePage() {
       />
 
       <TrustBar
+        className="trust-bar--melbourne-hub"
         items={[
-          "English, Hindi and Punjabi",
-          "Family, Civil, Criminal, Business Disputes and Wills",
+          {
+            label: "English, Hindi and Punjabi Speaking Legal Help",
+            icon: "languages",
+          },
+          {
+            label: "Family, Criminal, Civil, Commercial & Property Law",
+            icon: "practice-areas",
+          },
           "Collins Street Office",
-          "Online Consultations in Australia and India",
+          {
+            label: "Online Consultations In Australia and India",
+            icon: "phone-video",
+          },
         ]}
       />
 
       <div id="content">
-      <Section tone="white" id="family-law">
+      <IndianLawyersMelbourneHubContent />
+
+      <Section tone="white" id="in-depth-family-law">
         <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
           <span className="eyebrow">Family Law</span>
           <h2>Divorce, Parenting and Property After an Indian Marriage</h2>
@@ -132,7 +145,7 @@ export default function IndianLawyersMelbournePage() {
         </div>
       </Section>
 
-      <Section tone="warm" id="business-disputes">
+      <Section tone="warm" id="in-depth-business-disputes">
         <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
           <span className="eyebrow">Business Disputes</span>
           <h2>Partnership and Shareholder Disputes in Family Businesses</h2>
@@ -152,7 +165,7 @@ export default function IndianLawyersMelbournePage() {
         </div>
       </Section>
 
-      <Section tone="white" id="commercial-disputes">
+      <Section tone="white" id="in-depth-commercial-disputes">
         <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
           <span className="eyebrow">Commercial Disputes</span>
           <h2>Contracts, Unpaid Debts and Court or VCAT Claims</h2>
@@ -169,7 +182,7 @@ export default function IndianLawyersMelbournePage() {
         </div>
       </Section>
 
-      <Section tone="warm" id="wills">
+      <Section tone="warm" id="in-depth-wills">
         <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
           <span className="eyebrow">Wills and Estates</span>
           <h2>Wills for Assets in Australia and India</h2>
@@ -432,7 +445,7 @@ export default function IndianLawyersMelbournePage() {
       <Section tone="warm" id="faqs">
         <Faq
           items={indianLawyersMelbourneFaqs}
-          title="Frequently Asked Questions"
+          title="Frequently Asked Questions – Indian Lawyers in Melbourne"
           subtitle="Questions Indian families and business owners ask before they book."
           contactTitle="Want advice on your own matter?"
           contactButtonLabel="Book a Consultation"
@@ -472,10 +485,10 @@ export default function IndianLawyersMelbournePage() {
         phoneLabel="Call the Office"
         badges={[
           "English, Hindi and Punjabi",
+          "Family, criminal, civil, commercial and property law",
           "Collins Street and online consultations",
-          "Clients across Australia and in India",
         ]}
       />
-    </>
+    </div>
   );
 }
