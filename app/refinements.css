@@ -606,6 +606,93 @@ html { scroll-padding-top: 8.5rem; }
   gap: 1rem;
 }
 
+/* Indian lawyers hub — how-to-choose (Melbourne + Geelong) */
+.hub-lawyer-choose-section .hub-lawyer-choose-grid {
+  align-items: center;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-intro .contact-intro-lead {
+  max-width: 36rem;
+  margin-bottom: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-intro .contact-intro-text {
+  max-width: 36rem;
+  margin-bottom: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-panel {
+  padding: clamp(1.35rem, 2.5vw, 1.85rem) clamp(1.5rem, 3vw, 2rem);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-panel__label {
+  margin: 0 0 1.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__item:first-child {
+  padding-top: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.15rem;
+  border-radius: 50%;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  color: var(--brand-blue);
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__question {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy-950);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__answer {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
 @media (max-width: 1100px) {
   .indian-lawyers-geelong-page .geelong-why-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

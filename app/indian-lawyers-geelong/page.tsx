@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
 import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
+import { IndianLawyersHowToChooseSection } from "@/components/landing/IndianLawyersHowToChooseSection";
 import { ImageTextSection } from "@/components/sections/ImageTextSection";
 import { StructuredData } from "@/components/seo";
 import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
@@ -43,14 +44,6 @@ const proseBody = {
   color: "var(--ink-secondary)",
   marginTop: "0.75rem",
 } as const;
-
-const chooseLawyerPoints = [
-  "Experience in your type of matter, not just general experience",
-  "Qualifications, and whether they hold a current practising certificate",
-  "Clear explanations without jargon, in a language you're comfortable in",
-  "Straight answers about fees before you commit",
-  "Honesty about what they can and can't do",
-];
 
 const consultationSteps: ProcessItem[] = [
   {
@@ -354,29 +347,25 @@ export default function IndianLawyersGeelongPage() {
           </div>
         </Section>
 
-        <Section tone="warm" id="how-to-choose">
-          <div className="contact-intro-grid geelong-how-to-choose-grid">
-            <div className="contact-intro-main">
-              <h2>How to Choose the Best Indian Lawyer in Geelong</h2>
-              <p style={proseLead}>
-                Finding the <strong>best Indian lawyer in Geelong</strong> really means finding the right lawyer for your
-                problem. Here&apos;s what to check:
-              </p>
-              <p style={proseBody}>
-                Ask these questions at the first call, and speak to more than one lawyer if you like. Bansal Lawyers is one
-                option for talking through a family, criminal, civil, commercial or property matter. We&apos;d rather you
-                leave with a clear picture than feel pushed to sign up.
-              </p>
-            </div>
-            <div className="geelong-choose-panel">
-              <ul className="points-list geelong-choose-points">
-                {chooseLawyerPoints.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Section>
+        <IndianLawyersHowToChooseSection
+          title="How to Choose the Best Indian Lawyer in Geelong"
+          lead={
+            <p className="contact-intro-lead">
+              Choose a lawyer who is qualified to practise in Victoria, works regularly in your area of law, and explains
+              things in a language you&apos;re comfortable with. &apos;Indian lawyer&apos; usually describes that last part:
+              someone who understands your community and speaks Hindi or Punjabi. It doesn&apos;t mean Indian-qualified. If
+              you&apos;re searching for the <strong>best Indian lawyer in Geelong</strong>, these questions will tell you
+              more than any ranking:
+            </p>
+          }
+          afterLead={
+            <p className="contact-intro-text">
+              Ask these questions at the first call, and speak to more than one lawyer if you like. Bansal Lawyers is one
+              option for talking through a family, criminal, civil, commercial or property matter. We&apos;d rather you
+              leave with a clear picture than feel pushed to sign up.
+            </p>
+          }
+        />
 
         <Section tone="white" id="why-choose">
           <SectionHeader
