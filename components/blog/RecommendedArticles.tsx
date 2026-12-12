@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Container } from "@/components/layout/Container";
 import {
   getRecommendedArticles,
   getRandomRecommendedArticles,
@@ -41,7 +40,7 @@ export function RecommendedArticles({
 
   return (
     <section className="blog-recommended" aria-label="Recommended Articles">
-      <Container>
+      <div className="blog-recommended__inner">
         <div className="blog-recommended__header">
           <div className="blog-recommended__intro">
             <span className="blog-recommended__eyebrow">Further Reading</span>
@@ -110,7 +109,7 @@ export function RecommendedArticles({
             </article>
           ))}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
