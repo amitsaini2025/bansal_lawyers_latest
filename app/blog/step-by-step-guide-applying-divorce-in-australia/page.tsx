@@ -114,7 +114,7 @@ export default function StepByStepDivorceGuidePage() {
         }}
       >
         <Container>
-          <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
+          <div className="blog-post-layout">
             <h1
               style={{
                 fontFamily: "var(--font-serif)",
@@ -151,12 +151,11 @@ export default function StepByStepDivorceGuidePage() {
       <Section tone="white">
         <Container>
           <div
+            className="blog-post-layout"
             style={{
               display: "grid",
               gridTemplateColumns: "1fr",
               gap: "2.5rem",
-              maxWidth: "56rem",
-              margin: "0 auto",
             }}
           >
             {/* Main Article Body */}

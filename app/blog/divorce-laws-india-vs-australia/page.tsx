@@ -116,7 +116,7 @@ export default function DivorceLawsIndiaVsAustraliaPage() {
         }}
       >
         <Container>
-          <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
+          <div className="blog-post-layout">
             <h1
               style={{
                 fontFamily: "var(--font-serif)",
@@ -153,16 +153,16 @@ export default function DivorceLawsIndiaVsAustraliaPage() {
       <Section tone="white">
         <Container>
           <div
+            className="blog-post-layout"
             style={{
               display: "grid",
               gridTemplateColumns: "1fr",
               gap: "2.5rem",
-              maxWidth: "56rem",
-              margin: "0 auto",
             }}
           >
             {/* Main Article Body */}
             <article
+              className="blog-article-card"
               style={{
                 background: "#ffffff",
                 padding: "clamp(1.75rem, 4vw, 3rem)",

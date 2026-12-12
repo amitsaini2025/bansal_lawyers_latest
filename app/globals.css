@@ -5913,7 +5913,7 @@ a.matter-item:hover .matter-item__arrow {
   }
 
   .container {
-    width: min(100% - 1.75rem, var(--container));
+    width: min(calc(100% - (var(--gutter) * 2)), var(--container));
   }
 
   .hero {
@@ -7890,6 +7890,67 @@ a.matter-item:hover .matter-item__arrow {
 
 .blog-recommended__cta:hover {
   text-decoration: underline;
+}
+
+/* Static blog posts & nested section columns — mobile side breathing room */
+.blog-post-layout {
+  max-width: 56rem;
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page-prose-column {
+  max-width: 52rem;
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .section > .container > .container {
+    padding-inline: clamp(0.85rem, 3.5vw, 1.25rem);
+    box-sizing: border-box;
+  }
+
+  .blog-post-layout {
+    padding-inline: clamp(0.65rem, 2.5vw, 1rem);
+    gap: 1.75rem;
+  }
+
+  .blog-post-layout > article:not(.blog-article-card) {
+    padding-inline: clamp(0.35rem, 2vw, 0.65rem);
+  }
+
+  .blog-article-card {
+    padding: clamp(1.35rem, 4.5vw, 1.65rem) clamp(1.1rem, 4vw, 1.35rem) !important;
+  }
+
+  .page-prose-column {
+    padding-inline: clamp(0.35rem, 2vw, 0.65rem);
+  }
+
+  .blog-post-layout article ul,
+  .blog-post-layout article ol,
+  .page-prose-column ul,
+  .page-prose-column ol,
+  .blog-article-card ul,
+  .blog-article-card ol {
+    padding-left: 1.3rem;
+    margin-right: 0;
+  }
+
+  .blog-post-layout article h2,
+  .blog-post-layout article h3,
+  .page-prose-column h2,
+  .page-prose-column h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .family-landing-page .service-text-block,
+  .divorce-lawyer-melbourne-page .service-text-block {
+    padding: 1.35rem 1.2rem;
+  }
 }
 
 /* Blog Pagination */

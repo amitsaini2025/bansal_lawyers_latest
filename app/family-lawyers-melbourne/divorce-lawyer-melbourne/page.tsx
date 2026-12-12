@@ -57,8 +57,6 @@ const proseBody = {
   marginTop: "0.75rem",
 } as const;
 
-const contentWidth = { maxWidth: "52rem", margin: "0 auto" } as const;
-
 const divorceFaqs: FaqItem[] = [
   {
     question: "Can Bansal Lawyers help with divorce applications?",
@@ -227,7 +225,7 @@ export default function DivorceLawyerMelbournePage() {
 
       <Section tone="white" id="experienced-divorce-lawyers">
         <Container>
-          <div style={contentWidth}>
+          <div className="page-prose-column">
             <h2>Experienced Indian Divorce Lawyers in Melbourne</h2>
             <p style={proseLead}>
               A divorce is a court order that legally ends a marriage. It does not divide property or decide where
@@ -389,7 +387,7 @@ export default function DivorceLawyerMelbournePage() {
 
       <Section tone="warm" id="divorce-process">
         <Container>
-          <div style={contentWidth}>
+          <div className="page-prose-column">
             <h2>Understanding the Divorce Process in Australia</h2>
             <p style={proseLead}>
               Divorce in Australia is &ldquo;no fault&rdquo;. The court does not ask who caused the breakdown. It looks at
@@ -492,7 +490,7 @@ export default function DivorceLawyerMelbournePage() {
 
       <Section tone="white" id="property-settlement">
         <Container>
-          <div style={contentWidth}>
+          <div className="page-prose-column">
             <h2>Property Settlement After Separation</h2>
             <p style={proseLead}>
               Dividing property is often the part people worry about most, especially when money, family expectations and
@@ -541,7 +539,7 @@ export default function DivorceLawyerMelbournePage() {
 
       <Section tone="warm" id="parenting">
         <Container>
-          <div style={contentWidth}>
+          <div className="page-prose-column">
             <h2>Child Custody and Parenting Arrangements After Separation</h2>
             <p style={proseLead}>
               When children are involved, the legal steps matter, but so does how you communicate with each other from
@@ -595,7 +593,7 @@ export default function DivorceLawyerMelbournePage() {
 
       <Section tone="white" id="same-roof">
         <Container>
-          <div style={contentWidth}>
+          <div className="page-prose-column">
             <h2>Can You Get Divorced While Living Under the Same Roof?</h2>
             <p style={proseLead}>
               Yes. You can be separated and still live in the same home, and many couples do, often because of money,
@@ -628,7 +626,7 @@ export default function DivorceLawyerMelbournePage() {
 
       <Section tone="warm" id="why-choose">
         <Container>
-          <div style={contentWidth}>
+          <div className="page-prose-column">
             <h2>Why Choose Bansal Lawyers for Divorce Matters in Melbourne?</h2>
             <p style={proseLead}>
               Choosing a lawyer is personal. You want someone who listens, explains things clearly and is honest about

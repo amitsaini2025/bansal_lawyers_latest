@@ -92,7 +92,7 @@ export default function BailInVictoriaBailApplicationGuidePage() {
         }}
       >
         <Container>
-          <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
+          <div className="blog-post-layout">
             <h1
               style={{
                 fontFamily: "var(--font-serif)",
@@ -127,9 +127,8 @@ export default function BailInVictoriaBailApplicationGuidePage() {
       <Section tone="white">
         <Container>
           <div
+            className="blog-post-layout"
             style={{
-              maxWidth: "56rem",
-              margin: "0 auto",
               display: "grid",
               gridTemplateColumns: "1fr",
               gap: "2.5rem",

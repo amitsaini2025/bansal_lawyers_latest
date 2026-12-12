@@ -120,7 +120,7 @@ export default function HowToResolveACivilDisputeInVictoriaPage() {
         }}
       >
         <Container>
-          <div style={{ maxWidth: "56rem", margin: "0 auto" }}>
+          <div className="blog-post-layout">
             <h1
               style={{
                 fontFamily: "var(--font-serif)",
@@ -155,9 +155,9 @@ export default function HowToResolveACivilDisputeInVictoriaPage() {
       <Section tone="white">
         <Container>
           <div
+            className="blog-post-layout"
             style={{
-              maxWidth: "56rem",
-              margin: "0 auto 2.5rem",
+              marginBottom: "2.5rem",
               borderRadius: "var(--radius-md)",
               overflow: "hidden",
               border: "1px solid var(--line)",
@@ -174,7 +174,7 @@ export default function HowToResolveACivilDisputeInVictoriaPage() {
             />
           </div>
 
-          <article style={{ width: "100%", display: "grid", gap: "0.25rem" }}>
+          <article className="blog-post-layout" style={{ display: "grid", gap: "0.25rem" }}>
               <p style={{ ...prose, color: "var(--ink)", marginTop: 0 }}>
                 A civil dispute in Victoria is a disagreement about money, property, contracts or other private rights
                 between people or businesses, and most are settled without a court hearing. The usual path runs from
