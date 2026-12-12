@@ -2787,6 +2787,14 @@ a.who-we-help-chip {
   text-wrap: balance;
 }
 
+.section.blog-article {
+  padding-block: clamp(1.25rem, 2.8vw, 2rem) clamp(2rem, 4vw, 2.75rem);
+}
+
+.blog-article-hero {
+  padding-bottom: clamp(1rem, 2.5vw, 1.5rem);
+}
+
 .case-story__layout,
 .blog-article__layout {
   display: grid;
@@ -7713,8 +7721,8 @@ a.matter-item:hover .matter-item__arrow {
 
 /* Recommended reading — full-width band with spaced cards (blog article footers) */
 .blog-recommended {
-  margin-top: 3.5rem;
-  padding: 3rem 0 clamp(2.5rem, 5vw, 3.5rem);
+  margin-top: 1.75rem;
+  padding: 1.75rem 0 clamp(2rem, 4vw, 2.75rem);
   border-top: 1px solid var(--line);
   background: var(--surface-alt);
   width: 100vw;
@@ -7732,13 +7740,17 @@ a.matter-item:hover .matter-item__arrow {
   box-sizing: border-box;
 }
 
+.section.blog-article + .blog-recommended {
+  margin-top: 0;
+}
+
 .blog-recommended__header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: flex-end;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 
 .blog-recommended__intro {
@@ -8030,8 +8042,8 @@ a.matter-item:hover .matter-item__arrow {
   }
 
   .blog-recommended {
-    margin-top: 2.5rem;
-    padding: 2rem 0 2.25rem;
+    margin-top: 1.25rem;
+    padding: 1.35rem 0 2rem;
   }
 
   .blog-recommended__header {

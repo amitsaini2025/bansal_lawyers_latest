@@ -1,6 +1,6 @@
 import type { RowDataPacket } from "mysql2/promise";
 import type { BlogArticleItem } from "@/components/blog/BlogListClient";
-import { blogArticles } from "@/lib/blog-data";
+import { blogArticles, parseBlogPublishedDate } from "@/lib/blog-data";
 import { slugify } from "@/lib/admin/labels";
 import { staticBlogSlugs, type IngestDraft, type IngestPatch } from "@/lib/blog/ingest";
 import { plainTextFromHtml } from "@/lib/blog/html";
@@ -167,10 +167,23 @@ export function toBlogCard(post: PublishedBlogPost): BlogArticleItem {
 
 export async function listBlogIndexArticles(): Promise<BlogArticleItem[]> {
   const staticHrefs = new Set(blogArticles.map((article) => article.href.replace(/\/$/, "")));
-  const extras = (await listPublishedBlogPosts())
+  const dbPosts = await listPublishedBlogPosts();
+  const dbByHref = new Map(dbPosts.map((post) => [`/blog/${post.slug}`.replace(/\/$/, ""), post]));
+  const extras = dbPosts
     .map(toBlogCard)
-    .filter((article) => !staticHrefs.has(article.href));
-  return [...extras, ...blogArticles];
+    .filter((article) => !staticHrefs.has(article.href.replace(/\/$/, "")));
+
+  const combined = [...extras, ...blogArticles];
+
+  combined.sort((a, b) => {
+    const hrefA = a.href.replace(/\/$/, "");
+    const hrefB = b.href.replace(/\/$/, "");
+    const timeA = dbByHref.get(hrefA)?.publishedAt.getTime() ?? parseBlogPublishedDate(a.publishedDate);
+    const timeB = dbByHref.get(hrefB)?.publishedAt.getTime() ?? parseBlogPublishedDate(b.publishedDate);
+    return timeB - timeA;
+  });
+
+  return combined;
 }
 
 function plainCategory(value: string): string {

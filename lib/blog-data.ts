@@ -545,6 +545,22 @@ export const blogArticles: BlogArticle[] = [
   },
 ];
 
+/** Parse display dates such as "Dec 02, 2026" for sorting (newest first). */
+export function parseBlogPublishedDate(publishedDate: string): number {
+  const trimmed = publishedDate.trim();
+  if (!trimmed) return 0;
+  const parsed = Date.parse(trimmed);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+export function sortBlogArticlesByDateNewest<T extends { publishedDate: string }>(
+  articles: T[]
+): T[] {
+  return [...articles].sort(
+    (a, b) => parseBlogPublishedDate(b.publishedDate) - parseBlogPublishedDate(a.publishedDate)
+  );
+}
+
 /**
  * Returns a selection of recommended articles excluding the currently viewed article.
  * Prioritizes matching category, and fills remaining spots with other articles.
@@ -556,15 +572,17 @@ export function getRecommendedArticles(
   const current = blogArticles.find(
     (a) => a.href === currentHref || a.href.endsWith(currentHref)
   );
-  const otherArticles = blogArticles.filter(
-    (a) => a.href !== currentHref && !a.href.endsWith(currentHref)
+  const otherArticles = sortBlogArticlesByDateNewest(
+    blogArticles.filter(
+      (a) => a.href !== currentHref && !a.href.endsWith(currentHref)
+    )
   );
 
   if (otherArticles.length <= count) {
     return otherArticles;
   }
 
-  // Filter same category first
+  // Filter same category first (already newest-first within each pool)
   const sameCategory = current
     ? otherArticles.filter((a) => a.category === current.category)
     : [];

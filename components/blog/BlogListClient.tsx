@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Container, Section, SectionHeader } from "@/components/ui";
+import { sortBlogArticlesByDateNewest } from "@/lib/blog-data";
 
 export interface BlogArticleItem {
   id: string;
@@ -76,7 +77,7 @@ export function BlogListClient({ articles }: BlogListClientProps) {
 
   // Filtered articles based on selected category and search query
   const filteredArticles = useMemo(() => {
-    return articles.filter((article) => {
+    const filtered = articles.filter((article) => {
       const matchesCategory =
         selectedCategory === "All Articles" || article.category === selectedCategory;
 
@@ -90,6 +91,7 @@ export function BlogListClient({ articles }: BlogListClientProps) {
 
       return matchesCategory && matchesSearch;
     });
+    return sortBlogArticlesByDateNewest(filtered);
   }, [articles, selectedCategory, searchQuery]);
 
   // Dynamic active categories count for stats bar
