@@ -1,5 +1,5 @@
 export const INDIAN_LAWYERS_TARNEIT_PAGE_TITLE =
-  "Indian Lawyers in Tarneit | Bansal Lawyers";
+  "Indian Lawyers in Tarneit: Family, Criminal, Civil & Commercial Law";
 
 export const INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION =
-  "Bansal Lawyers assists individuals and families in Tarneit with family, divorce, criminal, civil, commercial and property legal matters. Consultations are available in English, Hindi and Punjabi by phone, secure video or at the Melbourne office.";
+  "Looking for Indian lawyers in Tarneit? Bansal Lawyers assists with family, divorce, criminal, civil, commercial and property law matters. Contact our team.";
