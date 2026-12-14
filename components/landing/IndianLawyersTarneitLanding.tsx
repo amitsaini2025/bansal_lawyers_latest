@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
+import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
 import { ImageTextSection } from "@/components/sections/ImageTextSection";
 import { StructuredData } from "@/components/seo";
 import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
@@ -16,6 +18,7 @@ import {
 } from "@/components/ui";
 import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { indianLawyersTarneitFaqs } from "@/lib/indian-lawyers-tarneit-faqs";
+import { indianLawyersMelbourneTestimonials } from "@/lib/indian-lawyers-melbourne-testimonials";
 import { createIndianLawyersTarneitPageGraphSchema } from "@/lib/schema";
 import { businessDetails } from "@/lib/site";
 
@@ -503,6 +506,21 @@ export function IndianLawyersTarneitLanding({
             </article>
           </div>
         </Section>
+
+        {isReviewPreview ? (
+          <section
+            className="client-testimonials-section client-testimonials-section--corner-badge"
+            id="client-reviews"
+          >
+            <Container>
+              <header className="client-testimonials-section__header">
+                <h2>What Our Clients Say About Us</h2>
+              </header>
+              <ClientTestimonialsCarousel items={indianLawyersMelbourneTestimonials} />
+              <GoogleReviewSummaryBadge />
+            </Container>
+          </section>
+        ) : null}
 
         <Section tone="warm" id="faqs">
           <Faq
