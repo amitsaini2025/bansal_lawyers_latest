@@ -77,6 +77,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/indian-lawyers-tarneit/review",
+        destination: "/indian-lawyers-tarneit",
+        permanent: true,
+      },
+      {
         source: "/recent-cases",
         destination: "/success-stories",
         permanent: true,

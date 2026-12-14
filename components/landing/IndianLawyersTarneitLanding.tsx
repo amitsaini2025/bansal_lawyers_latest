@@ -66,34 +66,16 @@ const areaHelpPoints = [
   "Your choice of meeting: in person in Melbourne, by phone or on video.",
 ] as const;
 
-type IndianLawyersTarneitLandingProps = {
-  includeStructuredData?: boolean;
-  isReviewPreview?: boolean;
-};
-
-export function IndianLawyersTarneitLanding({
-  includeStructuredData = true,
-  isReviewPreview = false,
-}: IndianLawyersTarneitLandingProps) {
+export function IndianLawyersTarneitLanding() {
   const turnstileSiteKey = getTurnstileSiteKey();
   const breadcrumbs = [
     { label: "Home", href: "/" },
-    { label: isReviewPreview ? "Indian Lawyers in Tarneit (review)" : "Indian Lawyers in Tarneit" },
+    { label: "Indian Lawyers in Tarneit" },
   ];
 
   return (
     <div className="family-landing-page indian-lawyers-ballarat-page indian-lawyers-tarneit-page">
-      {isReviewPreview ? (
-        <div className="tarneit-review-banner" role="status">
-          <p>
-            <strong>Content review preview</strong> — this URL is not indexed. After approval, use the live page at{" "}
-            <Link href="/indian-lawyers-tarneit/">/indian-lawyers-tarneit</Link>.
-          </p>
-        </div>
-      ) : null}
-      {includeStructuredData ? (
-        <StructuredData data={createIndianLawyersTarneitPageGraphSchema(indianLawyersTarneitFaqs)} />
-      ) : null}
+      <StructuredData data={createIndianLawyersTarneitPageGraphSchema(indianLawyersTarneitFaqs)} />
 
       <Breadcrumbs items={breadcrumbs} />
 
@@ -507,20 +489,18 @@ export function IndianLawyersTarneitLanding({
           </div>
         </Section>
 
-        {isReviewPreview ? (
-          <section
-            className="client-testimonials-section client-testimonials-section--corner-badge"
-            id="client-reviews"
-          >
-            <Container>
-              <header className="client-testimonials-section__header">
-                <h2>What Our Clients Say About Us</h2>
-              </header>
-              <ClientTestimonialsCarousel items={indianLawyersMelbourneTestimonials} />
-              <GoogleReviewSummaryBadge />
-            </Container>
-          </section>
-        ) : null}
+        <section
+          className="client-testimonials-section client-testimonials-section--corner-badge"
+          id="client-reviews"
+        >
+          <Container>
+            <header className="client-testimonials-section__header">
+              <h2>What Our Clients Say About Us</h2>
+            </header>
+            <ClientTestimonialsCarousel items={indianLawyersMelbourneTestimonials} />
+            <GoogleReviewSummaryBadge />
+          </Container>
+        </section>
 
         <Section tone="warm" id="faqs">
           <Faq
