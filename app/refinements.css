@@ -802,6 +802,7 @@ html { scroll-padding-top: 8.5rem; }
 
 .indian-lawyers-shepparton-page .trust-bar--shepparton-hub .trust-bar__label,
 .indian-lawyers-ballarat-page .trust-bar--ballarat-hub .trust-bar__label,
+.indian-lawyers-tarneit-page .trust-bar--ballarat-hub .trust-bar__label,
 .indian-lawyers-bendigo-page .trust-bar--bendigo-hub .trust-bar__label {
   font-size: clamp(0.82rem, 1.1vw, 0.92rem);
   line-height: 1.35;
@@ -906,6 +907,94 @@ html { scroll-padding-top: 8.5rem; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.15rem, 2.5vw, 1.65rem);
   margin-top: clamp(1.15rem, 2.5vw, 1.65rem);
+}
+
+.indian-lawyers-tarneit-page .shepparton-services-grid {
+  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block h3 {
+  font-size: clamp(1.28rem, 2.1vw, 1.5rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block p + p {
+  margin-top: 1rem;
+}
+
+.indian-lawyers-tarneit-page #legal-services .section-header {
+  max-width: none;
+}
+
+.indian-lawyers-tarneit-page #legal-services .section-header p {
+  max-width: 52rem;
+}
+
+.indian-lawyers-tarneit-page .service-text-block .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.indian-lawyers-tarneit-page .shepparton-why-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+}
+
+.indian-lawyers-tarneit-page #why-choose .service-text-block {
+  padding: clamp(1.15rem, 2vw, 1.35rem) clamp(1.1rem, 1.85vw, 1.25rem);
+}
+
+.indian-lawyers-tarneit-page #why-choose .service-text-block h3 {
+  font-size: clamp(1.05rem, 1.45vw, 1.18rem);
+  line-height: 1.35;
+}
+
+.indian-lawyers-tarneit-page .section {
+  padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+
+.indian-lawyers-tarneit-page .section + .section {
+  padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
+}
+
+.indian-lawyers-tarneit-page .section-header {
+  margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.indian-lawyers-tarneit-page .client-testimonials-section {
+  padding-block: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.indian-lawyers-tarneit-page #india-australia-matters {
+  padding-block-end: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+@media (max-width: 1100px) {
+  .indian-lawyers-tarneit-page .shepparton-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-tarneit-page .shepparton-why-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .shepparton-topic-card {

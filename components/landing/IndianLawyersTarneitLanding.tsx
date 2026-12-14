@@ -74,7 +74,7 @@ export function IndianLawyersTarneitLanding() {
   ];
 
   return (
-    <div className="family-landing-page indian-lawyers-ballarat-page indian-lawyers-tarneit-page">
+    <div className="family-landing-page indian-lawyers-tarneit-page">
       <StructuredData data={createIndianLawyersTarneitPageGraphSchema(indianLawyersTarneitFaqs)} />
 
       <Breadcrumbs items={breadcrumbs} />
