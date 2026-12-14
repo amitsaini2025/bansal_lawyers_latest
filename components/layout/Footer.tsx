@@ -12,10 +12,18 @@ const footerPracticeAreas = [
   { label: "Wills Lawyers Melbourne", href: "/wills-lawyers-melbourne/" },
 ];
 
+const footerIndianLawyersLinks = [
+  { label: "Indian Lawyers Melbourne", href: "/indian-lawyers-melbourne/" },
+  { label: "Indian Lawyers Geelong", href: "/indian-lawyers-geelong/" },
+  { label: "Indian Lawyers Shepparton", href: "/indian-lawyers-shepparton/" },
+  { label: "Indian Lawyers Ballarat", href: "/indian-lawyers-ballarat/" },
+  { label: "Indian Lawyers Bendigo", href: "/indian-lawyers-bendigo/" },
+  { label: "Indian Lawyers Tarneit", href: "/indian-lawyers-tarneit/" },
+] as const;
+
 const footerNavLinks = [
   { label: "Home", href: "/" },
   { label: "About Bansal Lawyers", href: "/about/" },
-  { label: "Indian Lawyers Melbourne", href: "/indian-lawyers-melbourne/" },
   { label: "Success Stories", href: "/success-stories/" },
   { label: "Blog & Legal Updates", href: "/blog/" },
   { label: "Book an Appointment", href: "/book-an-appointment/" },
@@ -190,7 +198,19 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* 3. Practice Areas Column */}
+        {/* 3. Indian Lawyers Column */}
+        <div>
+          <h2 className="footer-heading">Indian Lawyers</h2>
+          <ul className="footer-links">
+            {footerIndianLawyersLinks.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href}>{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* 4. Practice Areas Column */}
         <div>
           <h2 className="footer-heading">Practice Areas</h2>
           <ul className="footer-links">
@@ -202,7 +222,7 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* 4. Melbourne Office Contact */}
+        {/* 5. Melbourne Office Contact */}
         <div>
           <h2 className="footer-heading">Melbourne Office</h2>
           <address className="footer-contact">

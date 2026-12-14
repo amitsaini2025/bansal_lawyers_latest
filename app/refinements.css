@@ -900,7 +900,8 @@ html { scroll-padding-top: 8.5rem; }
 
 .indian-lawyers-shepparton-page .shepparton-card-grid,
 .indian-lawyers-ballarat-page .shepparton-card-grid,
-.indian-lawyers-bendigo-page .bendigo-india-australia-grid {
+.indian-lawyers-bendigo-page .bendigo-india-australia-grid,
+.indian-lawyers-tarneit-page .shepparton-card-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.15rem, 2.5vw, 1.65rem);
@@ -993,7 +994,8 @@ html { scroll-padding-top: 8.5rem; }
 @media (max-width: 900px) {
   .indian-lawyers-shepparton-page .shepparton-card-grid,
   .indian-lawyers-ballarat-page .shepparton-card-grid,
-  .indian-lawyers-bendigo-page .bendigo-india-australia-grid {
+  .indian-lawyers-bendigo-page .bendigo-india-australia-grid,
+  .indian-lawyers-tarneit-page .shepparton-card-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -1113,4 +1115,123 @@ html { scroll-padding-top: 8.5rem; }
 
 .site-main--refined .indian-lawyers-bendigo-page #office.bendigo-office-section.section {
   padding-top: clamp(1rem, 2vw, 1.35rem);
+}
+
+.indian-lawyers-tarneit-page .tarneit-review-banner {
+  margin: 0;
+  padding: 0.85rem 1.25rem;
+  background: #fef3c7;
+  border-bottom: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.indian-lawyers-tarneit-page .tarneit-review-banner p {
+  margin: 0;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.indian-lawyers-tarneit-page .tarneit-review-banner a {
+  color: #92400e;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Tarneit — India / Australia matters (card grid + full-width property table) */
+.indian-lawyers-tarneit-page #india-australia-matters .tarneit-india-australia-property-card {
+  grid-column: 1 / -1;
+  background: var(--white);
+}
+
+.indian-lawyers-tarneit-page #india-australia-matters .shepparton-topic-card p + p {
+  margin-top: 0.75rem;
+}
+
+.indian-lawyers-tarneit-page #india-australia-matters .tarneit-india-australia-steps {
+  margin: 0.85rem 0 0;
+  max-width: 40rem;
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table-wrap {
+  margin-top: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table thead th {
+  padding: 0.85rem 1.15rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy-950);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody th {
+  width: 42%;
+  padding: 0.9rem 1.15rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody td {
+  padding: 0.9rem 1.15rem;
+  color: var(--ink-secondary);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody tr:last-child th,
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-tarneit-page .tarneit-india-property-table thead {
+    display: none;
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table,
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody,
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tr {
+    display: block;
+    min-width: 0;
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody th {
+    display: block;
+    width: auto;
+    padding-bottom: 0.35rem;
+    border-bottom: none;
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody td {
+    display: block;
+    padding-top: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody tr:last-child td {
+    border-bottom: none;
+    padding-bottom: 0.65rem;
+  }
 }

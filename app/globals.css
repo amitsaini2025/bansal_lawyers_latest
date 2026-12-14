@@ -5331,7 +5331,7 @@ a.matter-item:hover .matter-item__arrow {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, 1fr);
+  grid-template-columns: 1.5fr repeat(4, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   padding-bottom: 4rem;
 }

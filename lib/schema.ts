@@ -1,6 +1,15 @@
 import { ajayBansalFaqSchemaEntities } from "@/lib/ajay-bansal-faqs";
+import {
+  INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION,
+  INDIAN_LAWYERS_TARNEIT_PAGE_TITLE,
+} from "@/lib/indian-lawyers-tarneit-seo";
 import { businessDetails, siteUrl } from "@/lib/site";
 import type { BreadcrumbItem, FaqItem } from "@/types/content";
+
+export {
+  INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION,
+  INDIAN_LAWYERS_TARNEIT_PAGE_TITLE,
+} from "@/lib/indian-lawyers-tarneit-seo";
 
 const homeUrl = `${siteUrl}/`;
 const organizationId = `${siteUrl}/#organization`;
@@ -698,6 +707,116 @@ export function createIndianLawyersBendigoPageGraphSchema(faqs: FaqItem[]) {
       {
         "@type": "FAQPage",
         "@id": faqId,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              item.answerText ??
+              (typeof item.answer === "string" ? item.answer : ""),
+          },
+        })),
+      },
+    ],
+  };
+}
+
+const tarneitAreaServed = {
+  "@type": "Place" as const,
+  name: "Tarneit, Victoria, Australia",
+};
+
+const tarneitPracticeServices = [
+  { id: "family-law", name: "Family Law Services in Tarneit", serviceType: "Family Law" },
+  { id: "divorce-law", name: "Divorce Law Services in Tarneit", serviceType: "Divorce Law" },
+  { id: "criminal-law", name: "Criminal Law Services in Tarneit", serviceType: "Criminal Law" },
+  { id: "civil-law", name: "Civil Law Services in Tarneit", serviceType: "Civil Law" },
+  { id: "commercial-law", name: "Commercial Law Services in Tarneit", serviceType: "Commercial Law" },
+  { id: "property-law", name: "Property Law Services in Tarneit", serviceType: "Property Law" },
+] as const;
+
+/** Indian lawyers Tarneit page JSON-LD @graph per content brief. */
+export function createIndianLawyersTarneitPageGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}/indian-lawyers-tarneit`;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+  const melbourneOfficeAddress = {
+    "@type": "PostalAddress" as const,
+    streetAddress: businessDetails.streetAddress,
+    addressLocality: businessDetails.addressLocality,
+    addressRegion: businessDetails.addressRegion,
+    postalCode: businessDetails.postalCode,
+    addressCountry: businessDetails.addressCountry,
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": legalServiceId,
+        name: businessDetails.name,
+        url: homeUrl,
+        telephone: businessDetails.nationalLine,
+        email: businessDetails.email,
+        address: melbourneOfficeAddress,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: businessDetails.nationalLine,
+          email: businessDetails.email,
+          contactType: "customer service",
+          availableLanguage: ["English", "Hindi", "Punjabi"],
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:30",
+          closes: "18:00",
+        },
+      },
+      ...tarneitPracticeServices.map((service) => ({
+        "@type": "Service" as const,
+        "@id": `${pageUrl}#${service.id}`,
+        name: service.name,
+        serviceType: service.serviceType,
+        provider: { "@id": legalServiceId },
+        areaServed: tarneitAreaServed,
+      })),
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_TARNEIT_PAGE_TITLE,
+        description: INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION,
+        inLanguage: "en-AU",
+        about: { "@id": legalServiceId },
+        breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": legalServiceId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Indian Lawyers in Tarneit",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: pageUrl,
         mainEntity: faqs.map((item) => ({
           "@type": "Question",
           name: item.question,

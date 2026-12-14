@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     "/admin",
     "/book-an-appointment/payment-complete",
     "/book-an-appointment/payment-cancelled",
+    "/indian-lawyers-tarneit/review",
   ];
 
   return {
