@@ -18,7 +18,6 @@ const footerIndianLawyersLinks = [
   { label: "Indian Lawyers Shepparton", href: "/indian-lawyers-shepparton/" },
   { label: "Indian Lawyers Ballarat", href: "/indian-lawyers-ballarat/" },
   { label: "Indian Lawyers Bendigo", href: "/indian-lawyers-bendigo/" },
-  { label: "Indian Lawyers Tarneit", href: "/indian-lawyers-tarneit/" },
 ] as const;
 
 const footerNavLinks = [
