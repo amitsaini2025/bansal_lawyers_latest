@@ -1,6 +1,6 @@
 import { Container } from "@/components/layout/Container";
 
-export type TrustBarPresetIcon = "languages" | "practice-areas" | "phone-video";
+export type TrustBarPresetIcon = "languages" | "languages-speaking" | "practice-areas" | "phone-video";
 
 export type TrustBarItem =
   | string
@@ -21,6 +21,19 @@ function TrustBarPresetSvg({ icon }: { icon: TrustBarPresetIcon }) {
     strokeLinejoin: "round" as const,
     "aria-hidden": true as const,
   };
+
+  if (icon === "languages-speaking") {
+    return (
+      <svg {...svgProps}>
+        <path d="m5 8 6 6" />
+        <path d="m4 14 6-6 2-3" />
+        <path d="M2 5h12" />
+        <path d="M7 2h1" />
+        <path d="m22 22-5-10-5 10" />
+        <path d="M14 18h6" />
+      </svg>
+    );
+  }
 
   if (icon === "languages") {
     return (

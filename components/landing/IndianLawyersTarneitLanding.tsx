@@ -126,7 +126,7 @@ export function IndianLawyersTarneitLanding({
         items={[
           {
             label: "English, Hindi and Punjabi Speaking Legal Help",
-            icon: "languages",
+            icon: "languages-speaking",
           },
           {
             label: "Family, Criminal, Civil, Commercial & Property Law",
