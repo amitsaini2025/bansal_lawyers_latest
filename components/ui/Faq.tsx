@@ -90,7 +90,7 @@ export function Faq({
 
         {!hideContactCard && (
           <div className="faq-contact-card">
-            <h3 className="faq-contact-card__title">{contactTitle}</h3>
+            <p className="faq-contact-card__title">{contactTitle}</p>
             <p className="faq-contact-card__text">{contactText}</p>
             
             <div className="faq-contact-card__actions">
