@@ -175,13 +175,16 @@ export async function listBlogIndexArticles(): Promise<BlogArticleItem[]> {
 
   const combined = [...extras, ...blogArticles];
 
-  combined.sort((a, b) => {
-    const hrefA = a.href.replace(/\/$/, "");
-    const hrefB = b.href.replace(/\/$/, "");
-    const timeA = dbByHref.get(hrefA)?.publishedAt.getTime() ?? parseBlogPublishedDate(a.publishedDate);
-    const timeB = dbByHref.get(hrefB)?.publishedAt.getTime() ?? parseBlogPublishedDate(b.publishedDate);
-    return timeB - timeA;
-  });
+  const publishTime = (article: BlogArticleItem) => {
+    const href = article.href.replace(/\/$/, "");
+    // Built-in articles keep catalog publish dates; DB timestamps are for ingest-only posts.
+    if (staticHrefs.has(href)) {
+      return parseBlogPublishedDate(article.publishedDate);
+    }
+    return dbByHref.get(href)?.publishedAt.getTime() ?? parseBlogPublishedDate(article.publishedDate);
+  };
+
+  combined.sort((a, b) => publishTime(b) - publishTime(a));
 
   return combined;
 }

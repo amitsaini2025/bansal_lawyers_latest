@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
+import { publishedDateToIso } from "@/lib/blog-data";
 import type { CardContent } from "@/types/content";
 
 export interface BlogCardProps extends CardContent {
@@ -20,6 +21,8 @@ export function BlogCard({
   publishedDate,
   readTime,
 }: BlogCardProps) {
+  const publishedIso = publishedDate ? publishedDateToIso(publishedDate) : undefined;
+
   return (
     <article className="blog-card">
       <div className="image-placeholder" aria-label={imageAlt || "Featured article image"}>
@@ -43,8 +46,22 @@ export function BlogCard({
       </div>
       <div className="blog-card__content">
         <div className="blog-card__meta">
-          {eyebrow && <span className="blog-card__tag">{eyebrow}</span>}
-          {readTime && <span className="blog-card__readtime">{readTime}</span>}
+          {eyebrow ? <span className="blog-card__tag">{eyebrow}</span> : <span />}
+          {(publishedDate || readTime) && (
+            <div className="blog-card__meta-end">
+              {publishedDate ? (
+                <time className="blog-card__date" dateTime={publishedIso}>
+                  {publishedDate}
+                </time>
+              ) : null}
+              {publishedDate && readTime ? (
+                <span className="blog-card__meta-sep" aria-hidden="true">
+                  •
+                </span>
+              ) : null}
+              {readTime ? <span className="blog-card__readtime">{readTime}</span> : null}
+            </div>
+          )}
         </div>
         <h3 className="blog-card__title">
           <Link href={href}>

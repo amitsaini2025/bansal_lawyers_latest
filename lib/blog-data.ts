@@ -545,12 +545,45 @@ export const blogArticles: BlogArticle[] = [
   },
 ];
 
+const BLOG_PUBLISHED_MONTHS: Record<string, number> = {
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
+};
+
 /** Parse display dates such as "Dec 02, 2026" for sorting (newest first). */
 export function parseBlogPublishedDate(publishedDate: string): number {
   const trimmed = publishedDate.trim();
   if (!trimmed) return 0;
+
+  const labeled = trimmed.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})$/);
+  if (labeled) {
+    const month = BLOG_PUBLISHED_MONTHS[labeled[1].toLowerCase()];
+    const day = Number(labeled[2]);
+    const year = Number(labeled[3]);
+    if (month !== undefined && day >= 1 && day <= 31 && year >= 1970) {
+      return Date.UTC(year, month, day);
+    }
+  }
+
   const parsed = Date.parse(trimmed);
   return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+/** ISO date (YYYY-MM-DD) for `<time dateTime>` from a blog card label. */
+export function publishedDateToIso(publishedDate: string): string | undefined {
+  const timestamp = parseBlogPublishedDate(publishedDate);
+  if (!timestamp) return undefined;
+  return new Date(timestamp).toISOString().slice(0, 10);
 }
 
 export function sortBlogArticlesByDateNewest<T extends { publishedDate: string }>(
