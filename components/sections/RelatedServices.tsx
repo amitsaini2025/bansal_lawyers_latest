@@ -125,11 +125,15 @@ export function RelatedServices({
   links,
   heading = "Related services",
   intro,
+  moreHeading,
+  showPracticeEyebrow = true,
 }: {
   currentPath?: string;
   links?: RelatedServiceLink[];
   heading?: string;
   intro?: string;
+  moreHeading?: string;
+  showPracticeEyebrow?: boolean;
 }) {
   const path = currentPath ? normalise(currentPath) : "";
   const practice = megaMenuModules.find(
@@ -174,7 +178,7 @@ export function RelatedServices({
   return (
     <Section tone="white" id="related-services">
       <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
-        <span className="eyebrow">Practice network</span>
+        {showPracticeEyebrow ? <span className="eyebrow">Practice network</span> : null}
         <h2>{heading}</h2>
         <p style={{ fontSize: "1.05rem", lineHeight: 1.75, color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
           {intro ??
@@ -197,7 +201,13 @@ export function RelatedServices({
         </div>
         {more.length > 0 && (
           <div className="related-more">
-            <p className="related-more__label">More in {practiceName}</p>
+            {moreHeading ? (
+              <h2 className="related-more__label" style={{ marginTop: "2rem" }}>
+                {moreHeading}
+              </h2>
+            ) : (
+              <p className="related-more__label">More in {practiceName}</p>
+            )}
             <ul>
               {more.map((item) => (
                 <li key={item.href}>

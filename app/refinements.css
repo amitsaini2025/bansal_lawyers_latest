@@ -1324,3 +1324,91 @@ html { scroll-padding-top: 8.5rem; }
     padding-bottom: 0.65rem;
   }
 }
+
+.assault-lawyer-melbourne-page .assault-lawyer-review-banner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.85rem 1.25rem;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  text-align: center;
+}
+
+.assault-lawyer-melbourne-page .assault-lawyer-review-banner p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.assault-lawyer-melbourne-page .assault-lawyer-review-banner a {
+  color: var(--navy-900);
+  font-weight: 600;
+}
+
+/* Assault lawyer — tighter gaps between stacked doc sections (preview route only) */
+.assault-lawyer-melbourne-page .section {
+  padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+
+.assault-lawyer-melbourne-page .section + .section {
+  padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
+}
+
+.assault-lawyer-melbourne-page .section-header {
+  margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.assault-lawyer-melbourne-page .section h2 {
+  margin-top: 0;
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table-wrap {
+  margin-top: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table thead th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy-950);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table tbody th {
+  width: 22%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table tbody td {
+  padding: 0.9rem 1rem;
+  color: var(--ink-secondary);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table tbody tr:last-child th,
+.assault-lawyer-melbourne-page .assault-charges-table tbody tr:last-child td {
+  border-bottom: none;
+}

@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     "/admin",
     "/book-an-appointment/payment-complete",
     "/book-an-appointment/payment-cancelled",
+    "/criminal-lawyers-melbourne/assault-lawyer-melbourne/review",
   ];
 
   return {
