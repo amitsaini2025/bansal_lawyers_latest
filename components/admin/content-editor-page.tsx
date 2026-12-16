@@ -4,6 +4,7 @@ import { Flash, messageOf } from "@/components/admin/AdminBits";
 import { ContentEditor } from "@/components/admin/ContentEditor";
 import { requireFullAdmin } from "@/lib/admin/auth";
 import { categoryOptions, getRecord } from "@/lib/admin/data";
+import { ensureBlogPublishedAtColumn } from "@/lib/blog/published-at";
 import { positiveId } from "@/lib/admin/labels";
 import { staticCaseSlugs } from "@/lib/cases/static";
 
@@ -23,6 +24,13 @@ export function contentEditorPage(section: keyof typeof editors, mode: "new" | "
     searchParams: Promise<{ notice?: string | string[]; error?: string | string[] }>;
   }) {
     if (section === "category") await requireFullAdmin();
+    if (section === "blog") {
+      try {
+        await ensureBlogPublishedAtColumn();
+      } catch (error) {
+        console.error("[Admin] published_at column:", error);
+      }
+    }
     const query = await searchParams;
     let record: Record<string, unknown> | null = null;
     if (mode === "edit") {

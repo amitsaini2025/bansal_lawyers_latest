@@ -351,7 +351,11 @@ export async function getRecord(table: string, id: number) {
   return { error: rows[0] ? null : "Record not found.", row: rows[0] ?? null };
 }
 
-export async function saveRecord(table: string, id: number | null, values: Record<string, string | number | null>) {
+export async function saveRecord(
+  table: string,
+  id: number | null,
+  values: Record<string, string | number | Date | null>
+) {
   const columns = await columnsOf(table);
   const entries: [string, string | number | Date | null][] = Object.entries(values).filter(([column]) => columns.has(column));
   if (entries.length === 0) throw new Error(`Nothing on ${table} can be saved.`);

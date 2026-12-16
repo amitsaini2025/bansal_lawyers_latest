@@ -2,6 +2,7 @@ import { saveContentAction, deleteContentAction } from "@/lib/admin/actions";
 import { ConfirmForm } from "@/components/admin/ConfirmForm";
 import { BlogPhotoField } from "@/components/admin/BlogPhotoField";
 import { RichTextEditor } from "@/components/admin/RichTextEditor";
+import { blogPublishedAtInputValue } from "@/lib/blog/dates";
 import { uploadFilePath } from "@/lib/blog/photo";
 import { DEFAULT_BLOG_IMAGE } from "@/lib/blog/store";
 import { DEFAULT_CASE_IMAGE } from "@/lib/cases/store";
@@ -93,6 +94,20 @@ export function ContentEditor({
           <option value="0">Draft</option>
         </select>
       </label>
+      {kind === "blog" ? (
+        <label>
+          Published at
+          <input
+            type="datetime-local"
+            name="published_at"
+            required
+            defaultValue={blogPublishedAtInputValue(record?.published_at, record?.created_at)}
+          />
+          <span className="admin-field-hint">
+            Required. Starts as the created date. The public blog lists posts by this date.
+          </span>
+        </label>
+      ) : null}
       {kind === "blog" || kind === "case" ? (
         <BlogPhotoField {...storedPhoto(record, kind === "case" ? DEFAULT_CASE_IMAGE : DEFAULT_BLOG_IMAGE)} />
       ) : null}

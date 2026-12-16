@@ -52,6 +52,10 @@ export async function adminExecute(sql: string, params: unknown[] = []): Promise
   }
 }
 
+export function forgetColumns(table: string) {
+  columnCache.delete(table);
+}
+
 export async function columnsOf(table: string): Promise<Set<string>> {
   const cached = columnCache.get(table);
   if (cached) return cached;

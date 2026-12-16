@@ -7,6 +7,7 @@ import { staticBlogSlugs, type IngestDraft, type IngestPatch } from "@/lib/blog/
 import { plainTextFromHtml } from "@/lib/blog/html";
 import { uploadFilePath } from "@/lib/blog/photo";
 import { adminExecute, adminRows, columnsOf, tableReady } from "@/lib/admin/db";
+import { ensureBlogPublishedAtColumn } from "@/lib/blog/published-at";
 import { slugTaken } from "@/lib/admin/data";
 
 export const DEFAULT_BLOG_IMAGE = "/images/melbourne-legal-chambers.webp";
@@ -49,6 +50,12 @@ function asDate(value: unknown, fallback: Date): Date {
   return fallback;
 }
 
+function readDate(value: unknown): Date | null {
+  if (value == null || value === "") return null;
+  const parsed = asDate(value, new Date(Number.NaN));
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+}
+
 function localImage(value: string): string {
   if (value.includes("..") || value.includes("\\")) return "";
   if (value === DEFAULT_BLOG_IMAGE) return "";
@@ -73,6 +80,11 @@ function publishedWhere(statusColumn: string): string {
 }
 
 async function publishedRows(): Promise<RowDataPacket[]> {
+  try {
+    await ensureBlogPublishedAtColumn();
+  } catch (error) {
+    console.error("[Blog] published_at column:", error);
+  }
   const problem = await tableReady("blogs", ["id", "slug"]);
   if (problem) return [];
   const columns = await columnsOf("blogs");
@@ -99,8 +111,10 @@ function toPost(row: RowDataPacket): PublishedBlogPost | null {
   const now = new Date();
   const createdAt = asDate(row.created_at, now);
   const updatedAt = asDate(row.updated_at, createdAt);
-  const explicitPublish = pick(row, ["published_at", "publish_date", "post_date", "date_published"]);
-  const publishedAt = explicitPublish ? asDate(explicitPublish, createdAt) : createdAt;
+  const explicitPublish = ["published_at", "publish_date", "post_date", "date_published"]
+    .map((key) => readDate(row[key]))
+    .find((date): date is Date => date !== null);
+  const publishedAt = explicitPublish ?? createdAt;
   const modifiedAt = updatedAt.getTime() >= publishedAt.getTime() ? updatedAt : publishedAt;
   const category = pick(row, ["category_name", "category"]) || "Legal updates";
   const thumb = localImage(pick(row, ["thumbnail", "image", "image_src"]));
@@ -159,10 +173,11 @@ function staticArticleToCard(
   article: (typeof blogArticles)[number],
   db?: PublishedBlogPost
 ): BlogArticleItem {
-  const publishedDate = formatBlogPublishedLabel(article.publishedDate);
+  let publishedDate = formatBlogPublishedLabel(article.publishedDate);
   let updatedDate = formatBlogPublishedLabel(article.updatedDate ?? article.publishedDate);
 
   if (db) {
+    publishedDate = formatMelbourneBlogDate(db.publishedAt);
     const dbUpdated = formatMelbourneBlogDate(db.modifiedAt);
     if (db.modifiedAt.getTime() > parseBlogPublishedDate(updatedDate)) {
       updatedDate = dbUpdated;
@@ -272,6 +287,11 @@ async function ensureCategoryId(name: string): Promise<number | null> {
 }
 
 export async function saveIngestedBlog(draft: IngestDraft): Promise<SavedBlogDraft> {
+  try {
+    await ensureBlogPublishedAtColumn();
+  } catch (error) {
+    console.error("[Blog] published_at column:", error);
+  }
   const problem = await tableReady("blogs", ["id", "slug"]);
   if (problem) throw new Error(problem);
   const columns = await columnsOf("blogs");
@@ -312,7 +332,7 @@ export async function saveIngestedBlog(draft: IngestDraft): Promise<SavedBlogDra
   const now = new Date();
   put("created_at", now);
   put("updated_at", now);
-  if (draft.published) put("published_at", now);
+  put("published_at", now);
 
   const entries = [...values.entries()];
   if (entries.length === 0) throw new Error("The blogs table has no columns this site can write.");
@@ -350,6 +370,11 @@ export async function findIngestedBlog(ref: string): Promise<RowDataPacket | nul
 }
 
 export async function updateIngestedBlog(ref: string, patch: IngestPatch): Promise<SavedBlogDraft> {
+  try {
+    await ensureBlogPublishedAtColumn();
+  } catch (error) {
+    console.error("[Blog] published_at column:", error);
+  }
   const row = await findIngestedBlog(ref);
   if (!row) throw new Error("That blog post was not found.");
   const id = Number(row.id);
@@ -396,7 +421,9 @@ export async function updateIngestedBlog(ref: string, patch: IngestPatch): Promi
   }
   if (patch.published !== undefined) {
     put("status", patch.published ? 1 : 0);
-    if (patch.published) put("published_at", new Date());
+  }
+  if (!pick(row, ["published_at"])) {
+    put("published_at", asDate(row.created_at, new Date()));
   }
   const changed = [...values.keys()];
   put("updated_at", new Date());

@@ -28,7 +28,9 @@ import {
 } from "@/lib/admin/data";
 import { AdminDatabaseError } from "@/lib/admin/db";
 import { APPOINTMENT_STATUSES, CONTACT_STATUSES, positiveId, slugify } from "@/lib/admin/labels";
+import { parseMelbourneDateTimeLocal } from "@/lib/blog/dates";
 import { decodeEditorBody } from "@/lib/blog/editor-body";
+import { ensureBlogPublishedAtColumn } from "@/lib/blog/published-at";
 import { cleanEditorHtml } from "@/lib/blog/html";
 import { BlogPhotoError, deleteBlogUploads, storeBlogPhoto } from "@/lib/blog/photo";
 import { DEFAULT_BLOG_IMAGE } from "@/lib/blog/store";
@@ -362,11 +364,22 @@ export async function saveContentAction(formData: FormData) {
   const slug = slugify(text(formData, "slug", 180) || title);
   if (!slug) bounce(id ? `${list}/${id}` : `${list}/new`, "A slug is required.");
 
-  const values: Record<string, string | number | null> = {
+  const values: Record<string, string | number | Date | null> = {
     title,
     name: title,
     [slugColumn]: slug,
   };
+  if (table === "blogs") {
+    try {
+      await ensureBlogPublishedAtColumn();
+    } catch (error) {
+      console.error("[Admin] published_at column:", error);
+      bounce(id ? `${list}/${id}` : `${list}/new`, "The published date could not be saved.");
+    }
+    const publishedAt = parseMelbourneDateTimeLocal(text(formData, "published_at", 40));
+    if (!publishedAt) bounce(id ? `${list}/${id}` : `${list}/new`, "A published date is required.");
+    values.published_at = publishedAt;
+  }
   if (formData.has("short_description")) values.short_description = text(formData, "short_description", 255);
   if (formData.has("body")) {
     let html = "";
