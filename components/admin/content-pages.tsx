@@ -29,7 +29,14 @@ export function contentListPage(section: keyof typeof sections) {
   return async function Page({
     searchParams,
   }: {
-    searchParams: Promise<{ q?: string | string[]; page?: string | string[]; notice?: string | string[]; error?: string | string[] }>;
+    searchParams: Promise<{
+      q?: string | string[];
+      page?: string | string[];
+      sort?: string | string[];
+      dir?: string | string[];
+      notice?: string | string[];
+      error?: string | string[];
+    }>;
   }) {
     if (section === "categories") await requireFullAdmin();
     const query = await searchParams;
@@ -41,6 +48,8 @@ export function contentListPage(section: keyof typeof sections) {
         hint={config.hint}
         search={searchTerm(query.q)}
         page={pageNumber(query.page)}
+        sort={searchTerm(query.sort)}
+        direction={searchTerm(query.dir)}
         notice={messageOf(query.notice)}
         error={messageOf(query.error)}
       />

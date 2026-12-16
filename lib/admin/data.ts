@@ -286,12 +286,25 @@ export async function deleteContact(id: number) {
   await adminExecute("DELETE FROM contacts WHERE id = ?", [id]);
 }
 
+export type BlogListSort = {
+  column: "published_at" | "updated_at";
+  direction: "ASC" | "DESC";
+};
+
+function listOrder(columns: Set<string>, sort?: BlogListSort): string {
+  if (sort && columns.has(sort.column)) {
+    return `${sort.column} ${sort.direction}, id ${sort.direction}`;
+  }
+  return columns.has("created_at") ? "created_at DESC" : "id DESC";
+}
+
 async function listContent(
   table: string,
   searchColumns: string[],
   preferred: string[],
   search: string,
-  page: number
+  page: number,
+  sort?: BlogListSort
 ): Promise<PageResult<RowDataPacket>> {
   const columns = await columnsOf(table);
   if (!columns.has("id")) return paged([], 0, page, `The ${table} table is not in this database.`);
@@ -304,7 +317,7 @@ async function listContent(
     where = `WHERE ${usable.map((column) => `${column} LIKE ? ESCAPE '\\\\'`).join(" OR ")}`;
     params.push(...usable.map(() => pattern));
   }
-  const order = columns.has("created_at") ? "created_at DESC" : "id DESC";
+  const order = listOrder(columns, sort);
   const totalRows = await adminRows<RowDataPacket>(`SELECT COUNT(*) AS total FROM ${table} ${where}`, params);
   const rows = await adminRows<RowDataPacket>(
     `SELECT ${select.join(", ")} FROM ${table} ${where} ORDER BY ${order} LIMIT ? OFFSET ?`,
@@ -320,13 +333,14 @@ export async function categoryOptions() {
   return rows.map((row) => ({ id: Number(row.id), name: String(row.name ?? "") }));
 }
 
-export function listBlogs(search: string, page: number) {
+export function listBlogs(search: string, page: number, sort?: BlogListSort) {
   return listContent(
     "blogs",
     ["title", "slug"],
     ["title", "slug", "status", "published_at", "created_at", "updated_at"],
     search,
-    page
+    page,
+    sort
   );
 }
 
