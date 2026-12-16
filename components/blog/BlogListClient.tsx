@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Container, Section, SectionHeader } from "@/components/ui";
-import { sortBlogArticlesByUpdatedNewest } from "@/lib/blog-data";
+import { sortBlogArticlesByDateNewest } from "@/lib/blog-data";
 
 export interface BlogArticleItem {
   id: string;
@@ -92,7 +92,7 @@ export function BlogListClient({ articles }: BlogListClientProps) {
 
       return matchesCategory && matchesSearch;
     });
-    return sortBlogArticlesByUpdatedNewest(filtered);
+    return sortBlogArticlesByDateNewest(filtered);
   }, [articles, selectedCategory, searchQuery]);
 
   // Dynamic active categories count for stats bar

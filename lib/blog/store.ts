@@ -1,7 +1,7 @@
 import type { RowDataPacket } from "mysql2/promise";
 import type { BlogArticleItem } from "@/components/blog/BlogListClient";
 import { formatBlogPublishedLabel, formatMelbourneBlogDate } from "@/lib/blog/dates";
-import { blogArticles, blogArticleUpdatedTimestamp, parseBlogPublishedDate } from "@/lib/blog-data";
+import { blogArticles, parseBlogPublishedDate } from "@/lib/blog-data";
 import { slugify } from "@/lib/admin/labels";
 import { staticBlogSlugs, type IngestDraft, type IngestPatch } from "@/lib/blog/ingest";
 import { plainTextFromHtml } from "@/lib/blog/html";
@@ -199,11 +199,9 @@ export async function listBlogIndexArticles(): Promise<BlogArticleItem[]> {
 
   const combined = [...extras, ...staticCards];
 
-  combined.sort((a, b) => {
-    const updatedDiff = blogArticleUpdatedTimestamp(b) - blogArticleUpdatedTimestamp(a);
-    if (updatedDiff !== 0) return updatedDiff;
-    return parseBlogPublishedDate(b.publishedDate) - parseBlogPublishedDate(a.publishedDate);
-  });
+  combined.sort(
+    (a, b) => parseBlogPublishedDate(b.publishedDate) - parseBlogPublishedDate(a.publishedDate)
+  );
 
   return combined;
 }
