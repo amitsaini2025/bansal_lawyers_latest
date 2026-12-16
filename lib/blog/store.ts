@@ -111,8 +111,11 @@ function toPost(row: RowDataPacket): PublishedBlogPost | null {
   const plain = plainTextFromHtml(body, 20_000);
   const words = plain.split(/\s+/).filter(Boolean).length;
   const now = new Date();
-  const publishedAt = asDate(row.published_at ?? row.created_at ?? row.updated_at, now);
-  const modifiedAt = asDate(row.updated_at ?? row.published_at ?? row.created_at, publishedAt);
+  const createdAt = asDate(row.created_at, now);
+  const updatedAt = asDate(row.updated_at, createdAt);
+  const explicitPublish = pick(row, ["published_at", "publish_date", "post_date", "date_published"]);
+  const publishedAt = explicitPublish ? asDate(explicitPublish, createdAt) : createdAt;
+  const modifiedAt = updatedAt.getTime() >= publishedAt.getTime() ? updatedAt : publishedAt;
   const category = pick(row, ["category_name", "category"]) || "Legal updates";
   const thumb = localImage(pick(row, ["thumbnail", "image", "image_src"]));
   const featured = localImage(pick(row, ["featured_image"]));
@@ -161,7 +164,37 @@ export function toBlogCard(post: PublishedBlogPost): BlogArticleItem {
     imageSrc: post.imageSrc,
     imageAlt: post.imageAlt,
     publishedDate: melbourneLabel(post.publishedAt),
+    updatedDate: melbourneLabel(post.modifiedAt),
     readTime: post.readTime,
+  };
+}
+
+function staticArticleToCard(
+  article: (typeof blogArticles)[number],
+  db?: PublishedBlogPost
+): BlogArticleItem {
+  const publishedDate = article.publishedDate;
+  let updatedDate = article.updatedDate ?? article.publishedDate;
+
+  if (db) {
+    const dbUpdated = melbourneLabel(db.modifiedAt);
+    if (db.modifiedAt.getTime() > parseBlogPublishedDate(updatedDate)) {
+      updatedDate = dbUpdated;
+    }
+  }
+
+  return {
+    id: article.id,
+    title: article.title,
+    eyebrow: article.eyebrow,
+    category: article.category,
+    description: article.description,
+    href: article.href,
+    imageSrc: article.imageSrc,
+    imageAlt: article.imageAlt,
+    publishedDate,
+    updatedDate,
+    readTime: article.readTime,
   };
 }
 
@@ -173,18 +206,19 @@ export async function listBlogIndexArticles(): Promise<BlogArticleItem[]> {
     .map(toBlogCard)
     .filter((article) => !staticHrefs.has(article.href.replace(/\/$/, "")));
 
-  const combined = [...extras, ...blogArticles];
-
-  const publishTime = (article: BlogArticleItem) => {
+  const staticCards = blogArticles.map((article) => {
     const href = article.href.replace(/\/$/, "");
-    // Built-in articles keep catalog publish dates; DB timestamps are for ingest-only posts.
-    if (staticHrefs.has(href)) {
-      return parseBlogPublishedDate(article.publishedDate);
-    }
-    return dbByHref.get(href)?.publishedAt.getTime() ?? parseBlogPublishedDate(article.publishedDate);
-  };
+    return staticArticleToCard(article, dbByHref.get(href));
+  });
 
-  combined.sort((a, b) => publishTime(b) - publishTime(a));
+  const combined = [...extras, ...staticCards];
+
+  combined.sort((a, b) => {
+    const updatedDiff =
+      parseBlogPublishedDate(b.updatedDate) - parseBlogPublishedDate(a.updatedDate);
+    if (updatedDiff !== 0) return updatedDiff;
+    return parseBlogPublishedDate(b.publishedDate) - parseBlogPublishedDate(a.publishedDate);
+  });
 
   return combined;
 }

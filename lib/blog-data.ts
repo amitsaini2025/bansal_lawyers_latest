@@ -2,6 +2,8 @@ import type { BlogArticleItem } from "@/components/blog/BlogListClient";
 
 export interface BlogArticle extends BlogArticleItem {
   wordCount?: number;
+  /** Optional last-updated label; defaults to publishedDate on the blog index. */
+  updatedDate?: string;
 }
 
 export const blogArticles: BlogArticle[] = [
@@ -586,12 +588,29 @@ export function publishedDateToIso(publishedDate: string): string | undefined {
   return new Date(timestamp).toISOString().slice(0, 10);
 }
 
+export function blogArticleUpdatedTimestamp(article: {
+  publishedDate: string;
+  updatedDate?: string;
+}): number {
+  return parseBlogPublishedDate(article.updatedDate ?? article.publishedDate);
+}
+
 export function sortBlogArticlesByDateNewest<T extends { publishedDate: string }>(
   articles: T[]
 ): T[] {
   return [...articles].sort(
     (a, b) => parseBlogPublishedDate(b.publishedDate) - parseBlogPublishedDate(a.publishedDate)
   );
+}
+
+export function sortBlogArticlesByUpdatedNewest<
+  T extends { publishedDate: string; updatedDate?: string },
+>(articles: T[]): T[] {
+  return [...articles].sort((a, b) => {
+    const updatedDiff = blogArticleUpdatedTimestamp(b) - blogArticleUpdatedTimestamp(a);
+    if (updatedDiff !== 0) return updatedDiff;
+    return parseBlogPublishedDate(b.publishedDate) - parseBlogPublishedDate(a.publishedDate);
+  });
 }
 
 /**
