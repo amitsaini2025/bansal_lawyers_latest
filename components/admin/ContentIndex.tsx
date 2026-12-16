@@ -63,7 +63,12 @@ export async function ContentIndex({
               <tr key={String(row.id)}>
                 <td><Link href={`${path}/${row.id}`}>{String(row.title || row.name || "Untitled")}</Link></td>
                 <td>{String(row.slug || row.alias || "—")}</td>
-                <td>{row.status == null || row.status === "" ? "—" : publishLabel(Number(row.status))}</td>
+                <td>
+                  {row.status == null || row.status === "" ? "—" : publishLabel(Number(row.status))}
+                  {kind === "blogs" && Number(row.status) === 1 && row.published_at ? (
+                    <span className="admin-status-date">{formatWhen(row.published_at)}</span>
+                  ) : null}
+                </td>
                 <td>{formatWhen(row.updated_at || row.created_at)}</td>
               </tr>
             ))}

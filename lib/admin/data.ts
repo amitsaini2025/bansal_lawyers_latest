@@ -321,7 +321,13 @@ export async function categoryOptions() {
 }
 
 export function listBlogs(search: string, page: number) {
-  return listContent("blogs", ["title", "slug"], ["title", "slug", "status", "created_at", "updated_at"], search, page);
+  return listContent(
+    "blogs",
+    ["title", "slug"],
+    ["title", "slug", "status", "published_at", "created_at", "updated_at"],
+    search,
+    page
+  );
 }
 
 export function listCases(search: string, page: number) {
