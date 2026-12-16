@@ -567,11 +567,21 @@ export function parseBlogPublishedDate(publishedDate: string): number {
   const trimmed = publishedDate.trim();
   if (!trimmed) return 0;
 
-  const labeled = trimmed.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})$/);
-  if (labeled) {
-    const month = BLOG_PUBLISHED_MONTHS[labeled[1].toLowerCase()];
-    const day = Number(labeled[2]);
-    const year = Number(labeled[3]);
+  const usLabel = trimmed.match(/^([A-Za-z]{3})\s+(\d{1,2}),\s+(\d{4})$/);
+  if (usLabel) {
+    const month = BLOG_PUBLISHED_MONTHS[usLabel[1].toLowerCase()];
+    const day = Number(usLabel[2]);
+    const year = Number(usLabel[3]);
+    if (month !== undefined && day >= 1 && day <= 31 && year >= 1970) {
+      return Date.UTC(year, month, day);
+    }
+  }
+
+  const auLabel = trimmed.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);
+  if (auLabel) {
+    const month = BLOG_PUBLISHED_MONTHS[auLabel[2].toLowerCase()];
+    const day = Number(auLabel[1]);
+    const year = Number(auLabel[3]);
     if (month !== undefined && day >= 1 && day <= 31 && year >= 1970) {
       return Date.UTC(year, month, day);
     }

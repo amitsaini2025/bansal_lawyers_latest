@@ -51,8 +51,7 @@ export function BlogCard({
             <div className="blog-card__meta-end">
               {publishedDate ? (
                 <time className="blog-card__date" dateTime={publishedIso}>
-                  <span className="blog-card__date-label">Published </span>
-                  {publishedDate}
+                  <span className="blog-card__date-label">Published:</span> {publishedDate}
                 </time>
               ) : null}
               {publishedDate && readTime ? (

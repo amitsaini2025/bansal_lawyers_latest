@@ -1,5 +1,6 @@
 import type { RowDataPacket } from "mysql2/promise";
 import type { BlogArticleItem } from "@/components/blog/BlogListClient";
+import { formatBlogPublishedLabel, formatMelbourneBlogDate } from "@/lib/blog/dates";
 import { blogArticles, blogArticleUpdatedTimestamp, parseBlogPublishedDate } from "@/lib/blog-data";
 import { slugify } from "@/lib/admin/labels";
 import { staticBlogSlugs, type IngestDraft, type IngestPatch } from "@/lib/blog/ingest";
@@ -9,8 +10,6 @@ import { adminExecute, adminRows, columnsOf, tableReady } from "@/lib/admin/db";
 import { slugTaken } from "@/lib/admin/data";
 
 export const DEFAULT_BLOG_IMAGE = "/images/melbourne-legal-chambers.webp";
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
 export interface PublishedBlogPost {
   id: number;
   slug: string;
@@ -48,19 +47,6 @@ function asDate(value: unknown, fallback: Date): Date {
     if (!Number.isNaN(parsed.getTime())) return parsed;
   }
   return fallback;
-}
-
-function melbourneLabel(date: Date): string {
-  const parts = new Intl.DateTimeFormat("en-AU", {
-    timeZone: "Australia/Melbourne",
-    day: "numeric",
-    month: "numeric",
-    year: "numeric",
-  }).formatToParts(date);
-  const day = parts.find((part) => part.type === "day")?.value ?? "1";
-  const month = Number(parts.find((part) => part.type === "month")?.value ?? "1");
-  const year = parts.find((part) => part.type === "year")?.value ?? "2026";
-  return `${MONTHS[month - 1] ?? "Jan"} ${day}, ${year}`;
 }
 
 function localImage(value: string): string {
@@ -163,8 +149,8 @@ export function toBlogCard(post: PublishedBlogPost): BlogArticleItem {
     href: `/blog/${post.slug}`,
     imageSrc: post.imageSrc,
     imageAlt: post.imageAlt,
-    publishedDate: melbourneLabel(post.publishedAt),
-    updatedDate: melbourneLabel(post.modifiedAt),
+    publishedDate: formatMelbourneBlogDate(post.publishedAt),
+    updatedDate: formatMelbourneBlogDate(post.modifiedAt),
     readTime: post.readTime,
   };
 }
@@ -173,11 +159,11 @@ function staticArticleToCard(
   article: (typeof blogArticles)[number],
   db?: PublishedBlogPost
 ): BlogArticleItem {
-  const publishedDate = article.publishedDate;
-  let updatedDate = article.updatedDate ?? article.publishedDate;
+  const publishedDate = formatBlogPublishedLabel(article.publishedDate);
+  let updatedDate = formatBlogPublishedLabel(article.updatedDate ?? article.publishedDate);
 
   if (db) {
-    const dbUpdated = melbourneLabel(db.modifiedAt);
+    const dbUpdated = formatMelbourneBlogDate(db.modifiedAt);
     if (db.modifiedAt.getTime() > parseBlogPublishedDate(updatedDate)) {
       updatedDate = dbUpdated;
     }
