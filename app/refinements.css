@@ -1364,6 +1364,296 @@ html { scroll-padding-top: 8.5rem; }
   margin-top: 0;
 }
 
+/* Doc intro directly under H1 in the dark hero (preview route) */
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro {
+  margin-top: 1.15rem;
+  max-width: 44rem;
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro p {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.1vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro p + p {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro .assault-doc-lead {
+  font-size: clamp(1.04rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose > h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose > .assault-doc-h3 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose .assault-doc-lead {
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose > h2 + .assault-doc-lead,
+.assault-lawyer-melbourne-page .assault-doc-prose h2 + .assault-doc-lead {
+  margin-top: 0.85rem;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-ordered-list {
+  margin: 1rem 0 0;
+  padding-left: 1.35rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-ordered-list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-list-tight {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-list-compact {
+  margin-top: 0.5rem;
+}
+
+.assault-lawyer-melbourne-page .assault-court-process {
+  max-width: min(48rem, 100%);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__timeline {
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  position: relative;
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.125rem;
+  top: 2.65rem;
+  bottom: -1rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--brand-blue) 25%, var(--line));
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__marker {
+  flex-shrink: 0;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  background: linear-gradient(145deg, var(--navy-900), var(--brand-blue));
+  box-shadow: 0 4px 14px rgb(10 27 50 / 12%);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card {
+  padding: 1.1rem 1.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 18px rgb(10 27 50 / 4%);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+@media (max-width: 640px) {
+  .assault-lawyer-melbourne-page .assault-court-process__step {
+    gap: 0.75rem;
+  }
+
+  .assault-lawyer-melbourne-page .assault-court-process__card {
+    padding: 1rem;
+  }
+}
+
+.assault-lawyer-melbourne-page .assault-consequences {
+  max-width: min(72rem, 100%);
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.15rem 1.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 18px rgb(10 27 50 / 4%);
+  border-top: 3px solid color-mix(in srgb, var(--brand-blue) 65%, var(--navy-900));
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card p {
+  margin: 0;
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+@media (max-width: 960px) {
+  .assault-lawyer-melbourne-page .assault-consequences__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose h2 + .assault-legacy-lead,
+.assault-lawyer-melbourne-page .assault-legacy-prose .eyebrow + h2 + .assault-legacy-lead {
+  margin-top: 0.85rem;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose p.assault-legacy-lead {
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose .points-list {
+  margin-top: 1rem;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose--after-grid {
+  max-width: 52rem;
+  margin: 2rem auto 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
 .assault-lawyer-melbourne-page .assault-charges-table-wrap {
   margin-top: 1.15rem;
   overflow-x: auto;

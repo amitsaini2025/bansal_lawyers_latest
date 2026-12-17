@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AssaultLawyerMelbourneDocPreview } from "@/components/criminal/AssaultLawyerMelbourneDocPreview";
+import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { createMetadata } from "@/lib/metadata";
 
 const previewPath = "/criminal-lawyers-melbourne/assault-lawyer-melbourne/review";
@@ -13,5 +14,6 @@ export const metadata: Metadata = createMetadata({
 });
 
 export default function AssaultLawyerMelbourneReviewPage() {
-  return <AssaultLawyerMelbourneDocPreview />;
+  const turnstileSiteKey = getTurnstileSiteKey();
+  return <AssaultLawyerMelbourneDocPreview turnstileSiteKey={turnstileSiteKey} />;
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  AssaultLawyerMelbourneIntroSection,
+  AssaultLawyerMelbourneIntroParagraphs,
   BailConditionsAndInterventionOrdersSection,
   CourtProcessForAssaultSection,
   CriminalDefenceAdviceForAssaultSection,
@@ -17,6 +17,7 @@ import {
   Container,
   Faq,
   Hero,
+  HeroBookingPlaceholder,
   Section,
   SectionHeader,
   TrustBar,
@@ -85,7 +86,11 @@ const assaultFaqs = [
 
 const liveAssaultPath = "/criminal-lawyers-melbourne/assault-lawyer-melbourne/";
 
-export function AssaultLawyerMelbourneDocPreview() {
+export function AssaultLawyerMelbourneDocPreview({
+  turnstileSiteKey,
+}: {
+  turnstileSiteKey?: string | null;
+}) {
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Criminal Lawyers Melbourne", href: "/criminal-lawyers-melbourne" },
@@ -112,19 +117,15 @@ export function AssaultLawyerMelbourneDocPreview() {
         eyebrow="Bansal Lawyers · Melbourne CBD"
         title="Assault Lawyer Melbourne"
         intro={
-          <>
-            <p>
-              Facing an assault or violence-related charge can be stressful, urgent, and disruptive to your
-              reputation, family, and livelihood.
-            </p>
-            <p style={{ marginTop: "0.75rem" }}>
-              Bansal Lawyers provides serious, strategic criminal defence representation for individuals
-              confronting assault charges, police questioning, and court proceedings across Victoria.
-            </p>
-          </>
+          <div className="assault-doc-prose assault-doc-hero-intro">
+            <AssaultLawyerMelbourneIntroParagraphs />
+          </div>
         }
         primaryAction={{ label: "Speak With an Assault Lawyer", href: "tel:0422905860" }}
         secondaryAction={{ label: "Book a Consultation", href: "/contact/" }}
+        aside={
+          <HeroBookingPlaceholder defaultPracticeArea="criminal" turnstileSiteKey={turnstileSiteKey} />
+        }
       />
 
       <TrustBar
@@ -138,28 +139,34 @@ export function AssaultLawyerMelbourneDocPreview() {
 
       <Section tone="warm">
         <Container>
-          <AssaultLawyerMelbourneIntroSection />
+          <CriminalDefenceAdviceForAssaultSection />
         </Container>
       </Section>
 
       <Section tone="white">
         <Container>
-          <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
+          <TypesOfAssaultChargesSection />
+        </Container>
+      </Section>
+
+      <Section tone="warm">
+        <Container>
+          <div className="assault-legacy-prose">
             <span className="eyebrow">Criminal Defence</span>
             <h2>Strategic Legal Support for Assault Charges in Melbourne</h2>
-            <p style={{ fontSize: "1.08rem", lineHeight: "1.75", color: "var(--ink)", marginTop: "1rem" }}>
+            <p className="assault-legacy-lead">
               Assault charges in Victoria range from summary unlawful assault matters arising from verbal
               altercations or minor physical contact to serious indictable offences involving grievous bodily
               harm. When police initiate charges, the immediate priority is to examine the allegations, evaluate
               the evidence objectively, and establish an informed defence strategy.
             </p>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
+            <p>
               The outcome of an assault matter can carry lasting consequences. A recorded conviction can impact
               your current employment, professional accreditation, international travel visas, and family
               relationships. Every matter depends on its unique facts, documentary records, witness credibility,
               statutory defences, and court procedures.
             </p>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
+            <p>
               Explore our wider criminal law practice on our main{" "}
               <Link href="/criminal-lawyers-melbourne/">Criminal Lawyers Melbourne</Link> page, or learn more
               about overall defence strategies on our{" "}
@@ -169,18 +176,6 @@ export function AssaultLawyerMelbourneDocPreview() {
               page.
             </p>
           </div>
-        </Container>
-      </Section>
-
-      <Section tone="warm">
-        <Container>
-          <CriminalDefenceAdviceForAssaultSection />
-        </Container>
-      </Section>
-
-      <Section tone="white">
-        <Container>
-          <TypesOfAssaultChargesSection />
         </Container>
       </Section>
 
@@ -205,7 +200,7 @@ export function AssaultLawyerMelbourneDocPreview() {
               </div>
             ))}
           </div>
-          <p style={{ maxWidth: "52rem", margin: "2rem auto 0", lineHeight: "1.75", color: "var(--ink-secondary)" }}>
+          <p className="assault-legacy-prose assault-legacy-prose--after-grid">
             Where violence allegations intersect with domestic relationships, specialised consideration is
             given to the{" "}
             <Link href="/criminal-lawyers-melbourne/family-violence-criminal-lawyer-melbourne/">
@@ -224,20 +219,20 @@ export function AssaultLawyerMelbourneDocPreview() {
 
       <Section tone="warm">
         <Container>
-          <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
+          <div className="assault-legacy-prose">
             <span className="eyebrow">Our Methodology</span>
             <h2>How We Prepare an Assault Defence</h2>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink)", marginTop: "1rem" }}>
+            <p className="assault-legacy-lead">
               Assault matters require rigorous factual examination. A successful defence often turns on
               establishing what truly transpired, examining whether self-defence applies, or demonstrating
               evidentiary gaps in the prosecution brief:
             </p>
-            <ul className="points-list" style={{ marginTop: "1rem" }}>
+            <ul className="points-list assault-doc-list-tight">
               {defenceSteps.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "1.25rem" }}>
+            <p>
               If police have contacted you for questioning, our{" "}
               <Link href="/criminal-lawyers-melbourne/police-interview-lawyer-melbourne/">
                 Police Interview Lawyer Melbourne
@@ -261,21 +256,21 @@ export function AssaultLawyerMelbourneDocPreview() {
 
       <Section tone="warm">
         <Container>
-          <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
+          <div className="assault-legacy-prose">
             <span className="eyebrow">Practical Assessment</span>
             <h2>Understanding the Legal Process and Court Expectations</h2>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink)", marginTop: "1rem" }}>
+            <p className="assault-legacy-lead">
               When facing assault allegations in Victoria, taking decisive, measured action is essential. Whether
               the appropriate pathway is entering a plea of not guilty to contest the allegations, negotiating
               summary resolution of charges, or preparing structured plea materials in mitigation, careful
               preparation makes an immense difference.
             </p>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
+            <p>
               We assist you in gathering character references, medical evidence, counselling reports, and
               factual witness statements where relevant. Every step is undertaken with clear communication so
               you understand your court obligations, bail conditions, and realistic legal options.
             </p>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
+            <p>
               To discuss your matter confidentially with our team, get in touch through our{" "}
               <Link href="/contact/">Contact Bansal Lawyers</Link> page.
             </p>
@@ -318,6 +313,7 @@ export function AssaultLawyerMelbourneDocPreview() {
         heading="Related Criminal Law Services"
         moreHeading="More in Criminal Lawyers Melbourne"
         showPracticeEyebrow={false}
+        wide
       />
 
       <Section tone="white" id="faqs">
