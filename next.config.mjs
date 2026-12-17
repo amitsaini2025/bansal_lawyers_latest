@@ -82,6 +82,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/criminal-lawyers-melbourne/assault-lawyer-melbourne/review",
+        destination: "/criminal-lawyers-melbourne/assault-lawyer-melbourne",
+        permanent: true,
+      },
+      {
         source: "/recent-cases",
         destination: "/success-stories",
         permanent: true,

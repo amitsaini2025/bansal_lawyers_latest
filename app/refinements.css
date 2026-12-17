@@ -1325,29 +1325,7 @@ html { scroll-padding-top: 8.5rem; }
   }
 }
 
-.assault-lawyer-melbourne-page .assault-lawyer-review-banner {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: 0.85rem 1.25rem;
-  background: #fef3c7;
-  border: 1px solid #f59e0b;
-  border-radius: var(--radius-md);
-  color: var(--ink);
-  text-align: center;
-}
-
-.assault-lawyer-melbourne-page .assault-lawyer-review-banner p {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.55;
-}
-
-.assault-lawyer-melbourne-page .assault-lawyer-review-banner a {
-  color: var(--navy-900);
-  font-weight: 600;
-}
-
-/* Assault lawyer — tighter gaps between stacked doc sections (preview route only) */
+/* Assault lawyer — tighter gaps between stacked doc sections */
 .assault-lawyer-melbourne-page .section {
   padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
 }
@@ -1364,7 +1342,7 @@ html { scroll-padding-top: 8.5rem; }
   margin-top: 0;
 }
 
-/* Doc intro directly under H1 in the dark hero (preview route) */
+/* Doc intro directly under H1 in the dark hero */
 .assault-lawyer-melbourne-page .hero .assault-doc-hero-intro {
   margin-top: 1.15rem;
   max-width: 44rem;

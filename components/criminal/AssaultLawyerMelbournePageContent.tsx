@@ -84,9 +84,7 @@ const assaultFaqs = [
   },
 ];
 
-const liveAssaultPath = "/criminal-lawyers-melbourne/assault-lawyer-melbourne/";
-
-export function AssaultLawyerMelbourneDocPreview({
+export function AssaultLawyerMelbournePageContent({
   turnstileSiteKey,
 }: {
   turnstileSiteKey?: string | null;
@@ -94,8 +92,7 @@ export function AssaultLawyerMelbourneDocPreview({
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Criminal Lawyers Melbourne", href: "/criminal-lawyers-melbourne" },
-    { label: "Assault Lawyer Melbourne", href: liveAssaultPath },
-    { label: "Content preview" },
+    { label: "Assault Lawyer Melbourne" },
   ];
 
   return (
@@ -103,13 +100,6 @@ export function AssaultLawyerMelbourneDocPreview({
       <StructuredData data={createLegalServiceSchema()} />
       <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
       <StructuredData data={createFaqSchema(assaultFaqs)} />
-
-      <div className="assault-lawyer-review-banner" role="status">
-        <p>
-          Content preview — not indexed. Compare with the current live page at{" "}
-          <Link href={liveAssaultPath}>Assault Lawyer Melbourne</Link>.
-        </p>
-      </div>
 
       <Breadcrumbs items={breadcrumbs} />
 
