@@ -163,7 +163,11 @@ export function IndianLawyersMelbourneHubContentReview() {
               A divorce in Australia needs 12 months of separation, and time under the same roof can count if the
               separation was real. One of you must also be an Australian citizen, regard Australia as home and plan to
               stay, or have lived here for the 12 months before applying. A marriage held in India can still be ended
-              here if Australia recognises it. Indian divorce lawyers in Melbourne can prepare the divorce application
+              here if Australia recognises it.{" "}
+              <Link href="/family-lawyers-melbourne/divorce-lawyer-melbourne/">
+                Indian divorce lawyers in Melbourne
+              </Link>{" "}
+              can prepare the divorce application
               properly, including the marriage certificate and translation. The court&apos;s filing fee is $1,170 from 1 July
               2026 and is reviewed each year. A divorce only ends the marriage. Married couples generally have 12 months
               from the date it takes effect to apply for property orders.

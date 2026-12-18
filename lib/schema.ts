@@ -983,21 +983,57 @@ export function createIndianLawyersMelbournePageGraphSchema(
 }
 
 const INDIAN_LAWYERS_MELBOURNE_TAB2_SERVICE_NODES = [
-  { fragment: "family-law", name: "Family Law Services in Melbourne", serviceType: "Family Law" },
-  { fragment: "divorce-law", name: "Divorce Law Services in Melbourne", serviceType: "Divorce Law" },
-  { fragment: "criminal-law", name: "Criminal Law Services in Melbourne", serviceType: "Criminal Law" },
+  {
+    fragment: "family-law",
+    name: "Family Law Services in Melbourne",
+    serviceType: "Family Law",
+    urlPath: "/family-lawyers-melbourne",
+  },
+  {
+    fragment: "divorce-law",
+    name: "Divorce Law Services in Melbourne",
+    serviceType: "Divorce Law",
+    urlPath: "/family-lawyers-melbourne/divorce-lawyer-melbourne",
+  },
+  {
+    fragment: "criminal-law",
+    name: "Criminal Law Services in Melbourne",
+    serviceType: "Criminal Law",
+    urlPath: "/criminal-lawyers-melbourne",
+  },
   {
     fragment: "civil-law",
     name: "Civil and Debt Dispute Services in Melbourne",
     serviceType: "Civil Law and Debt Recovery",
+    urlPath: "/civil-lawyers-melbourne",
   },
-  { fragment: "commercial-law", name: "Commercial Law Services in Melbourne", serviceType: "Commercial Law" },
+  {
+    fragment: "commercial-law",
+    name: "Commercial Law Services in Melbourne",
+    serviceType: "Commercial Law",
+    urlPath: "/commercial-lawyers-melbourne",
+  },
   {
     fragment: "property-law",
     name: "Property and Conveyancing Services in Melbourne",
     serviceType: "Property Law and Conveyancing",
+    urlPath: "/property-lawyers-melbourne",
+  },
+  {
+    fragment: "immigration-law",
+    name: "Immigration Law Services in Melbourne",
+    serviceType: "Immigration Law",
+    urlPath: "/immigration-lawyers-melbourne",
+  },
+  {
+    fragment: "wills-law",
+    name: "Wills and Estate Planning Services in Melbourne",
+    serviceType: "Wills and Estates",
+    urlPath: "/wills-lawyers-melbourne",
   },
 ] as const;
+
+const INDIAN_LAWYERS_MELBOURNE_CANONICAL_PATH = "/indian-lawyers-melbourne";
 
 /** Tab 2 JSON-LD @graph for Indian lawyers Melbourne (review / publish brief). */
 export function createIndianLawyersMelbourneTab2PageGraphSchema(
@@ -1005,10 +1041,15 @@ export function createIndianLawyersMelbourneTab2PageGraphSchema(
   pagePath = "/indian-lawyers-melbourne",
 ) {
   const normalizedPath = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
-  const pageUrl = `${siteUrl}${normalizedPath}`;
+  const canonicalHubUrl = `${siteUrl}${INDIAN_LAWYERS_MELBOURNE_CANONICAL_PATH}`;
+  const pageUrl = canonicalHubUrl;
   const pageId = `${pageUrl}#webpage`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const faqId = `${pageUrl}#faq`;
+  const reviewPageUrl =
+    normalizedPath === "/indian-lawyers-melbourne/review"
+      ? `${siteUrl}${normalizedPath}`
+      : null;
 
   const faqSchemaEntities = faqs.map((item) => ({
     "@type": "Question" as const,
@@ -1021,12 +1062,13 @@ export function createIndianLawyersMelbourneTab2PageGraphSchema(
   }));
 
   const serviceNodes = INDIAN_LAWYERS_MELBOURNE_TAB2_SERVICE_NODES.map((service) => {
-    const serviceUrl = `${siteUrl}/indian-lawyers-melbourne#${service.fragment}`;
+    const serviceAnchorId = `${canonicalHubUrl}#${service.fragment}`;
     return {
       "@type": "Service" as const,
-      "@id": serviceUrl,
+      "@id": serviceAnchorId,
       name: service.name,
       serviceType: service.serviceType,
+      url: `${siteUrl}${service.urlPath}`,
       provider: { "@id": legalServiceId },
       areaServed: { "@type": "City" as const, name: "Melbourne" },
     };
@@ -1104,42 +1146,41 @@ export function createIndianLawyersMelbourneTab2PageGraphSchema(
       {
         "@type": "BreadcrumbList",
         "@id": breadcrumbId,
-        itemListElement:
-          normalizedPath === "/indian-lawyers-melbourne/review"
-            ? [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Home",
-                  item: homeUrl,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Indian Lawyers in Melbourne",
-                  item: `${siteUrl}/indian-lawyers-melbourne`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: "Content review",
-                  item: pageUrl,
-                },
-              ]
-            : [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Home",
-                  item: homeUrl,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Indian Lawyers in Melbourne",
-                  item: pageUrl,
-                },
-              ],
+        itemListElement: reviewPageUrl
+          ? [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: homeUrl,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Indian Lawyers in Melbourne",
+                item: canonicalHubUrl,
+              },
+              {
+                "@type": "ListItem",
+                position: 3,
+                name: "Content review",
+                item: reviewPageUrl,
+              },
+            ]
+          : [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: homeUrl,
+              },
+              {
+                "@type": "ListItem",
+                position: 2,
+                name: "Indian Lawyers in Melbourne",
+                item: canonicalHubUrl,
+              },
+            ],
       },
       {
         "@type": "FAQPage",
