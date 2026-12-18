@@ -7,13 +7,16 @@ import {
   Container,
   Faq,
   Hero,
+  HeroBookingPlaceholder,
   Section,
   SectionHeader,
   TrustBar,
 } from "@/components/ui";
 import { RelatedServices } from "@/components/sections/RelatedServices";
+import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { createMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema, createFaqSchema, createLegalServiceSchema } from "@/lib/schema";
+import { businessDetails } from "@/lib/site";
 
 export const metadata: Metadata = createMetadata({
   title: "Police Interview Lawyer Melbourne | Advice Before Police Questioning",
@@ -90,6 +93,7 @@ const interviewFaqs = [
 ];
 
 export default function PoliceInterviewLawyerMelbournePage() {
+  const turnstileSiteKey = getTurnstileSiteKey();
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Criminal Lawyers Melbourne", href: "/criminal-lawyers-melbourne" },
@@ -97,7 +101,7 @@ export default function PoliceInterviewLawyerMelbournePage() {
   ];
 
   return (
-    <>
+    <div className="police-interview-lawyer-melbourne-page">
       <StructuredData data={createLegalServiceSchema()} />
       <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
       <StructuredData data={createFaqSchema(interviewFaqs)} />
@@ -115,12 +119,23 @@ export default function PoliceInterviewLawyerMelbournePage() {
             </p>
             <p style={{ marginTop: "0.75rem" }}>
               Bansal Lawyers provides immediate, critical legal advice for individuals requested or required to
-              attend a police interview, protecting your rights from the very first contact.
+              attend a police interview, protecting your rights from the very first contact.{" "}
+              <Link href="/contact/">Book a consultation</Link> or call{" "}
+              <a href={businessDetails.phoneTel}>0422 905 860</a> for urgent police station advice.
             </p>
           </>
         }
-        primaryAction={{ label: "Speak With a Police Interview Lawyer", href: "tel:0422905860" }}
-        secondaryAction={{ label: "Book a Consultation", href: "/contact/" }}
+        primaryAction={{ label: "Book a Consultation", href: "/contact/" }}
+        secondaryAction={{
+          label: "Call 1300 226 725",
+          href: businessDetails.nationalLineTel,
+        }}
+        aside={
+          <HeroBookingPlaceholder
+            defaultPracticeArea="criminal"
+            turnstileSiteKey={turnstileSiteKey}
+          />
+        }
       />
 
       <TrustBar
@@ -146,9 +161,10 @@ export default function PoliceInterviewLawyerMelbournePage() {
               Many people mistakenly believe that by attending an interview and &ldquo;explaining their side of the
               story,&rdquo; police will see reason and drop the investigation. In reality, statements made in
               unprepared interviews are frequently the single piece of evidence that secures a conviction.
-              Obtaining independent legal counsel before answering questions is your most powerful safeguard.
+              Obtaining independent legal counsel before answering questions is your most important personal
+              decision.
             </p>
-            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
+            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "0.5rem" }}>
               For broader defence representation, visit our main{" "}
               <Link href="/criminal-lawyers-melbourne/">Criminal Lawyers Melbourne</Link> page, or learn about
               our overall trial defence services on our{" "}
@@ -232,23 +248,25 @@ export default function PoliceInterviewLawyerMelbournePage() {
               If police have contacted you or a family member for an interview, reach out immediately via our{" "}
               <Link href="/contact/">Contact Bansal Lawyers</Link> page.
             </p>
+            <p style={{ fontSize: "1.05rem", lineHeight: "1.75", color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
+              When you book, we confirm the consultation fee before any work starts, and later costs depend on the
+              matter.
+            </p>
           </div>
         </Container>
       </Section>
 
-      <Section tone="white">
-        <Container>
-          <p style={{ maxWidth: "52rem", margin: "0 auto", fontSize: "1.05rem", lineHeight: 1.75, color: "var(--ink-secondary)" }}>
-            When you book, we confirm the consultation fee before any work starts, and later costs depend on the matter.
-          </p>
-        </Container>
-      </Section>
-
-      <RelatedServices currentPath="/criminal-lawyers-melbourne/police-interview-lawyer-melbourne" />
+      <RelatedServices
+        currentPath="/criminal-lawyers-melbourne/police-interview-lawyer-melbourne"
+        heading="Related Criminal Law Services"
+        moreHeading="More in Criminal Lawyers Melbourne"
+        showPracticeEyebrow={false}
+        wide
+      />
 
       <Section tone="warm" id="faqs">
         <Faq items={interviewFaqs} />
       </Section>
-    </>
+    </div>
   );
 }

@@ -1381,17 +1381,28 @@ html { scroll-padding-top: 8.5rem; }
   }
 }
 
-/* Assault lawyer — tighter gaps between stacked doc sections */
-.assault-lawyer-melbourne-page .section {
+/* Criminal service detail pages — tighter gaps between stacked sections */
+.assault-lawyer-melbourne-page .section,
+.police-interview-lawyer-melbourne-page .section {
   padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
 }
 
-.assault-lawyer-melbourne-page .section + .section {
+.assault-lawyer-melbourne-page .section + .section,
+.police-interview-lawyer-melbourne-page .section + .section {
   padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
 }
 
-.assault-lawyer-melbourne-page .section-header {
+.assault-lawyer-melbourne-page .section-header,
+.police-interview-lawyer-melbourne-page .section-header {
   margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.police-interview-lawyer-melbourne-page .trust-bar + .section {
+  padding-block-start: clamp(0.75rem, 1.5vw, 1.15rem);
+}
+
+.police-interview-lawyer-melbourne-page .related-services-section.section {
+  padding-block: clamp(1rem, 2vw, 1.5rem);
 }
 
 .assault-lawyer-melbourne-page .section h2 {

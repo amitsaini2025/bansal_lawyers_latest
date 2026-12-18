@@ -1,6 +1,21 @@
 import Link from "next/link";
 import { Section } from "@/components/sections/Section";
+import { SectionHeader } from "@/components/sections/SectionHeader";
 import { megaMenuModules, type SubPageItem } from "@/lib/megaMenuData";
+
+function RelatedServiceIcon() {
+  return (
+    <span className="related-service-card__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M9 12h6m0 0l-2.5-2.5M15 12l-2.5 2.5M5 7.5h14a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2z"
+        />
+      </svg>
+    </span>
+  );
+}
 
 export type RelatedServiceLink = {
   title: string;
@@ -128,6 +143,7 @@ export function RelatedServices({
   moreHeading,
   showPracticeEyebrow = true,
   wide = false,
+  tone = "white",
 }: {
   currentPath?: string;
   links?: RelatedServiceLink[];
@@ -136,6 +152,7 @@ export function RelatedServices({
   moreHeading?: string;
   showPracticeEyebrow?: boolean;
   wide?: boolean;
+  tone?: "white" | "warm";
 }) {
   const path = currentPath ? normalise(currentPath) : "";
   const practice = megaMenuModules.find(
@@ -177,48 +194,54 @@ export function RelatedServices({
 
   if (featured.length === 0) return null;
 
+  const introContent =
+    intro ??
+    (practiceName ? (
+      <>
+        These pages sit with our <Link href={practiceHref}>{practiceName}</Link> practice. Open a related matter
+        below, or go back to the main practice page.
+      </>
+    ) : (
+      "Related matters our Melbourne team also advises on."
+    ));
+
+  const wrapClass = wide ? "related-services-wrap related-services-wrap--wide" : "related-services-wrap";
+
   return (
-    <Section tone="white" id="related-services">
-      <div
-        className={wide ? "related-services-wrap related-services-wrap--wide" : "related-services-wrap"}
-      >
-        {showPracticeEyebrow ? <span className="eyebrow">Practice network</span> : null}
-        <h2>{heading}</h2>
-        <p style={{ fontSize: "1.05rem", lineHeight: 1.75, color: "var(--ink-secondary)", marginTop: "0.75rem" }}>
-          {intro ??
-            (practiceName ? (
-              <>
-                These pages sit with our <Link href={practiceHref}>{practiceName}</Link> practice.
-                Open a related matter below, or go back to the main practice page.
-              </>
-            ) : (
-              "Related matters our Melbourne team also advises on."
+    <Section tone={tone} id="related-services" className="related-services-section">
+      <div className={wrapClass}>
+        <div className="related-services-panel">
+          {showPracticeEyebrow ? <span className="eyebrow">Practice network</span> : null}
+          <SectionHeader title={heading} intro={introContent} />
+          <div className="practice-areas-grid practice-areas-grid--related">
+            {featured.map((item) => (
+              <Link key={item.href} href={item.href} className="practice-card related-service-card">
+                <RelatedServiceIcon />
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                <span className="related-service-card__cta">View service details</span>
+              </Link>
             ))}
-        </p>
-        <div className="practice-areas-grid">
-          {featured.map((item) => (
-            <Link key={item.href} href={item.href} className="practice-card">
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-            </Link>
-          ))}
-        </div>
-        {more.length > 0 && (
-          <div className={`related-more${moreHeading ? " related-more--section" : ""}`}>
-            {moreHeading ? (
-              <h2 className="related-more__title">{moreHeading}</h2>
-            ) : (
-              <p className="related-more__label">More in {practiceName}</p>
-            )}
-            <ul className={moreHeading ? "related-more__link-grid" : undefined}>
-              {more.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href}>{item.title}</Link>
-                </li>
-              ))}
-            </ul>
           </div>
-        )}
+          {more.length > 0 && (
+            <div className={`related-more related-more--grid${moreHeading ? " related-more--section" : ""}`}>
+              {moreHeading ? (
+                <h3 className="related-more__title">{moreHeading}</h3>
+              ) : (
+                <p className="related-more__label">More in {practiceName}</p>
+              )}
+              <ul className="related-more__link-grid">
+                {more.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href}>
+                      <span>{item.title}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
       </div>
     </Section>
   );
