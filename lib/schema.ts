@@ -3,7 +3,7 @@ import {
   INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION,
   INDIAN_LAWYERS_TARNEIT_PAGE_TITLE,
 } from "@/lib/indian-lawyers-tarneit-seo";
-import { businessDetails, siteUrl } from "@/lib/site";
+import { businessDetails, siteUrl, socialLinks } from "@/lib/site";
 import type { BreadcrumbItem, FaqItem } from "@/types/content";
 
 export {
@@ -977,6 +977,175 @@ export function createIndianLawyersMelbournePageGraphSchema(
                   item: pageUrl,
                 },
               ],
+      },
+    ],
+  };
+}
+
+const INDIAN_LAWYERS_MELBOURNE_TAB2_SERVICE_NODES = [
+  { fragment: "family-law", name: "Family Law Services in Melbourne", serviceType: "Family Law" },
+  { fragment: "divorce-law", name: "Divorce Law Services in Melbourne", serviceType: "Divorce Law" },
+  { fragment: "criminal-law", name: "Criminal Law Services in Melbourne", serviceType: "Criminal Law" },
+  {
+    fragment: "civil-law",
+    name: "Civil and Debt Dispute Services in Melbourne",
+    serviceType: "Civil Law and Debt Recovery",
+  },
+  { fragment: "commercial-law", name: "Commercial Law Services in Melbourne", serviceType: "Commercial Law" },
+  {
+    fragment: "property-law",
+    name: "Property and Conveyancing Services in Melbourne",
+    serviceType: "Property Law and Conveyancing",
+  },
+] as const;
+
+/** Tab 2 JSON-LD @graph for Indian lawyers Melbourne (review / publish brief). */
+export function createIndianLawyersMelbourneTab2PageGraphSchema(
+  faqs: FaqItem[],
+  pagePath = "/indian-lawyers-melbourne",
+) {
+  const normalizedPath = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
+  const pageUrl = `${siteUrl}${normalizedPath}`;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+
+  const faqSchemaEntities = faqs.map((item) => ({
+    "@type": "Question" as const,
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer" as const,
+      text:
+        item.answerText ?? (typeof item.answer === "string" ? item.answer : ""),
+    },
+  }));
+
+  const serviceNodes = INDIAN_LAWYERS_MELBOURNE_TAB2_SERVICE_NODES.map((service) => {
+    const serviceUrl = `${siteUrl}/indian-lawyers-melbourne#${service.fragment}`;
+    return {
+      "@type": "Service" as const,
+      "@id": serviceUrl,
+      name: service.name,
+      serviceType: service.serviceType,
+      provider: { "@id": legalServiceId },
+      areaServed: { "@type": "City" as const, name: "Melbourne" },
+    };
+  });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": legalServiceId,
+        name: businessDetails.name,
+        url: homeUrl,
+        telephone: [businessDetails.nationalLine, businessDetails.phone],
+        email: businessDetails.email,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: businessDetails.streetAddress,
+          addressLocality: businessDetails.addressLocality,
+          addressRegion: businessDetails.addressRegion,
+          postalCode: businessDetails.postalCode,
+          addressCountry: businessDetails.addressCountry,
+        },
+        areaServed: {
+          "@type": "City",
+          name: "Melbourne",
+          containedInPlace: {
+            "@type": "State",
+            name: "Victoria",
+          },
+        },
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            telephone: businessDetails.nationalLine,
+            email: businessDetails.email,
+            contactType: "customer service",
+            availableLanguage: ["English", "Hindi", "Punjabi"],
+          },
+          {
+            "@type": "ContactPoint",
+            telephone: businessDetails.phone,
+            email: businessDetails.email,
+            contactType: "customer service",
+            description: "Mobile",
+            availableLanguage: ["English", "Hindi", "Punjabi"],
+          },
+        ],
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:30",
+          closes: "18:00",
+        },
+        sameAs: [
+          socialLinks.linkedin,
+          socialLinks.facebook,
+          socialLinks.instagram,
+          socialLinks.twitter,
+          socialLinks.youtube,
+        ],
+      },
+      ...serviceNodes,
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_MELBOURNE_PAGE_TITLE,
+        description: INDIAN_LAWYERS_MELBOURNE_PAGE_DESCRIPTION,
+        inLanguage: "en-AU",
+        about: { "@id": legalServiceId },
+        breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": legalServiceId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement:
+          normalizedPath === "/indian-lawyers-melbourne/review"
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: homeUrl,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Indian Lawyers in Melbourne",
+                  item: `${siteUrl}/indian-lawyers-melbourne`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: "Content review",
+                  item: pageUrl,
+                },
+              ]
+            : [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: homeUrl,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Indian Lawyers in Melbourne",
+                  item: pageUrl,
+                },
+              ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: pageUrl,
+        mainEntity: faqSchemaEntities,
       },
     ],
   };

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { IndianLawyersMelbourneHubContent } from "@/components/landing/IndianLawyersMelbourneHubContent";
+import { IndianLawyersMelbourneHubContentReview } from "@/components/landing/IndianLawyersMelbourneHubContentReview";
 import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
 import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
 import { ImageTextSection } from "@/components/sections/ImageTextSection";
@@ -24,6 +25,7 @@ import { indianLawyersMelbourneFaqs } from "@/lib/indian-lawyers-melbourne-faqs"
 import { indianLawyersMelbourneTestimonials } from "@/lib/indian-lawyers-melbourne-testimonials";
 import {
   createIndianLawyersMelbournePageGraphSchema,
+  createIndianLawyersMelbourneTab2PageGraphSchema,
 } from "@/lib/schema";
 import { businessDetails } from "@/lib/site";
 import type { BreadcrumbItem, ProcessItem } from "@/types/content";
@@ -49,11 +51,20 @@ const legalTeamMembers = [
   },
 ];
 
-const consultationSteps: ProcessItem[] = [
+const reviewConsultationSteps: ProcessItem[] = [
   {
     title: "Contact Bansal Lawyers",
-    description:
-      "Call 1300 226 725 or 0422 905 860, email info@bansallawyers.com.au, or send an enquiry online. The office is at Level 8, 278 Collins Street, Melbourne, open Monday to Friday, 9:30 am to 6:00 pm. Meet in person, or by phone or video from elsewhere in Australia or overseas.",
+    description: (
+      <>
+        Call{" "}
+        <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
+        <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>, email{" "}
+        <a href={businessDetails.emailMailto}>{businessDetails.email}</a>, or{" "}
+        <Link href="/contact/">send an enquiry online</Link>. The office is at Level 8, 278 Collins Street, Melbourne,
+        open Monday to Friday, 9:30 am to 6:00 pm. Meet in person, or by phone or video from elsewhere in Australia or
+        overseas.
+      </>
+    ),
   },
   {
     title: "Explain Your Legal Requirements",
@@ -78,6 +89,15 @@ const consultationSteps: ProcessItem[] = [
   },
 ];
 
+const consultationSteps: ProcessItem[] = [
+  {
+    title: "Contact Bansal Lawyers",
+    description:
+      "Call 1300 226 725 or 0422 905 860, email info@bansallawyers.com.au, or send an enquiry online. The office is at Level 8, 278 Collins Street, Melbourne, open Monday to Friday, 9:30 am to 6:00 pm. Meet in person, or by phone or video from elsewhere in Australia or overseas.",
+  },
+  ...reviewConsultationSteps.slice(1),
+];
+
 type IndianLawyersMelbourneLandingProps = {
   breadcrumbs: BreadcrumbItem[];
   schemaPath?: string;
@@ -90,12 +110,14 @@ export function IndianLawyersMelbourneLanding({
   showReviewBanner = false,
 }: IndianLawyersMelbourneLandingProps) {
   const turnstileSiteKey = getTurnstileSiteKey();
+  const structuredData = showReviewBanner
+    ? createIndianLawyersMelbourneTab2PageGraphSchema(indianLawyersMelbourneFaqs, schemaPath)
+    : createIndianLawyersMelbournePageGraphSchema(indianLawyersMelbourneFaqs, schemaPath);
+  const activeConsultationSteps = showReviewBanner ? reviewConsultationSteps : consultationSteps;
 
   return (
     <div className="family-landing-page indian-lawyers-geelong-page indian-lawyers-melbourne-page">
-      <StructuredData
-        data={createIndianLawyersMelbournePageGraphSchema(indianLawyersMelbourneFaqs, schemaPath)}
-      />
+      <StructuredData data={structuredData} />
 
       {showReviewBanner ? (
         <div className="melbourne-content-review-banner" role="status">
@@ -157,7 +179,7 @@ export function IndianLawyersMelbourneLanding({
       />
 
       <div id="content">
-        <IndianLawyersMelbourneHubContent />
+        {showReviewBanner ? <IndianLawyersMelbourneHubContentReview /> : <IndianLawyersMelbourneHubContent />}
 
         <Section tone="white" id="why-choose">
           <SectionHeader
@@ -329,7 +351,7 @@ export function IndianLawyersMelbourneLanding({
             title="How to Arrange a Consultation with Bansal Lawyers"
             intro="You don't need to have it all worked out before you call. A short conversation is enough to start. Here's how it usually goes."
           />
-          <ProcessSteps items={consultationSteps} columns={4} />
+          <ProcessSteps items={activeConsultationSteps} columns={4} />
         </Section>
 
         <Section tone="white" id="meet-ajay" className="geelong-meet-ajay-section">
