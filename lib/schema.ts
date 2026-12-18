@@ -833,8 +833,12 @@ export function createIndianLawyersTarneitPageGraphSchema(faqs: FaqItem[]) {
 }
 
 /** Indian lawyers Melbourne page JSON-LD @graph per service-page schema brief. */
-export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
-  const pageUrl = `${siteUrl}/indian-lawyers-melbourne`;
+export function createIndianLawyersMelbournePageGraphSchema(
+  faqs: FaqItem[],
+  pagePath = "/indian-lawyers-melbourne",
+) {
+  const normalizedPath = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
+  const pageUrl = `${siteUrl}${normalizedPath}`;
   const pageId = `${pageUrl}#webpage`;
   const serviceId = `${pageUrl}#service`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
@@ -937,20 +941,42 @@ export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
       {
         "@type": "BreadcrumbList",
         "@id": breadcrumbId,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: homeUrl,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Indian Lawyers in Melbourne",
-            item: pageUrl,
-          },
-        ],
+        itemListElement:
+          normalizedPath === "/indian-lawyers-melbourne/review"
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: homeUrl,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Indian Lawyers in Melbourne",
+                  item: `${siteUrl}/indian-lawyers-melbourne`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: "Content review",
+                  item: pageUrl,
+                },
+              ]
+            : [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: "Home",
+                  item: homeUrl,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: "Indian Lawyers in Melbourne",
+                  item: pageUrl,
+                },
+              ],
       },
     ],
   };

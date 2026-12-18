@@ -1206,6 +1206,29 @@ html { scroll-padding-top: 8.5rem; }
   padding-top: clamp(1rem, 2vw, 1.35rem);
 }
 
+.indian-lawyers-melbourne-page .melbourne-content-review-banner {
+  margin: 0;
+  padding: 0.85rem 1.25rem;
+  background: #fef3c7;
+  border-bottom: 1px solid #f59e0b;
+  color: #78350f;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.indian-lawyers-melbourne-page .melbourne-content-review-banner p {
+  margin: 0;
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.indian-lawyers-melbourne-page .melbourne-content-review-banner a {
+  color: #92400e;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 .indian-lawyers-tarneit-page .tarneit-review-banner {
   margin: 0;
   padding: 0.85rem 1.25rem;

@@ -22,7 +22,7 @@ export type CardContent = {
 
 export type ProcessItem = {
   title: string;
-  description: string;
+  description: ReactNode;
 };
 
 export type FaqItem = {
