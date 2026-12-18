@@ -17,6 +17,14 @@ const proseBody = {
   marginTop: "0.75rem",
 } as const;
 
+const disclaimerStyle = {
+  fontSize: "0.95rem",
+  lineHeight: 1.65,
+  color: "var(--ink-secondary)",
+  marginTop: "1.25rem",
+  fontStyle: "italic" as const,
+} as const;
+
 const tableStyle = {
   width: "100%",
   borderCollapse: "collapse" as const,
@@ -74,7 +82,18 @@ const feeFactors = [
   "Translations, if court documents need them",
 ] as const;
 
+const regionalHubLinks = [
+  { label: "Indian Lawyers in Geelong", href: "/indian-lawyers-geelong/" },
+  { label: "Indian Lawyers in Shepparton", href: "/indian-lawyers-shepparton/" },
+  { label: "Indian Lawyers in Ballarat", href: "/indian-lawyers-ballarat/" },
+  { label: "Indian Lawyers in Bendigo", href: "/indian-lawyers-bendigo/" },
+  { label: "Indian Lawyers in Tarneit", href: "/indian-lawyers-tarneit/" },
+] as const;
+
 export function IndianLawyersMelbourneHubContent() {
+  const regionalLinksColumnOne = regionalHubLinks.slice(0, 3);
+  const regionalLinksColumnTwo = regionalHubLinks.slice(3);
+
   return (
     <>
       <Section tone="white" id="legal-assistance">
@@ -102,6 +121,23 @@ export function IndianLawyersMelbourneHubContent() {
         />
       </Section>
 
+      <Section tone="white" id="hindi-punjabi-speaking">
+        <div style={{ maxWidth: "52rem" }}>
+          <h2>Hindi and Punjabi Speaking Lawyers in Melbourne</h2>
+          <p style={proseLead}>
+            Legal words are hard enough in your first language. In your second, they can feel overwhelming. At Bansal
+            Lawyers, you can explain what happened, ask questions and hear your options in English, Hindi or Punjabi.
+            That means fewer misunderstandings, especially when the matter is personal, like a separation, a criminal
+            charge or a family business dispute.
+          </p>
+          <p style={proseBody}>
+            Hindi and Punjabi speaking lawyers in Melbourne still work under Victorian law, and court hearings and
+            documents are in English. So we explain each step as it comes, and tell you early if a document needs a
+            certified English translation for court.
+          </p>
+        </div>
+      </Section>
+
       <Section tone="warm" id="legal-services">
         <SectionHeader
           title="Our Legal Services in Melbourne"
@@ -109,7 +145,7 @@ export function IndianLawyersMelbourneHubContent() {
         />
         <div className="service-detail-grid geelong-services-grid">
           <article className="service-text-block" id="family-law">
-            <h3>Family Lawyers for Indian Families in Melbourne</h3>
+            <h3>Indian Family Lawyers in Melbourne</h3>
             <p>
               Separation gets harder when relatives overseas have opinions and the paperwork crosses two countries.{" "}
               <Link href="/family-lawyers-melbourne/">Indian family lawyers in Melbourne</Link> see this mix often:
@@ -128,17 +164,11 @@ export function IndianLawyersMelbourneHubContent() {
               separation was real. One of you must also be an Australian citizen, regard Australia as home and plan to
               stay, or have lived here for the 12 months before applying. A marriage held in India can still be ended
               here if Australia recognises it.{" "}
-              <Link href="/family-lawyers-melbourne/divorce-lawyer-melbourne/">Indian divorce lawyers in Melbourne</Link>{" "}
-              can prepare the divorce application properly, including the marriage certificate and translation. The
-              court&apos;s{" "}
-              <a
-                href="https://www.fcfcoa.gov.au/fl/fees/charging/fees"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                filing fee
-              </a>{" "}
-              is $1,170 from 1 July
+              <Link href="/family-lawyers-melbourne/divorce-lawyer-melbourne/">
+                Indian divorce lawyers in Melbourne
+              </Link>{" "}
+              can prepare the divorce application
+              properly, including the marriage certificate and translation. The court&apos;s filing fee is $1,170 from 1 July
               2026 and is reviewed each year. A divorce only ends the marriage. Married couples generally have 12 months
               from the date it takes effect to apply for property orders.
             </p>
@@ -159,7 +189,7 @@ export function IndianLawyersMelbourneHubContent() {
           </article>
 
           <article className="service-text-block" id="civil-law">
-            <h3>Civil and Debt Dispute Lawyers in Melbourne</h3>
+            <h3>Indian Civil Lawyers in Melbourne</h3>
             <p>
               Someone owes you money, or says you owe them. That&apos;s a civil dispute. The Magistrates&apos; Court of
               Victoria generally hears money claims up to $100,000, and larger claims go to the County or Supreme Court.
@@ -185,7 +215,7 @@ export function IndianLawyersMelbourneHubContent() {
           </article>
 
           <article className="service-text-block" id="property-law">
-            <h3>Property and Conveyancing Lawyers in Melbourne</h3>
+            <h3>Indian Property Lawyers in Melbourne</h3>
             <p>
               In Victoria, a seller must give the buyer a Section 32 statement before the contract is signed. It sets out
               key details about the property. For most private sales of residential property, buyers get a cooling-off
@@ -197,6 +227,59 @@ export function IndianLawyersMelbourneHubContent() {
               settlement.
             </p>
           </article>
+
+          <article className="service-text-block" id="immigration-law">
+            <h3>Indian Immigration Lawyers in Melbourne</h3>
+            <p>
+              Visa problems are stressful because the rules change often and a small mistake can cost months.{" "}
+              <Link href="/immigration-lawyers-melbourne/">Indian immigration lawyers in Melbourne</Link> help with visa
+              applications, refusals and cancellations, and with reviews of a decision. Many of our clients are partners,
+              parents, students, skilled workers or business owners with family overseas. If a visa has been refused or
+              cancelled, the time limit to ask for a review can be short, so it&apos;s best not to wait. A lawyer can check
+              your visa options and next steps and explain them in English, Hindi or Punjabi. Bring your passport details,
+              your visa grant or refusal letter, and any Department of Home Affairs correspondence.
+            </p>
+          </article>
+
+          <article className="service-text-block" id="wills-law">
+            <h3>Indian Wills Lawyers in Melbourne</h3>
+            <p>
+              A will is easy to put off, and much harder on your family if it&apos;s missing.{" "}
+              <Link href="/wills-lawyers-melbourne/">Indian wills lawyers in Melbourne</Link> help you decide who receives
+              what, who looks after your children and who carries out your wishes. In Victoria, a will must be in writing
+              and signed in front of two witnesses. A gift to a witness can fail, so it&apos;s worth having it done properly.
+              Property in India usually needs separate advice, because a Victorian will may not cover it. We can talk you
+              through making or updating a will. We can also explain enduring powers of attorney, if you&apos;d like someone
+              you trust to make decisions for you. Bring a list of your assets and the names of the people you want to
+              include.
+            </p>
+          </article>
+        </div>
+      </Section>
+
+      <Section tone="warm" id="other-victorian-hubs" className="melbourne-regional-hubs-section">
+        <div style={{ maxWidth: "52rem" }}>
+          <h2>Call Us If You&apos;re Looking For:</h2>
+          <div className="melbourne-hub-region-links">
+            <ul className="melbourne-hub-region-links__col">
+              {regionalLinksColumnOne.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="melbourne-hub-region-links__link">
+                    <span aria-hidden="true">→</span> {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <ul className="melbourne-hub-region-links__col">
+              {regionalLinksColumnTwo.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="melbourne-hub-region-links__link">
+                    <span aria-hidden="true">→</span> {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Section>
 
@@ -237,13 +320,6 @@ export function IndianLawyersMelbourneHubContent() {
             <li key={step}>{step}</li>
           ))}
         </ol>
-        <p style={proseBody}>
-          You can read how to{" "}
-          <a href="https://www.vic.gov.au/resolve-civil-dispute" rel="noopener noreferrer" target="_blank">
-            resolve a civil dispute in Victoria
-          </a>{" "}
-          step by step.
-        </p>
       </Section>
 
       <IndianLawyersHowToChooseSection
@@ -265,14 +341,7 @@ export function IndianLawyersMelbourneHubContent() {
           <p style={proseLead}>
             Your lawyer must give you a written costs estimate if the work is likely to cost more than $750, not counting
             GST and disbursements. This is called costs disclosure. It should explain how you&apos;ll be charged and give an
-            estimate of the total. You can also ask for a bill that&apos;s itemised. The{" "}
-            <a
-              href="https://lsbc.vic.gov.au/consumers/legal-costs/your-right-written-costs-estimate"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              Victorian Legal Services Board
-            </a>{" "}
+            estimate of the total. You can also ask for a bill that&apos;s itemised. The Victorian Legal Services Board
             explains your rights.
           </p>
           <p style={proseBody}>
@@ -284,6 +353,10 @@ export function IndianLawyersMelbourneHubContent() {
               <li key={factor}>{factor}</li>
             ))}
           </ul>
+          <p style={disclaimerStyle}>
+            General information only, not legal advice. Fees and time limits change, so confirm current details before you
+            rely on them.
+          </p>
         </div>
       </Section>
     </>

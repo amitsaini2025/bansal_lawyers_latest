@@ -203,24 +203,6 @@ export const INDIAN_LAWYERS_MELBOURNE_PAGE_TITLE =
 export const INDIAN_LAWYERS_MELBOURNE_PAGE_DESCRIPTION =
   "Looking for Indian lawyers in Melbourne? Bansal Lawyers assists with family, divorce, criminal, civil, commercial and property law matters. Advice in English, Hindi and Punjabi.  Contact our team.";
 
-const INDIAN_LAWYERS_MELBOURNE_SERVICE_DESCRIPTION =
-  "Legal assistance for Indian families and individuals in Melbourne across family law, divorce, criminal law, civil and debt disputes, commercial law, property and conveyancing.";
-
-const INDIAN_LAWYERS_MELBOURNE_OFFER_CATALOG = [
-  { name: "Family Lawyers for Indian Families in Melbourne", serviceType: "Family Law" },
-  { name: "Indian Divorce Lawyers in Melbourne", serviceType: "Divorce Law" },
-  { name: "Indian Criminal Lawyers in Melbourne", serviceType: "Criminal Law" },
-  {
-    name: "Civil and Debt Dispute Lawyers in Melbourne",
-    serviceType: "Civil Law and Debt Recovery",
-  },
-  { name: "Indian Commercial Lawyers in Melbourne", serviceType: "Commercial Law" },
-  {
-    name: "Property and Conveyancing Lawyers in Melbourne",
-    serviceType: "Property Law and Conveyancing",
-  },
-] as const;
-
 const legalServiceId = `${siteUrl}/#legalservice`;
 
 export const INDIAN_LAWYERS_GEELONG_PAGE_TITLE =
@@ -832,156 +814,6 @@ export function createIndianLawyersTarneitPageGraphSchema(faqs: FaqItem[]) {
   };
 }
 
-/** Indian lawyers Melbourne page JSON-LD @graph per service-page schema brief. */
-export function createIndianLawyersMelbournePageGraphSchema(
-  faqs: FaqItem[],
-  pagePath = "/indian-lawyers-melbourne",
-) {
-  const normalizedPath = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
-  const pageUrl = `${siteUrl}${normalizedPath}`;
-  const pageId = `${pageUrl}#webpage`;
-  const serviceId = `${pageUrl}#service`;
-  const breadcrumbId = `${pageUrl}#breadcrumb`;
-  const faqId = `${pageUrl}#faq`;
-
-  const faqSchemaEntities = faqs
-    .filter((item) =>
-      [
-        "Can I divorce in Australia if I married in India?",
-        "Will Australia recognise a divorce I got in India?",
-        "Is my property in India included in an Australian property settlement?",
-        "How long do I have to apply for a property settlement after a divorce?",
-      ].includes(item.question),
-    )
-    .map((item) => ({
-      "@type": "Question" as const,
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer" as const,
-        text:
-          item.answerText ??
-          (typeof item.answer === "string" ? item.answer : ""),
-      },
-    }));
-
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": pageId,
-        url: pageUrl,
-        name: INDIAN_LAWYERS_MELBOURNE_PAGE_TITLE,
-        description: INDIAN_LAWYERS_MELBOURNE_PAGE_DESCRIPTION,
-        inLanguage: "en-AU",
-        isPartOf: { "@id": websiteId },
-        about: { "@id": legalServiceId },
-        mainEntity: { "@id": serviceId },
-        hasPart: { "@id": faqId },
-        breadcrumb: { "@id": breadcrumbId },
-      },
-      {
-        "@type": "LegalService",
-        "@id": legalServiceId,
-        name: businessDetails.name,
-        url: homeUrl,
-        telephone: [businessDetails.nationalLine, businessDetails.phone],
-        email: businessDetails.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: businessDetails.streetAddress,
-          addressLocality: businessDetails.addressLocality,
-          addressRegion: businessDetails.addressRegion,
-          postalCode: businessDetails.postalCode,
-          addressCountry: businessDetails.addressCountry,
-        },
-        areaServed: {
-          "@type": "City",
-          name: "Melbourne",
-          containedInPlace: {
-            "@type": "State",
-            name: "Victoria",
-          },
-        },
-        parentOrganization: { "@id": organizationId },
-      },
-      {
-        "@type": "Service",
-        "@id": serviceId,
-        name: "Indian Legal Services in Melbourne",
-        serviceType: "Legal services for Indian families and individuals",
-        description: INDIAN_LAWYERS_MELBOURNE_SERVICE_DESCRIPTION,
-        provider: { "@id": legalServiceId },
-        areaServed: {
-          "@type": "City",
-          name: "Melbourne",
-        },
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Legal Services for Indian Families and Individuals in Melbourne",
-          itemListElement: INDIAN_LAWYERS_MELBOURNE_OFFER_CATALOG.map((offer) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: offer.name,
-              serviceType: offer.serviceType,
-            },
-          })),
-        },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": faqId,
-        url: pageUrl,
-        name: "Frequently Asked Questions – Indian Lawyers in Melbourne",
-        inLanguage: "en-AU",
-        isPartOf: { "@id": pageId },
-        mainEntity: faqSchemaEntities,
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": breadcrumbId,
-        itemListElement:
-          normalizedPath === "/indian-lawyers-melbourne/review"
-            ? [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Home",
-                  item: homeUrl,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Indian Lawyers in Melbourne",
-                  item: `${siteUrl}/indian-lawyers-melbourne`,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 3,
-                  name: "Content review",
-                  item: pageUrl,
-                },
-              ]
-            : [
-                {
-                  "@type": "ListItem",
-                  position: 1,
-                  name: "Home",
-                  item: homeUrl,
-                },
-                {
-                  "@type": "ListItem",
-                  position: 2,
-                  name: "Indian Lawyers in Melbourne",
-                  item: pageUrl,
-                },
-              ],
-      },
-    ],
-  };
-}
-
 const INDIAN_LAWYERS_MELBOURNE_TAB2_SERVICE_NODES = [
   {
     fragment: "family-law",
@@ -1035,21 +867,13 @@ const INDIAN_LAWYERS_MELBOURNE_TAB2_SERVICE_NODES = [
 
 const INDIAN_LAWYERS_MELBOURNE_CANONICAL_PATH = "/indian-lawyers-melbourne";
 
-/** Tab 2 JSON-LD @graph for Indian lawyers Melbourne (review / publish brief). */
-export function createIndianLawyersMelbourneTab2PageGraphSchema(
-  faqs: FaqItem[],
-  pagePath = "/indian-lawyers-melbourne",
-) {
-  const normalizedPath = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
+/** Indian lawyers Melbourne page JSON-LD @graph. */
+export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
   const canonicalHubUrl = `${siteUrl}${INDIAN_LAWYERS_MELBOURNE_CANONICAL_PATH}`;
   const pageUrl = canonicalHubUrl;
   const pageId = `${pageUrl}#webpage`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const faqId = `${pageUrl}#faq`;
-  const reviewPageUrl =
-    normalizedPath === "/indian-lawyers-melbourne/review"
-      ? `${siteUrl}${normalizedPath}`
-      : null;
 
   const faqSchemaEntities = faqs.map((item) => ({
     "@type": "Question" as const,
@@ -1146,41 +970,20 @@ export function createIndianLawyersMelbourneTab2PageGraphSchema(
       {
         "@type": "BreadcrumbList",
         "@id": breadcrumbId,
-        itemListElement: reviewPageUrl
-          ? [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: homeUrl,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Indian Lawyers in Melbourne",
-                item: canonicalHubUrl,
-              },
-              {
-                "@type": "ListItem",
-                position: 3,
-                name: "Content review",
-                item: reviewPageUrl,
-              },
-            ]
-          : [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: homeUrl,
-              },
-              {
-                "@type": "ListItem",
-                position: 2,
-                name: "Indian Lawyers in Melbourne",
-                item: canonicalHubUrl,
-              },
-            ],
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Indian Lawyers in Melbourne",
+            item: canonicalHubUrl,
+          },
+        ],
       },
       {
         "@type": "FAQPage",
