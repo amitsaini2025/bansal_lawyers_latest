@@ -336,7 +336,7 @@ export async function categoryOptions() {
 export function listBlogs(search: string, page: number, sort?: BlogListSort) {
   return listContent(
     "blogs",
-    ["title", "slug"],
+    ["title", "name", "slug", "alias"],
     ["title", "slug", "status", "published_at", "created_at", "updated_at"],
     search,
     page,

@@ -1,7 +1,7 @@
 import { ContentIndex } from "@/components/admin/ContentIndex";
 import { messageOf } from "@/components/admin/AdminBits";
 import { requireFullAdmin } from "@/lib/admin/auth";
-import { pageNumber, searchTerm } from "@/lib/admin/labels";
+import { blogSearchTerm, pageNumber, searchTerm } from "@/lib/admin/labels";
 
 const sections = {
   blogs: {
@@ -46,7 +46,7 @@ export function contentListPage(section: keyof typeof sections) {
         title={config.title}
         path={config.path}
         hint={config.hint}
-        search={searchTerm(query.q)}
+        search={section === "blogs" ? blogSearchTerm(query.q) : searchTerm(query.q)}
         page={pageNumber(query.page)}
         sort={searchTerm(query.sort)}
         direction={searchTerm(query.dir)}
