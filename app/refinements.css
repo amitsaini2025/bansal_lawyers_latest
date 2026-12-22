@@ -1854,6 +1854,26 @@ html { scroll-padding-top: 8.5rem; }
   margin-top: 0.75rem;
 }
 
+.drug-offence-lawyer-melbourne-page .drug-doc-defence-list {
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-defence-list li {
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list li + li {
+  margin-top: 0.65rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list li strong {
+  margin-right: 0.2rem;
+}
+
 .drug-offence-lawyer-melbourne-page .drug-charges-table-wrap {
   margin-top: 1.15rem;
   overflow-x: auto;

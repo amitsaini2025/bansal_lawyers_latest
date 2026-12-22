@@ -222,7 +222,7 @@ export function DefencesAvailableForDrugOffenceSection() {
         in drug cases. None of them is a guarantee, and a lawyer needs to see the police brief before saying which
         might apply to you.
       </p>
-      <ul className="points-list drug-doc-list-tight">
+      <ul className="points-list drug-doc-defence-list drug-doc-list-tight">
         {drugDefencePoints.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -288,12 +288,9 @@ export function WhatToDoIfChargedDrugOffenceSection() {
         steps help whatever the charge is.
       </p>
       <ol className="drug-doc-ordered-list">
-        {chargedSteps.map((step, index) => (
+        {chargedSteps.map((step) => (
           <li key={step.title}>
-            <strong>
-              {index + 1}. {step.title}.
-            </strong>{" "}
-            {step.body}
+            <strong>{step.title}.</strong> {step.body}
           </li>
         ))}
       </ol>
