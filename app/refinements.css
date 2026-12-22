@@ -1769,24 +1769,6 @@ html { scroll-padding-top: 8.5rem; }
   text-underline-offset: 0.12em;
 }
 
-.drug-offence-lawyer-melbourne-page .drug-offence-review-banner {
-  padding: 0.85rem 0;
-  background: #fff8e6;
-  border-bottom: 1px solid #f0d58c;
-}
-
-.drug-offence-lawyer-melbourne-page .drug-offence-review-banner p {
-  margin: 0;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: var(--ink);
-}
-
-.drug-offence-lawyer-melbourne-page .drug-offence-review-banner a {
-  font-weight: 600;
-  color: var(--link);
-}
-
 .drug-offence-lawyer-melbourne-page .drug-doc-prose {
   max-width: 52rem;
   margin: 0 auto;

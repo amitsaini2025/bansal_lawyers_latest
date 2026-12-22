@@ -87,6 +87,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/criminal-lawyers-melbourne/drug-offence-lawyer-melbourne/review",
+        destination: "/criminal-lawyers-melbourne/drug-offence-lawyer-melbourne",
+        permanent: true,
+      },
+      {
         source: "/recent-cases",
         destination: "/success-stories",
         permanent: true,

@@ -21,7 +21,7 @@ import {
 import { RelatedServices } from "@/components/sections/RelatedServices";
 import { createBreadcrumbSchema, createFaqSchema, createLegalServiceSchema } from "@/lib/schema";
 
-const LIVE_PATH = "/criminal-lawyers-melbourne/drug-offence-lawyer-melbourne";
+const PAGE_PATH = "/criminal-lawyers-melbourne/drug-offence-lawyer-melbourne";
 
 const drugMatters = [
   "Possession of a drug of dependence under the Drugs, Poisons and Controlled Substances Act 1981 (Vic)",
@@ -82,7 +82,7 @@ const drugFaqs = [
   },
 ];
 
-export function DrugOffenceLawyerMelbourneReviewPageContent({
+export function DrugOffenceLawyerMelbournePageContent({
   turnstileSiteKey,
 }: {
   turnstileSiteKey?: string | null;
@@ -90,27 +90,16 @@ export function DrugOffenceLawyerMelbourneReviewPageContent({
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Criminal Lawyers Melbourne", href: "/criminal-lawyers-melbourne" },
-    { label: "Drug Offence Lawyer Melbourne", href: LIVE_PATH },
-    { label: "Content review" },
+    { label: "Drug Offence Lawyer Melbourne" },
   ];
 
   return (
-    <div className="drug-offence-lawyer-melbourne-page drug-offence-lawyer-melbourne-page--review">
+    <div className="drug-offence-lawyer-melbourne-page">
       <StructuredData data={createLegalServiceSchema()} />
       <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
       <StructuredData data={createFaqSchema(drugFaqs)} />
 
       <Breadcrumbs items={breadcrumbs} />
-
-      <aside className="drug-offence-review-banner" aria-label="Content review notice">
-        <Container>
-          <p>
-            <strong>Content review preview.</strong> This draft is for internal approval only and is not indexed by
-            search engines. Live page:{" "}
-            <Link href={LIVE_PATH}>Drug Offence Lawyer Melbourne</Link>.
-          </p>
-        </Container>
-      </aside>
 
       <Hero
         eyebrow="Bansal Lawyers · Melbourne CBD"
@@ -289,7 +278,7 @@ export function DrugOffenceLawyerMelbourneReviewPageContent({
         </Container>
       </Section>
 
-      <RelatedServices currentPath={LIVE_PATH} />
+      <RelatedServices currentPath={PAGE_PATH} />
 
       <Section tone="warm" id="faqs">
         <Faq items={drugFaqs} />
