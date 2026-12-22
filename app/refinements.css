@@ -1360,22 +1360,30 @@ html { scroll-padding-top: 8.5rem; }
 
 /* Criminal service detail pages — tighter gaps between stacked sections */
 .assault-lawyer-melbourne-page .section,
-.police-interview-lawyer-melbourne-page .section {
+.police-interview-lawyer-melbourne-page .section,
+.drug-offence-lawyer-melbourne-page .section {
   padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
 }
 
 .assault-lawyer-melbourne-page .section + .section,
-.police-interview-lawyer-melbourne-page .section + .section {
+.police-interview-lawyer-melbourne-page .section + .section,
+.drug-offence-lawyer-melbourne-page .section + .section {
   padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
 }
 
 .assault-lawyer-melbourne-page .section-header,
-.police-interview-lawyer-melbourne-page .section-header {
+.police-interview-lawyer-melbourne-page .section-header,
+.drug-offence-lawyer-melbourne-page .section-header {
   margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
 }
 
-.police-interview-lawyer-melbourne-page .trust-bar + .section {
+.police-interview-lawyer-melbourne-page .trust-bar + .section,
+.drug-offence-lawyer-melbourne-page .trust-bar + .section {
   padding-block-start: clamp(0.75rem, 1.5vw, 1.15rem);
+}
+
+.drug-offence-lawyer-melbourne-page .section h2 {
+  margin-top: 0;
 }
 
 .police-interview-lawyer-melbourne-page .related-services-section.section {
@@ -1722,5 +1730,183 @@ html { scroll-padding-top: 8.5rem; }
 
 .assault-lawyer-melbourne-page .assault-charges-table tbody tr:last-child th,
 .assault-lawyer-melbourne-page .assault-charges-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Drug offence lawyer Melbourne — content review draft */
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro {
+  margin-top: 0.85rem;
+  max-width: 44rem;
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro p {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.1vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro p + p {
+  margin-top: 0.55rem;
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro .drug-doc-lead {
+  font-size: clamp(1.04rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro a {
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-offence-review-banner {
+  padding: 0.85rem 0;
+  background: #fff8e6;
+  border-bottom: 1px solid #f0d58c;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-offence-review-banner p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-offence-review-banner a {
+  font-weight: 600;
+  color: var(--link);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose > h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--navy-950);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose .drug-doc-lead {
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose > h2 + .drug-doc-lead,
+.drug-offence-lawyer-melbourne-page .drug-doc-prose h2 + .drug-doc-lead {
+  margin-top: 0.85rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list {
+  margin: 1rem 0 0;
+  padding-left: 1.35rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-list-tight {
+  margin-top: 0.75rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table-wrap {
+  margin-top: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table-wrap--compact {
+  margin-top: 0.85rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table--two-col {
+  min-width: 20rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table thead th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy-950);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody th {
+  width: 28%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody td {
+  padding: 0.9rem 1rem;
+  color: var(--ink-secondary);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody tr:last-child th,
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody tr:last-child td {
   border-bottom: none;
 }
