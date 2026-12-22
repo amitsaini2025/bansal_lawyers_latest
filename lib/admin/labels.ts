@@ -49,6 +49,20 @@ export function searchTerm(value: string | string[] | undefined): string {
   return (raw ?? "").trim().slice(0, 100);
 }
 
+/** Blog admin search: a slug, or the slug inside a pasted /blog/ link. */
+export function blogSearchTerm(value: string | string[] | undefined): string {
+  const raw = Array.isArray(value) ? value[0] : value;
+  let term = (raw ?? "").trim().slice(0, 300);
+  const path = term.match(/\/blog\/([^/?#]+)/i);
+  if (path) term = path[1];
+  try {
+    term = decodeURIComponent(term);
+  } catch {
+    // Keep the typed text when it is not valid URL encoding.
+  }
+  return term.replace(/^\/+|\/+$/g, "").slice(0, 180);
+}
+
 export function positiveId(value: string): number | null {
   if (!/^\d+$/.test(value)) return null;
   const parsed = Number(value);
