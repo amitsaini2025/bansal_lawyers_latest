@@ -20,14 +20,6 @@ export const metadata: Metadata = createMetadata({
   description:
     "Bansal Lawyers assists with drug offences, possession charges, police matters, court representation and criminal defence advice in Melbourne.",
   path: "/criminal-lawyers-melbourne/drug-offence-lawyer-melbourne",
-  keywords: [
-    "Drug Offence Lawyer Melbourne",
-    "Drug Offence Lawyers Melbourne",
-    "Drug Charge Lawyer Melbourne",
-    "Criminal Lawyer Melbourne",
-    "Drug Possession Lawyer Melbourne",
-    "Criminal Defence Lawyer Melbourne",
-  ],
 });
 
 const drugMatters = [

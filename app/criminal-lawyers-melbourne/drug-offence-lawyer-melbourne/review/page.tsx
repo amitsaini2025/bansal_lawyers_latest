@@ -12,14 +12,6 @@ export const metadata: Metadata = createMetadata({
   path: REVIEW_PATH,
   noIndex: true,
   skipCanonical: true,
-  keywords: [
-    "Drug Offence Lawyer Melbourne",
-    "Drug Offence Lawyers Melbourne",
-    "Drug Charge Lawyer Melbourne",
-    "Criminal Lawyer Melbourne",
-    "Drug Possession Lawyer Melbourne",
-    "Criminal Defence Lawyer Melbourne",
-  ],
 });
 
 export default function DrugOffenceLawyerMelbourneReviewPage() {
