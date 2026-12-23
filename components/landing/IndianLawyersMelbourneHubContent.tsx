@@ -88,6 +88,7 @@ const regionalHubLinks = [
   { label: "Indian Lawyers in Ballarat", href: "/indian-lawyers-ballarat/" },
   { label: "Indian Lawyers in Bendigo", href: "/indian-lawyers-bendigo/" },
   { label: "Indian Lawyers in Tarneit", href: "/indian-lawyers-tarneit/" },
+  { label: "Indian Lawyers in Point Cook", href: "/indian-lawyers-point-cook/" },
 ] as const;
 
 export function IndianLawyersMelbourneHubContent() {

@@ -2,7 +2,7 @@ import { ajayBansalFaqSchemaEntities } from "@/lib/ajay-bansal-faqs";
 import {
   INDIAN_LAWYERS_POINT_COOK_PAGE_DESCRIPTION,
   INDIAN_LAWYERS_POINT_COOK_PAGE_TITLE,
-  INDIAN_LAWYERS_POINT_COOK_REVIEW_PATH,
+  INDIAN_LAWYERS_POINT_COOK_PUBLIC_PATH,
 } from "@/lib/indian-lawyers-point-cook-seo";
 import {
   INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION,
@@ -835,7 +835,7 @@ const pointCookPracticeServices = [
 
 /** Indian lawyers Point Cook page JSON-LD @graph per content brief. */
 export function createIndianLawyersPointCookPageGraphSchema(faqs: FaqItem[]) {
-  const pageUrl = `${siteUrl}${INDIAN_LAWYERS_POINT_COOK_REVIEW_PATH}`;
+  const pageUrl = `${siteUrl}${INDIAN_LAWYERS_POINT_COOK_PUBLIC_PATH}`;
   const pageId = `${pageUrl}#webpage`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const faqId = `${pageUrl}#faq`;

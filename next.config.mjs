@@ -82,6 +82,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/indian-lawyers-point-cook/review",
+        destination: "/indian-lawyers-point-cook",
+        permanent: true,
+      },
+      {
         source: "/criminal-lawyers-melbourne/assault-lawyer-melbourne/review",
         destination: "/criminal-lawyers-melbourne/assault-lawyer-melbourne",
         permanent: true,

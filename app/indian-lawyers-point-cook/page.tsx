@@ -3,15 +3,14 @@ import { IndianLawyersPointCookLanding } from "@/components/landing/IndianLawyer
 import {
   INDIAN_LAWYERS_POINT_COOK_PAGE_DESCRIPTION,
   INDIAN_LAWYERS_POINT_COOK_PAGE_TITLE,
-  INDIAN_LAWYERS_POINT_COOK_REVIEW_PATH,
+  INDIAN_LAWYERS_POINT_COOK_PUBLIC_PATH,
 } from "@/lib/indian-lawyers-point-cook-seo";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
   title: INDIAN_LAWYERS_POINT_COOK_PAGE_TITLE,
   description: INDIAN_LAWYERS_POINT_COOK_PAGE_DESCRIPTION,
-  path: INDIAN_LAWYERS_POINT_COOK_REVIEW_PATH,
-  noIndex: true,
+  path: INDIAN_LAWYERS_POINT_COOK_PUBLIC_PATH,
   keywords: [
     "Indian Lawyers Point Cook",
     "Indian Lawyer Point Cook",
@@ -25,6 +24,6 @@ export const metadata: Metadata = createMetadata({
   ],
 });
 
-export default function IndianLawyersPointCookReviewPage() {
+export default function IndianLawyersPointCookPage() {
   return <IndianLawyersPointCookLanding />;
 }
