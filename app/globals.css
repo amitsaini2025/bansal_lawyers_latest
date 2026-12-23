@@ -2761,7 +2761,7 @@ a.who-we-help-chip {
 .site-main--refined .family-landing-page .image-text__media.image-text__media--portrait,
 .site-main--refined .commercial-landing-page .image-text__media.image-text__media--portrait,
 .site-main--refined .indian-lawyers-geelong-page .image-text__media.image-text__media--portrait,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .image-text__media.image-text__media--portrait,
 .site-main--refined .indian-lawyers-bendigo-page .image-text__media.image-text__media--portrait,
 .site-main--refined .indian-lawyers-tarneit-page .image-text__media.image-text__media--portrait,
 .site-main--refined .indian-lawyers-shepparton-page .image-text__media.image-text__media--portrait {
@@ -5275,7 +5275,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section,
 .site-main--refined .family-landing-page .section,
 .site-main--refined .indian-lawyers-geelong-page .section,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .section,
 .site-main--refined .indian-lawyers-bendigo-page .section,
 .site-main--refined .indian-lawyers-tarneit-page .section,
 .site-main--refined .indian-lawyers-shepparton-page .section {
@@ -5285,7 +5285,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section + .section,
 .site-main--refined .family-landing-page .section + .section,
 .site-main--refined .indian-lawyers-geelong-page .section + .section,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .section + .section,
 .site-main--refined .indian-lawyers-bendigo-page .section + .section,
 .site-main--refined .indian-lawyers-tarneit-page .section + .section,
 .site-main--refined .indian-lawyers-shepparton-page .section + .section {
@@ -5295,7 +5295,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section-header,
 .site-main--refined .family-landing-page .section-header,
 .site-main--refined .indian-lawyers-geelong-page .section-header,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .section-header,
 .site-main--refined .indian-lawyers-bendigo-page .section-header,
 .site-main--refined .indian-lawyers-tarneit-page .section-header,
 .site-main--refined .indian-lawyers-shepparton-page .section-header {
@@ -5305,7 +5305,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .service-detail-grid,
 .site-main--refined .family-landing-page .service-detail-grid,
 .site-main--refined .indian-lawyers-geelong-page .service-detail-grid,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .service-detail-grid,
 .site-main--refined .indian-lawyers-bendigo-page .service-detail-grid,
 .site-main--refined .indian-lawyers-tarneit-page .service-detail-grid,
 .site-main--refined .indian-lawyers-shepparton-page .service-detail-grid {
@@ -5315,7 +5315,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .service-text-block,
 .site-main--refined .family-landing-page .service-text-block,
 .site-main--refined .indian-lawyers-geelong-page .service-text-block,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .service-text-block,
 .site-main--refined .indian-lawyers-bendigo-page .service-text-block,
 .site-main--refined .indian-lawyers-tarneit-page .service-text-block,
 .site-main--refined .indian-lawyers-shepparton-page .service-text-block {
@@ -5325,7 +5325,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section h2,
 .site-main--refined .family-landing-page .section h2,
 .site-main--refined .indian-lawyers-geelong-page .section h2,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .section h2,
 .site-main--refined .indian-lawyers-bendigo-page .section h2,
 .site-main--refined .indian-lawyers-tarneit-page .section h2,
 .site-main--refined .indian-lawyers-shepparton-page .section h2 {
@@ -5335,7 +5335,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .section h3,
 .site-main--refined .family-landing-page .section h3,
 .site-main--refined .indian-lawyers-geelong-page .section h3,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .section h3,
 .site-main--refined .indian-lawyers-bendigo-page .section h3,
 .site-main--refined .indian-lawyers-tarneit-page .section h3,
 .site-main--refined .indian-lawyers-shepparton-page .section h3 {
@@ -5343,7 +5343,7 @@ a.matter-item:hover .matter-item__arrow {
 }
 
 .site-main--refined .indian-lawyers-geelong-page .service-text-block > h3:first-child,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .service-text-block > h3:first-child,
 .site-main--refined .indian-lawyers-bendigo-page .service-text-block > h3:first-child,
 .site-main--refined .indian-lawyers-tarneit-page .service-text-block > h3:first-child,
 .site-main--refined .indian-lawyers-shepparton-page .service-text-block > h3:first-child,
@@ -5355,7 +5355,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .points-list,
 .site-main--refined .family-landing-page .points-list,
 .site-main--refined .indian-lawyers-geelong-page .points-list,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .points-list,
 .site-main--refined .indian-lawyers-bendigo-page .points-list,
 .site-main--refined .indian-lawyers-tarneit-page .points-list,
 .site-main--refined .indian-lawyers-shepparton-page .points-list {
@@ -5365,7 +5365,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .image-text,
 .site-main--refined .family-landing-page .image-text,
 .site-main--refined .indian-lawyers-geelong-page .image-text,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .image-text,
 .site-main--refined .indian-lawyers-bendigo-page .image-text,
 .site-main--refined .indian-lawyers-tarneit-page .image-text,
 .site-main--refined .indian-lawyers-shepparton-page .image-text {
@@ -5375,7 +5375,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .image-text__media,
 .site-main--refined .family-landing-page .image-text__media,
 .site-main--refined .indian-lawyers-geelong-page .image-text__media,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .image-text__media,
 .site-main--refined .indian-lawyers-bendigo-page .image-text__media,
 .site-main--refined .indian-lawyers-tarneit-page .image-text__media,
 .site-main--refined .indian-lawyers-shepparton-page .image-text__media {
@@ -5385,7 +5385,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .process-grid,
 .site-main--refined .family-landing-page .process-grid,
 .site-main--refined .indian-lawyers-geelong-page .process-grid,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .process-grid,
 .site-main--refined .indian-lawyers-bendigo-page .process-grid,
 .site-main--refined .indian-lawyers-tarneit-page .process-grid,
 .site-main--refined .indian-lawyers-shepparton-page .process-grid {
@@ -5395,7 +5395,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .client-testimonials-section,
 .site-main--refined .family-landing-page .client-testimonials-section,
 .site-main--refined .indian-lawyers-geelong-page .client-testimonials-section,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .client-testimonials-section,
 .site-main--refined .indian-lawyers-bendigo-page .client-testimonials-section,
 .site-main--refined .indian-lawyers-tarneit-page .client-testimonials-section,
 .site-main--refined .indian-lawyers-shepparton-page .client-testimonials-section {
@@ -5405,7 +5405,7 @@ a.matter-item:hover .matter-item__arrow {
 .site-main--refined .commercial-landing-page .team-clean-header,
 .site-main--refined .family-landing-page .team-clean-header,
 .site-main--refined .indian-lawyers-geelong-page .team-clean-header,
-.site-main--refined .indian-lawyers-ballarat-page,
+.site-main--refined .indian-lawyers-ballarat-page .team-clean-header,
 .site-main--refined .indian-lawyers-bendigo-page .team-clean-header,
 .site-main--refined .indian-lawyers-tarneit-page .team-clean-header,
 .site-main--refined .indian-lawyers-shepparton-page .team-clean-header {

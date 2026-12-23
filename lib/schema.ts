@@ -1,5 +1,10 @@
 import { ajayBansalFaqSchemaEntities } from "@/lib/ajay-bansal-faqs";
 import {
+  INDIAN_LAWYERS_POINT_COOK_PAGE_DESCRIPTION,
+  INDIAN_LAWYERS_POINT_COOK_PAGE_TITLE,
+  INDIAN_LAWYERS_POINT_COOK_REVIEW_PATH,
+} from "@/lib/indian-lawyers-point-cook-seo";
+import {
   INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION,
   INDIAN_LAWYERS_TARNEIT_PAGE_TITLE,
 } from "@/lib/indian-lawyers-tarneit-seo";
@@ -791,6 +796,116 @@ export function createIndianLawyersTarneitPageGraphSchema(faqs: FaqItem[]) {
             "@type": "ListItem",
             position: 2,
             name: "Indian Lawyers in Tarneit",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: pageUrl,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              item.answerText ??
+              (typeof item.answer === "string" ? item.answer : ""),
+          },
+        })),
+      },
+    ],
+  };
+}
+
+const pointCookAreaServed = {
+  "@type": "Place" as const,
+  name: "Point Cook, Victoria, Australia",
+};
+
+const pointCookPracticeServices = [
+  { id: "family-law", name: "Family Law Services in Point Cook", serviceType: "Family Law" },
+  { id: "divorce-law", name: "Divorce Law Services in Point Cook", serviceType: "Divorce Law" },
+  { id: "criminal-law", name: "Criminal Law Services in Point Cook", serviceType: "Criminal Law" },
+  { id: "civil-law", name: "Civil Law Services in Point Cook", serviceType: "Civil Law" },
+  { id: "commercial-law", name: "Commercial Law Services in Point Cook", serviceType: "Commercial Law" },
+  { id: "property-law", name: "Property Law Services in Point Cook", serviceType: "Property Law" },
+] as const;
+
+/** Indian lawyers Point Cook page JSON-LD @graph per content brief. */
+export function createIndianLawyersPointCookPageGraphSchema(faqs: FaqItem[]) {
+  const pageUrl = `${siteUrl}${INDIAN_LAWYERS_POINT_COOK_REVIEW_PATH}`;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+  const melbourneOfficeAddress = {
+    "@type": "PostalAddress" as const,
+    streetAddress: businessDetails.streetAddress,
+    addressLocality: businessDetails.addressLocality,
+    addressRegion: businessDetails.addressRegion,
+    postalCode: businessDetails.postalCode,
+    addressCountry: businessDetails.addressCountry,
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LegalService",
+        "@id": legalServiceId,
+        name: businessDetails.name,
+        url: homeUrl,
+        telephone: businessDetails.nationalLine,
+        email: businessDetails.email,
+        address: melbourneOfficeAddress,
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: businessDetails.nationalLine,
+          email: businessDetails.email,
+          contactType: "customer service",
+          availableLanguage: ["English", "Hindi", "Punjabi"],
+        },
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          opens: "09:30",
+          closes: "18:00",
+        },
+      },
+      ...pointCookPracticeServices.map((service) => ({
+        "@type": "Service" as const,
+        "@id": `${pageUrl}#${service.id}`,
+        name: service.name,
+        serviceType: service.serviceType,
+        provider: { "@id": legalServiceId },
+        areaServed: pointCookAreaServed,
+      })),
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_POINT_COOK_PAGE_TITLE,
+        description: INDIAN_LAWYERS_POINT_COOK_PAGE_DESCRIPTION,
+        inLanguage: "en-AU",
+        about: { "@id": legalServiceId },
+        breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": legalServiceId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Indian Lawyers in Point Cook",
             item: pageUrl,
           },
         ],
