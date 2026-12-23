@@ -451,7 +451,7 @@ export function IndianLawyersPointCookLanding() {
           </>
         }
         action={{ label: "Book a Consultation", href: "/contact" }}
-        secondaryAction={{ label: `Call ${businessDetails.nationalLine}`, href: businessDetails.nationalLineTel }}
+        secondaryAction={{ label: `Call ${businessDetails.phone}`, href: businessDetails.phoneTel }}
         phone={businessDetails.nationalLine}
         phoneLabel="Call the Office"
         badges={[
