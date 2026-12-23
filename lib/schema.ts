@@ -27,6 +27,54 @@ export const HOME_PAGE_SCHEMA_TITLE =
 export const HOME_PAGE_SCHEMA_DESCRIPTION =
   "Explore immigration, family, criminal, commercial, property and civil law services from Bansal Lawyers in Melbourne.";
 
+const legalServiceTelephones = [businessDetails.nationalLine, businessDetails.phone] as const;
+
+function createLegalServiceContactPoints() {
+  return [
+    {
+      "@type": "ContactPoint" as const,
+      telephone: businessDetails.nationalLine,
+      email: businessDetails.email,
+      contactType: "customer service",
+      description: "Phone",
+      availableLanguage: ["English", "Hindi", "Punjabi"],
+    },
+    {
+      "@type": "ContactPoint" as const,
+      telephone: businessDetails.phone,
+      email: businessDetails.email,
+      contactType: "customer service",
+      description: "Mobile",
+      availableLanguage: ["English", "Hindi", "Punjabi"],
+    },
+  ];
+}
+
+function createLegalServicePhoneFields() {
+  return {
+    telephone: [...legalServiceTelephones],
+    contactPoint: createLegalServiceContactPoints(),
+  };
+}
+
+const melbourneOfficeOpeningHours = {
+  "@type": "OpeningHoursSpecification" as const,
+  dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+  opens: "09:30",
+  closes: "18:00",
+};
+
+function createMelbourneOfficePostalAddress() {
+  return {
+    "@type": "PostalAddress" as const,
+    streetAddress: businessDetails.streetAddress,
+    addressLocality: businessDetails.addressLocality,
+    addressRegion: businessDetails.addressRegion,
+    postalCode: businessDetails.postalCode,
+    addressCountry: businessDetails.addressCountry,
+  };
+}
+
 /** Canonical organization LegalService used across page JSON-LD graphs. */
 function createOrganizationLegalService() {
   return {
@@ -35,7 +83,7 @@ function createOrganizationLegalService() {
     name: businessDetails.name,
     alternateName: "Bansal Lawyers Melbourne",
     url: homeUrl,
-    telephone: businessDetails.nationalLine,
+    ...createLegalServicePhoneFields(),
     email: businessDetails.email,
     address: {
       "@type": "PostalAddress" as const,
@@ -210,6 +258,19 @@ export const INDIAN_LAWYERS_MELBOURNE_PAGE_DESCRIPTION =
 
 const legalServiceId = `${siteUrl}/#legalservice`;
 
+function createHubLegalServiceNode() {
+  return {
+    "@type": "LegalService" as const,
+    "@id": legalServiceId,
+    name: businessDetails.name,
+    url: homeUrl,
+    email: businessDetails.email,
+    address: createMelbourneOfficePostalAddress(),
+    ...createLegalServicePhoneFields(),
+    openingHoursSpecification: melbourneOfficeOpeningHours,
+  };
+}
+
 export const INDIAN_LAWYERS_GEELONG_PAGE_TITLE =
   "Indian Lawyers in Geelong: Family, Criminal, Civil & Commercial Law";
 export const INDIAN_LAWYERS_GEELONG_PAGE_DESCRIPTION =
@@ -225,6 +286,8 @@ function createGeelongLegalServiceReference() {
     "@id": legalServiceId,
     name: businessDetails.name,
     url: `${siteUrl}/`,
+    email: businessDetails.email,
+    ...createLegalServicePhoneFields(),
     areaServed: {
       "@type": "City" as const,
       name: "Melbourne",
@@ -345,16 +408,9 @@ export function createIndianLawyersSheppartonPageGraphSchema(faqs: FaqItem[]) {
         "@id": legalServiceId,
         name: businessDetails.name,
         url: homeUrl,
-        telephone: ["+61 1300 226 725", "+61 422 905 860"],
         email: businessDetails.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: businessDetails.streetAddress,
-          addressLocality: businessDetails.addressLocality,
-          addressRegion: businessDetails.addressRegion,
-          postalCode: businessDetails.postalCode,
-          addressCountry: businessDetails.addressCountry,
-        },
+        address: createMelbourneOfficePostalAddress(),
+        ...createLegalServicePhoneFields(),
         areaServed: {
           "@type": "City",
           name: "Shepparton",
@@ -363,19 +419,7 @@ export function createIndianLawyersSheppartonPageGraphSchema(faqs: FaqItem[]) {
             name: "Victoria",
           },
         },
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: "+61 1300 226 725",
-          email: businessDetails.email,
-          contactType: "Legal enquiries",
-          availableLanguage: ["English", "Hindi", "Punjabi"],
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "09:30",
-          closes: "18:00",
-        },
+        openingHoursSpecification: melbourneOfficeOpeningHours,
         employee: {
           "@type": "Person",
           name: "Ajay Bansal",
@@ -468,6 +512,8 @@ function createBallaratLegalServiceReference() {
     "@id": legalServiceId,
     name: businessDetails.name,
     url: homeUrl,
+    email: businessDetails.email,
+    ...createLegalServicePhoneFields(),
     areaServed: {
       "@type": "City" as const,
       name: "Ballarat",
@@ -589,12 +635,7 @@ export function createIndianLawyersBendigoPageGraphSchema(faqs: FaqItem[]) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LegalService",
-        "@id": legalServiceId,
-        name: businessDetails.name,
-        url: homeUrl,
-        telephone: ["1300 226 725", "+61 422 905 860"],
-        email: businessDetails.email,
+        ...createHubLegalServiceNode(),
         address: melbourneOfficeAddress,
         areaServed: {
           "@type": "City",
@@ -603,19 +644,6 @@ export function createIndianLawyersBendigoPageGraphSchema(faqs: FaqItem[]) {
             "@type": "State",
             name: "Victoria",
           },
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "09:30",
-          closes: "18:00",
-        },
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: "+61 422 905 860",
-          email: businessDetails.email,
-          contactType: "Legal enquiries",
-          availableLanguage: ["en", "hi", "pa"],
         },
       },
       {
@@ -742,26 +770,8 @@ export function createIndianLawyersTarneitPageGraphSchema(faqs: FaqItem[]) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LegalService",
-        "@id": legalServiceId,
-        name: businessDetails.name,
-        url: homeUrl,
-        telephone: businessDetails.nationalLine,
-        email: businessDetails.email,
+        ...createHubLegalServiceNode(),
         address: melbourneOfficeAddress,
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: businessDetails.nationalLine,
-          email: businessDetails.email,
-          contactType: "customer service",
-          availableLanguage: ["English", "Hindi", "Punjabi"],
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "09:30",
-          closes: "18:00",
-        },
       },
       ...tarneitPracticeServices.map((service) => ({
         "@type": "Service" as const,
@@ -852,26 +862,8 @@ export function createIndianLawyersPointCookPageGraphSchema(faqs: FaqItem[]) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LegalService",
-        "@id": legalServiceId,
-        name: businessDetails.name,
-        url: homeUrl,
-        telephone: businessDetails.nationalLine,
-        email: businessDetails.email,
+        ...createHubLegalServiceNode(),
         address: melbourneOfficeAddress,
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: businessDetails.nationalLine,
-          email: businessDetails.email,
-          contactType: "customer service",
-          availableLanguage: ["English", "Hindi", "Punjabi"],
-        },
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "09:30",
-          closes: "18:00",
-        },
       },
       ...pointCookPracticeServices.map((service) => ({
         "@type": "Service" as const,
@@ -1017,20 +1009,7 @@ export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LegalService",
-        "@id": legalServiceId,
-        name: businessDetails.name,
-        url: homeUrl,
-        telephone: [businessDetails.nationalLine, businessDetails.phone],
-        email: businessDetails.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: businessDetails.streetAddress,
-          addressLocality: businessDetails.addressLocality,
-          addressRegion: businessDetails.addressRegion,
-          postalCode: businessDetails.postalCode,
-          addressCountry: businessDetails.addressCountry,
-        },
+        ...createHubLegalServiceNode(),
         areaServed: {
           "@type": "City",
           name: "Melbourne",
@@ -1038,29 +1017,6 @@ export function createIndianLawyersMelbournePageGraphSchema(faqs: FaqItem[]) {
             "@type": "State",
             name: "Victoria",
           },
-        },
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            telephone: businessDetails.nationalLine,
-            email: businessDetails.email,
-            contactType: "customer service",
-            availableLanguage: ["English", "Hindi", "Punjabi"],
-          },
-          {
-            "@type": "ContactPoint",
-            telephone: businessDetails.phone,
-            email: businessDetails.email,
-            contactType: "customer service",
-            description: "Mobile",
-            availableLanguage: ["English", "Hindi", "Punjabi"],
-          },
-        ],
-        openingHoursSpecification: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          opens: "09:30",
-          closes: "18:00",
         },
         sameAs: [
           socialLinks.linkedin,
@@ -2202,16 +2158,9 @@ export function createPropertyContractReviewVictoriaBlogGraphSchema(
         "@id": organizationId,
         name: businessDetails.name,
         url: homeUrl,
-        telephone: businessDetails.nationalLine,
         email: businessDetails.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: businessDetails.streetAddress,
-          addressLocality: businessDetails.addressLocality,
-          addressRegion: businessDetails.addressRegion,
-          postalCode: businessDetails.postalCode,
-          addressCountry: businessDetails.addressCountry,
-        },
+        address: createMelbourneOfficePostalAddress(),
+        ...createLegalServicePhoneFields(),
       },
       {
         "@type": "WebSite",
@@ -2510,10 +2459,7 @@ export function createHowToAppealVisaRefusalArtBlogGraphSchema(faqs: FaqItem[]) 
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "LegalService",
-        "@id": legalServiceId,
-        name: businessDetails.name,
-        url: homeUrl,
+        ...createHubLegalServiceNode(),
       },
       {
         "@type": "WebPage",
