@@ -4,6 +4,7 @@ import Link from "next/link";
 import { StructuredData } from "@/components/seo";
 import {
   Breadcrumbs,
+  ButtonLink,
   Container,
   CtaSection,
   Faq,
@@ -13,6 +14,7 @@ import {
   SectionHeader,
   TrustBar,
 } from "@/components/ui";
+import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import { RelatedServices } from "@/components/sections/RelatedServices";
 import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { createMetadata } from "@/lib/metadata";
@@ -372,6 +374,39 @@ export default function ContractDisputeLawyerMelbournePage() {
           "Contract disputes, notices & civil litigation",
         ]}
       />
+
+      <Section tone="white" id="office">
+        <Container>
+          <div className="location-grid">
+            <div>
+              <h2>Our Melbourne Office</h2>
+              <p style={{ fontSize: "1.05rem", lineHeight: "1.7", color: "var(--ink)", marginTop: "1rem" }}>
+                The office is at Level 8, 278 Collins Street, Melbourne VIC 3000, between Swanston and Elizabeth
+                Streets. Trams on Collins Street stop nearby.
+              </p>
+              <p style={{ color: "var(--ink-secondary)", lineHeight: "1.7", marginTop: "1rem" }}>
+                Book a consultation at our CBD office for family, divorce, criminal, civil, commercial or property
+                matters, or start with a phone or video call from anywhere in Australia or India.
+              </p>
+              <address style={{ fontStyle: "normal", margin: "1.5rem 0", color: "var(--navy-950)", fontWeight: 600 }}>
+                {businessDetails.address}
+              </address>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <ButtonLink href="/contact" variant="primary">
+                  Book a Consultation
+                </ButtonLink>
+                <ButtonLink
+                  href="https://www.google.com/maps/dir/?api=1&destination=Level+8,+278+Collins+Street+Melbourne+VIC+3000"
+                  variant="secondary"
+                >
+                  Get Directions
+                </ButtonLink>
+              </div>
+            </div>
+            <OfficeMapEmbed />
+          </div>
+        </Container>
+      </Section>
 
       <RelatedServices currentPath="/civil-lawyers-melbourne/contract-dispute-lawyer-melbourne" />
 
