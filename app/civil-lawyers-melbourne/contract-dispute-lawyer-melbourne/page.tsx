@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { StructuredData } from "@/components/seo";
 import {
   Breadcrumbs,
-  ButtonLink,
   Container,
+  CtaSection,
   Faq,
   Hero,
+  HeroBookingPlaceholder,
   Section,
   SectionHeader,
   TrustBar,
 } from "@/components/ui";
 import { RelatedServices } from "@/components/sections/RelatedServices";
+import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { createMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema, createFaqSchema, createLegalServiceSchema } from "@/lib/schema";
+import { businessDetails } from "@/lib/site";
 
 export const metadata: Metadata = createMetadata({
-  title: "Contract Dispute Lawyer Melbourne | Breach of Contract Advice",
+  title: "Contract Dispute Lawyer Melbourne | Breach of Contract Lawyer | Bansal Lawyers",
   description:
-    "Bansal Lawyers assists with contract disputes, breach of agreement matters, unpaid obligations, legal notices, negotiations and court-related steps.",
+    "Bansal Lawyers provides legal assistance with contract disputes, breach of agreement matters, unpaid obligations, legal notices, settlement negotiations and court proceedings in Melbourne. Contact our team for legal guidance.",
   path: "/civil-lawyers-melbourne/contract-dispute-lawyer-melbourne",
   keywords: [
     "Contract Dispute Lawyer Melbourne",
@@ -29,6 +33,27 @@ export const metadata: Metadata = createMetadata({
     "Civil Litigation Lawyer Melbourne",
   ],
 });
+
+const lawyers = [
+  {
+    name: "Ajay Bansal",
+    role: "Director & Principal Lawyer",
+    email: businessDetails.email,
+    phoneHref: businessDetails.phoneTel,
+    profileHref: "/about/ajay-bansal",
+    image: "/images/team/ajay-bansal-director.webp",
+    alt: "Ajay Bansal - Director & Principal Lawyer at Bansal Lawyers Melbourne",
+  },
+  {
+    name: "Michael Saleh",
+    role: "Solicitor",
+    email: businessDetails.email,
+    phoneHref: businessDetails.phoneTel,
+    profileHref: "/about/michael-saleh",
+    image: "/images/team/michael-saleh-solicitor.png",
+    alt: "Michael Saleh - Solicitor at Bansal Lawyers Melbourne",
+  },
+];
 
 const contractDisputeMatters = [
   "Alleged breaches of commercial contracts and service agreements",
@@ -90,6 +115,7 @@ const contractDisputeFaqs = [
 ];
 
 export default function ContractDisputeLawyerMelbournePage() {
+  const turnstileSiteKey = getTurnstileSiteKey();
   const breadcrumbs = [
     { label: "Home", href: "/" },
     { label: "Civil Lawyers Melbourne", href: "/civil-lawyers-melbourne" },
@@ -97,7 +123,7 @@ export default function ContractDisputeLawyerMelbournePage() {
   ];
 
   return (
-    <>
+    <div className="contract-dispute-lawyer-melbourne-page">
       <StructuredData data={createLegalServiceSchema()} />
       <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
       <StructuredData data={createFaqSchema(contractDisputeFaqs)} />
@@ -119,8 +145,11 @@ export default function ContractDisputeLawyerMelbournePage() {
             </p>
           </>
         }
-        primaryAction={{ label: "Speak With a Contract Dispute Lawyer", href: "tel:0422905860" }}
+        primaryAction={{ label: "Speak With a Contract Dispute Lawyer", href: businessDetails.phoneTel }}
         secondaryAction={{ label: "Book a Consultation", href: "/contact/" }}
+        aside={
+          <HeroBookingPlaceholder defaultPracticeArea="civil" turnstileSiteKey={turnstileSiteKey} />
+        }
       />
 
       <TrustBar
@@ -132,7 +161,7 @@ export default function ContractDisputeLawyerMelbournePage() {
         ]}
       />
 
-      <Section tone="white">
+      <Section tone="white" id="breach-of-contract-advice">
         <Container>
           <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
             <span className="eyebrow">Breach of Contract Advice</span>
@@ -162,7 +191,7 @@ export default function ContractDisputeLawyerMelbournePage() {
         </Container>
       </Section>
 
-      <Section tone="warm">
+      <Section tone="warm" id="contract-disputes">
         <Container>
           <SectionHeader
             eyebrow="Contractual Matters"
@@ -242,11 +271,113 @@ export default function ContractDisputeLawyerMelbournePage() {
         </Container>
       </Section>
 
+      <Section tone="white" id="our-team">
+        <Container>
+          <div className="team-clean-header">
+            <div className="team-clean-eyebrow">
+              <span className="team-clean-eyebrow__line" aria-hidden="true" />
+              <span>LEGAL PRACTITIONERS</span>
+              <span className="team-clean-eyebrow__line" aria-hidden="true" />
+            </div>
+            <h2 className="team-clean-title">
+              Meet Our <span className="team-clean-title__serif">Legal Team</span>
+            </h2>
+            <p className="team-clean-intro">
+              Experienced Melbourne legal professionals committed to clear communication, thorough preparation,
+              and practical advice.
+            </p>
+          </div>
+          <div className="team-clean-grid">
+            {lawyers.map((member) => (
+              <article key={member.name} className="team-clean-card">
+                <Link
+                  href={member.profileHref}
+                  className="team-clean-card__media-link"
+                  title={`View ${member.name}'s profile`}
+                >
+                  <Image
+                    src={member.image}
+                    alt={member.alt}
+                    fill
+                    sizes="(max-width: 580px) 100vw, 420px"
+                    className="team-clean-card__img"
+                  />
+                </Link>
+                <div className="team-clean-card__content">
+                  <h3 className="team-clean-card__name">
+                    <Link href={member.profileHref}>{member.name}</Link>
+                  </h3>
+                  <a href={`mailto:${member.email}`} className="team-clean-card__email">
+                    {member.email}
+                  </a>
+                  <p className="team-clean-card__role">{member.role}</p>
+                  <div className="team-clean-card__socials">
+                    <a
+                      href={member.phoneHref}
+                      className="team-clean-card__icon-link"
+                      aria-label={`Call ${member.name}`}
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                    </a>
+                    <Link
+                      href={member.profileHref}
+                      className="team-clean-card__icon-link"
+                      aria-label={`View ${member.name}'s profile`}
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <CtaSection
+        id="speak-with-us"
+        title="Speak With a Contract Dispute Lawyer in Melbourne"
+        text={
+          <>
+            <p>
+              If you&apos;re dealing with a broken agreement, an unpaid invoice or a contract you want to get out
+              of, and you&apos;re not sure where to start, call us. Tell us what&apos;s happened and we&apos;ll explain your
+              options in English, Hindi or Punjabi, without jargon.
+            </p>
+            <p style={{ marginTop: "0.75rem" }}>
+              You can speak to us by phone, secure video or at our Melbourne CBD office, and business partners
+              or family in India can join too.
+            </p>
+            <p style={{ marginTop: "0.75rem" }}>
+              Call <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
+              <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>, or email{" "}
+              <a href={businessDetails.emailMailto}>{businessDetails.email}</a> to arrange a consultation. Bring
+              your contract, invoices and any emails or messages about the dispute. Time limits apply, so the
+              sooner you ask, the more options you usually have.
+            </p>
+          </>
+        }
+        action={{ label: "Book a Consultation", href: "/contact" }}
+        secondaryAction={{ label: `Call ${businessDetails.phone}`, href: businessDetails.phoneTel }}
+        phone={businessDetails.nationalLine}
+        phoneLabel="Call the Office"
+        badges={[
+          "English, Hindi and Punjabi",
+          "Phone and video from Melbourne",
+          "Contract disputes, notices & civil litigation",
+        ]}
+      />
+
       <RelatedServices currentPath="/civil-lawyers-melbourne/contract-dispute-lawyer-melbourne" />
 
       <Section tone="warm" id="faqs">
         <Faq items={contractDisputeFaqs} />
       </Section>
-    </>
+    </div>
   );
 }

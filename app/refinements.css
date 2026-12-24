@@ -1912,3 +1912,24 @@ html { scroll-padding-top: 8.5rem; }
 .drug-offence-lawyer-melbourne-page .drug-charges-table tbody tr:last-child td {
   border-bottom: none;
 }
+
+/* Contract dispute lawyer Melbourne — tighter gap between intro and matters list */
+.contract-dispute-lawyer-melbourne-page #breach-of-contract-advice.section {
+  padding-block-end: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+.contract-dispute-lawyer-melbourne-page #contract-disputes.section {
+  padding-block-start: clamp(0.5rem, 1vw, 0.85rem);
+}
+
+.contract-dispute-lawyer-melbourne-page .section {
+  padding-block: clamp(1.35rem, 2.5vw, 2.1rem);
+}
+
+.contract-dispute-lawyer-melbourne-page .section + .section {
+  padding-block-start: clamp(0.45rem, 1vw, 0.7rem);
+}
+
+.contract-dispute-lawyer-melbourne-page .cta-section {
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+}
