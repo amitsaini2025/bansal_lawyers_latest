@@ -14,7 +14,9 @@ import {
 import { StructuredData } from "@/components/seo";
 import {
   Breadcrumbs,
+  ButtonLink,
   Container,
+  CtaSection,
   Faq,
   Hero,
   HeroBookingPlaceholder,
@@ -22,8 +24,10 @@ import {
   SectionHeader,
   TrustBar,
 } from "@/components/ui";
+import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import { RelatedServices } from "@/components/sections/RelatedServices";
 import { createBreadcrumbSchema, createFaqSchema, createLegalServiceSchema } from "@/lib/schema";
+import { businessDetails } from "@/lib/site";
 
 const assaultMatters = [
   "Common assault and unlawful assault charges under the Summary Offences Act 1966",
@@ -295,6 +299,72 @@ export function AssaultLawyerMelbournePageContent({
       <Section tone="warm">
         <Container>
           <WhyContactBansalLawyersAssaultSection />
+        </Container>
+      </Section>
+
+      <CtaSection
+        id="speak-with-assault-lawyer"
+        title="Speak With an Assault Lawyer in Melbourne"
+        text={
+          <>
+            <p>
+              Charged with assault, or asked to attend a police interview? Call us before you answer questions
+              about the allegation. Our assault lawyers in Melbourne will explain the charge and your options in
+              English, Hindi or Punjabi, without jargon.
+            </p>
+            <p style={{ marginTop: "0.75rem" }}>
+              You can speak to us by phone, secure video or at our Melbourne CBD office. Bring your charge sheet,
+              intervention order or any police paperwork you have.
+            </p>
+            <p style={{ marginTop: "0.75rem" }}>
+              Call <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
+              <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>, or email{" "}
+              <a href={businessDetails.emailMailto}>{businessDetails.email}</a> to arrange a consultation with an
+              assault lawyer. The sooner you ask, the more options you usually have.
+            </p>
+          </>
+        }
+        action={{ label: "Book a Consultation", href: "/contact/" }}
+        secondaryAction={{ label: `Call ${businessDetails.phone}`, href: businessDetails.phoneTel }}
+        phone={businessDetails.nationalLine}
+        phoneLabel="Call the Office"
+        badges={[
+          "English, Hindi and Punjabi",
+          "Phone and video from Melbourne CBD",
+          "Assault charges, police interviews & court defence",
+        ]}
+      />
+
+      <Section tone="white" id="office">
+        <Container>
+          <div className="location-grid">
+            <div>
+              <h2>Our Melbourne Office</h2>
+              <p style={{ fontSize: "1.05rem", lineHeight: "1.7", color: "var(--ink)", marginTop: "1rem" }}>
+                Level 8, 278 Collins Street, Melbourne VIC 3000, between Swanston and Elizabeth Streets. Trams on
+                Collins Street stop nearby.
+              </p>
+              <p style={{ color: "var(--ink-secondary)", lineHeight: "1.7", marginTop: "1rem" }}>
+                Many clients start by phone or secure video. When you&apos;d like to meet in person, book a
+                consultation at our CBD office to talk through an assault charge, police interview or court date.
+              </p>
+              <address style={{ fontStyle: "normal", margin: "1.5rem 0", color: "var(--navy-950)", fontWeight: 600 }}>
+                {businessDetails.address}
+              </address>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <ButtonLink href="/contact/" variant="primary">
+                  Book a Consultation
+                </ButtonLink>
+                <ButtonLink
+                  href="https://www.google.com/maps/dir/?api=1&destination=Level+8,+278+Collins+Street+Melbourne+VIC+3000"
+                  variant="secondary"
+                >
+                  Get Directions
+                </ButtonLink>
+              </div>
+            </div>
+            <OfficeMapEmbed />
+          </div>
         </Container>
       </Section>
 
