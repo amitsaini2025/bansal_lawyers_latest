@@ -11,6 +11,7 @@ import { StructuredData } from "@/components/seo";
 import {
   Breadcrumbs,
   Container,
+  CtaSection,
   Faq,
   Hero,
   HeroBookingPlaceholder,
@@ -20,6 +21,7 @@ import {
 } from "@/components/ui";
 import { RelatedServices } from "@/components/sections/RelatedServices";
 import { createBreadcrumbSchema, createFaqSchema, createLegalServiceSchema } from "@/lib/schema";
+import { businessDetails } from "@/lib/site";
 
 const PAGE_PATH = "/criminal-lawyers-melbourne/drug-offence-lawyer-melbourne";
 
@@ -277,6 +279,39 @@ export function DrugOffenceLawyerMelbournePageContent({
           </p>
         </Container>
       </Section>
+
+      <CtaSection
+        id="speak-with-drug-offence-lawyer"
+        title="Speak With a Drug Offence Lawyer in Melbourne"
+        text={
+          <>
+            <p>
+              Facing a drug charge, or asked to attend a police interview? Call us before you answer questions about
+              the allegation. Our drug offence lawyers in Melbourne will explain the charge and your options in English,
+              Hindi or Punjabi, without jargon.
+            </p>
+            <p style={{ marginTop: "0.75rem" }}>
+              You can speak to us by phone, secure video or at our Melbourne CBD office. Bring your charge sheet, bail
+              conditions or any police paperwork you have.
+            </p>
+            <p style={{ marginTop: "0.75rem" }}>
+              Call <a href={businessDetails.nationalLineTel}>{businessDetails.nationalLine}</a> or{" "}
+              <a href={businessDetails.phoneTel}>{businessDetails.phone}</a>, or email{" "}
+              <a href={businessDetails.emailMailto}>{businessDetails.email}</a> to arrange a consultation with a drug
+              offence lawyer. The sooner you ask, the more options you usually have.
+            </p>
+          </>
+        }
+        action={{ label: "Book a Consultation", href: "/contact/" }}
+        secondaryAction={{ label: `Call ${businessDetails.phone}`, href: businessDetails.phoneTel }}
+        phone={businessDetails.nationalLine}
+        phoneLabel="Call the Office"
+        badges={[
+          "English, Hindi and Punjabi",
+          "Phone and video from Melbourne CBD",
+          "Drug charges, police interviews & court defence",
+        ]}
+      />
 
       <RelatedServices currentPath={PAGE_PATH} />
 
