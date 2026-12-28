@@ -6,5 +6,5 @@ export const INDIAN_LAWYERS_TRUGANINA_PAGE_DESCRIPTION =
 
 export const INDIAN_LAWYERS_TRUGANINA_PUBLIC_PATH = "/indian-lawyers-truganina";
 
-/** Staging URL (noindex) until content is approved; then move to the public path. */
+/** Legacy preview URL; redirects to the live page. */
 export const INDIAN_LAWYERS_TRUGANINA_REVIEW_PATH = `${INDIAN_LAWYERS_TRUGANINA_PUBLIC_PATH}/review`;

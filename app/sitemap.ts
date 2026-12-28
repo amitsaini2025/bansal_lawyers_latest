@@ -610,6 +610,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/indian-lawyers-ballarat",
     "/indian-lawyers-bendigo",
     "/indian-lawyers-tarneit",
+    "/indian-lawyers-truganina",
     "/indian-lawyers-point-cook",
   ] as const;
 

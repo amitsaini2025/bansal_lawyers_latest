@@ -19,7 +19,7 @@ const footerIndianLawyersLinks = [
   { label: "Indian Lawyers Ballarat", href: "/indian-lawyers-ballarat/" },
   { label: "Indian Lawyers Bendigo", href: "/indian-lawyers-bendigo/" },
   { label: "Indian Lawyers Tarneit", href: "/indian-lawyers-tarneit/" },
-  { label: "Indian Lawyers Truganina", href: "/indian-lawyers-truganina/review/" },
+  { label: "Indian Lawyers Truganina", href: "/indian-lawyers-truganina/" },
   { label: "Indian Lawyers Point Cook", href: "/indian-lawyers-point-cook/" },
 ] as const;
 

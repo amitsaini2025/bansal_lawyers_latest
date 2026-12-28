@@ -82,6 +82,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/indian-lawyers-truganina/review",
+        destination: "/indian-lawyers-truganina",
+        permanent: true,
+      },
+      {
         source: "/indian-lawyers-point-cook/review",
         destination: "/indian-lawyers-point-cook",
         permanent: true,
