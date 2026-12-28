@@ -8,6 +8,11 @@ import {
   INDIAN_LAWYERS_TARNEIT_PAGE_DESCRIPTION,
   INDIAN_LAWYERS_TARNEIT_PAGE_TITLE,
 } from "@/lib/indian-lawyers-tarneit-seo";
+import {
+  INDIAN_LAWYERS_TRUGANINA_PAGE_DESCRIPTION,
+  INDIAN_LAWYERS_TRUGANINA_PAGE_TITLE,
+  INDIAN_LAWYERS_TRUGANINA_PUBLIC_PATH,
+} from "@/lib/indian-lawyers-truganina-seo";
 import { businessDetails, siteUrl, socialLinks } from "@/lib/site";
 import type { BreadcrumbItem, FaqItem } from "@/types/content";
 
@@ -806,6 +811,103 @@ export function createIndianLawyersTarneitPageGraphSchema(faqs: FaqItem[]) {
             "@type": "ListItem",
             position: 2,
             name: "Indian Lawyers in Tarneit",
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": faqId,
+        url: pageUrl,
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text:
+              item.answerText ??
+              (typeof item.answer === "string" ? item.answer : ""),
+          },
+        })),
+      },
+    ],
+  };
+}
+
+const truganinaAreaServed = {
+  "@type": "Place" as const,
+  name: "Truganina, Victoria, Australia",
+};
+
+const truganinaPracticeServices = [
+  { id: "family-law", name: "Family Law Services in Truganina", serviceType: "Family Law" },
+  { id: "divorce-law", name: "Divorce Law Services in Truganina", serviceType: "Divorce Law" },
+  { id: "criminal-law", name: "Criminal Law Services in Truganina", serviceType: "Criminal Law" },
+  { id: "civil-law", name: "Civil Law Services in Truganina", serviceType: "Civil Law" },
+  { id: "commercial-law", name: "Commercial Law Services in Truganina", serviceType: "Commercial Law" },
+  { id: "property-law", name: "Property Law Services in Truganina", serviceType: "Property Law" },
+  { id: "immigration-law", name: "Immigration Law Services in Truganina", serviceType: "Immigration Law" },
+  { id: "wills-law", name: "Wills Law Services in Truganina", serviceType: "Wills Law" },
+] as const;
+
+/** Indian lawyers Truganina page JSON-LD @graph per content brief. */
+export function createIndianLawyersTruganinaPageGraphSchema(
+  faqs: FaqItem[],
+  pagePath: string = INDIAN_LAWYERS_TRUGANINA_PUBLIC_PATH
+) {
+  const pageUrl = `${siteUrl}${pagePath}`;
+  const pageId = `${pageUrl}#webpage`;
+  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const faqId = `${pageUrl}#faq`;
+  const melbourneOfficeAddress = {
+    "@type": "PostalAddress" as const,
+    streetAddress: businessDetails.streetAddress,
+    addressLocality: businessDetails.addressLocality,
+    addressRegion: businessDetails.addressRegion,
+    postalCode: businessDetails.postalCode,
+    addressCountry: businessDetails.addressCountry,
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        ...createHubLegalServiceNode(),
+        address: melbourneOfficeAddress,
+      },
+      ...truganinaPracticeServices.map((service) => ({
+        "@type": "Service" as const,
+        "@id": `${pageUrl}#${service.id}`,
+        name: service.name,
+        serviceType: service.serviceType,
+        provider: { "@id": legalServiceId },
+        areaServed: truganinaAreaServed,
+      })),
+      {
+        "@type": "WebPage",
+        "@id": pageId,
+        url: pageUrl,
+        name: INDIAN_LAWYERS_TRUGANINA_PAGE_TITLE,
+        description: INDIAN_LAWYERS_TRUGANINA_PAGE_DESCRIPTION,
+        inLanguage: "en-AU",
+        about: { "@id": legalServiceId },
+        breadcrumb: { "@id": breadcrumbId },
+        mainEntity: { "@id": legalServiceId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": breadcrumbId,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: homeUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Indian Lawyers in Truganina",
             item: pageUrl,
           },
         ],
