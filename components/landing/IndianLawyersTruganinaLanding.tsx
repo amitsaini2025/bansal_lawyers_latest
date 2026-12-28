@@ -426,25 +426,27 @@ export function IndianLawyersTruganinaLanding({
             title="Common Legal Challenges Faced by Indian Families in Truganina"
             intro="No two families are the same. Still, a few situations come with living between two countries, and they're easier to handle early."
           />
-          <h3 className="visually-hidden">Situations, why they matter, and sensible first steps</h3>
-          <div className="truganina-challenges-grid" role="list">
-            {truganinaChallengeRows.map((row) => (
-              <article key={row.situation} className="truganina-challenge-card" role="listitem">
-                <h3 className="truganina-challenge-card__title">{row.situation}</h3>
-                <div className="truganina-challenge-card__body">
-                  <div className="truganina-challenge-card__field">
-                    <span className="truganina-challenge-card__label">Why it matters</span>
-                    <p>{row.why}</p>
-                  </div>
-                  <div className="truganina-challenge-card__field truganina-challenge-card__field--step">
-                    <span className="truganina-challenge-card__label">A sensible first step</span>
-                    <p>{row.step}</p>
-                  </div>
-                </div>
-              </article>
-            ))}
+          <div className="tarneit-india-property-table-wrap truganina-challenges-table-wrap">
+            <table className="tarneit-india-property-table truganina-challenges-table">
+              <thead>
+                <tr>
+                  <th scope="col">Situation</th>
+                  <th scope="col">Why it matters</th>
+                  <th scope="col">A sensible first step</th>
+                </tr>
+              </thead>
+              <tbody>
+                {truganinaChallengeRows.map((row) => (
+                  <tr key={row.situation}>
+                    <th scope="row">{row.situation}</th>
+                    <td>{row.why}</td>
+                    <td>{row.step}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <p className="truganina-challenges-footnote">
+          <p className="truganina-challenges-closing">
             More than one of these sound familiar? Tell us at the start, so fixing one problem doesn&apos;t make another
             worse.
           </p>
