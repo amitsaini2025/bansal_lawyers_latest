@@ -1018,6 +1018,170 @@ html { scroll-padding-top: 8.5rem; }
   }
 }
 
+.indian-lawyers-truganina-page #choosing-a-lawyer.truganina-choose-lawyer-section {
+  padding-block: clamp(1.5rem, 2.75vw, 2.25rem);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-grid {
+  align-items: stretch;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.indian-lawyers-truganina-page #choosing-a-lawyer .contact-intro-main h2 {
+  margin-bottom: 0.35rem;
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.15rem, 2vw, 1.45rem) clamp(1.15rem, 1.85vw, 1.35rem);
+  background: var(--warm-50, #f8f6f3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-panel__label {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy-700, #1e3a5f);
+}
+
+.indian-lawyers-truganina-page #choosing-a-lawyer .shepparton-choose-points {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+  gap: 0.65rem;
+  padding-left: 1.15rem;
+}
+
+.indian-lawyers-truganina-page #choosing-a-lawyer .shepparton-choose-points li {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+  max-width: 56rem;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) auto 0;
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes .service-text-block {
+  padding: clamp(1rem, 1.75vw, 1.2rem) clamp(1rem, 1.65vw, 1.15rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes .service-text-block h3 {
+  font-size: clamp(1rem, 1.35vw, 1.1rem);
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes .service-text-block p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.indian-lawyers-truganina-page .truganina-challenges-section .section-header {
+  max-width: 40rem;
+}
+
+.indian-lawyers-truganina-page .truganina-challenges-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.15rem);
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.indian-lawyers-truganina-page .truganina-challenge-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.1rem, 1.85vw, 1.3rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.indian-lawyers-truganina-page .truganina-challenge-card__title {
+  margin: 0 0 0.85rem;
+  font-size: clamp(1.02rem, 1.35vw, 1.12rem);
+  line-height: 1.4;
+  color: var(--navy-950, #0f1f33);
+}
+
+.indian-lawyers-truganina-page .truganina-challenge-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.indian-lawyers-truganina-page .truganina-challenge-card__field {
+  margin: 0;
+  padding: 0.65rem 0.75rem;
+  background: var(--warm-50, #f8f6f3);
+  border-radius: calc(var(--radius-md) - 2px);
+}
+
+.indian-lawyers-truganina-page .truganina-challenge-card__field--step {
+  background: rgba(30, 58, 95, 0.06);
+}
+
+.indian-lawyers-truganina-page .truganina-challenge-card__label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--navy-700, #1e3a5f);
+}
+
+.indian-lawyers-truganina-page .truganina-challenge-card__field p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.indian-lawyers-truganina-page .truganina-challenges-footnote {
+  max-width: 40rem;
+  margin: clamp(1.25rem, 2.25vw, 1.65rem) auto 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--ink-secondary);
+  background: var(--white);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 768px) {
+  .indian-lawyers-truganina-page .truganina-challenges-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .shepparton-topic-card {
   display: flex;
   flex-direction: column;

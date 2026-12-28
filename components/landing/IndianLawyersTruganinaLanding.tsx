@@ -421,67 +421,71 @@ export function IndianLawyersTruganinaLanding({
           </div>
         </Section>
 
-        <Section tone="warm" id="common-challenges">
+        <Section tone="warm" id="common-challenges" className="truganina-challenges-section">
           <SectionHeader
             title="Common Legal Challenges Faced by Indian Families in Truganina"
             intro="No two families are the same. Still, a few situations come with living between two countries, and they're easier to handle early."
           />
-          <div className="tarneit-india-property-table-wrap" style={{ maxWidth: "56rem", margin: "0 auto" }}>
-            <table className="tarneit-india-property-table">
-              <thead>
-                <tr>
-                  <th scope="col">Situation</th>
-                  <th scope="col">Why it matters</th>
-                  <th scope="col">A sensible first step</th>
-                </tr>
-              </thead>
-              <tbody>
-                {truganinaChallengeRows.map((row) => (
-                  <tr key={row.situation}>
-                    <th scope="row">{row.situation}</th>
-                    <td>{row.why}</td>
-                    <td>{row.step}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <h3 className="visually-hidden">Situations, why they matter, and sensible first steps</h3>
+          <div className="truganina-challenges-grid" role="list">
+            {truganinaChallengeRows.map((row) => (
+              <article key={row.situation} className="truganina-challenge-card" role="listitem">
+                <h3 className="truganina-challenge-card__title">{row.situation}</h3>
+                <div className="truganina-challenge-card__body">
+                  <div className="truganina-challenge-card__field">
+                    <span className="truganina-challenge-card__label">Why it matters</span>
+                    <p>{row.why}</p>
+                  </div>
+                  <div className="truganina-challenge-card__field truganina-challenge-card__field--step">
+                    <span className="truganina-challenge-card__label">A sensible first step</span>
+                    <p>{row.step}</p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
-          <p
-            style={{
-              ...proseBody,
-              maxWidth: "52rem",
-              margin: "1.5rem auto 0",
-              textAlign: "center",
-            }}
-          >
+          <p className="truganina-challenges-footnote">
             More than one of these sound familiar? Tell us at the start, so fixing one problem doesn&apos;t make another
             worse.
           </p>
         </Section>
 
-        <Section tone="white" id="choosing-a-lawyer">
-          <SectionHeader title="Getting the Right Legal Support for Your Circumstances" />
-          <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
-            <p style={proseLead}>
-              A good fit is a lawyer who handles your kind of problem, explains it clearly and is open about costs.
-            </p>
-            <p style={proseBody}>
-              Maybe you typed <strong>Best Indian Lawyer in Truganina</strong> into Google. Fair enough, but a search
-              result can&apos;t tell you who suits your situation. These questions will help more:
-            </p>
-            <ol className="shepparton-civil-path-list" style={{ marginTop: "1rem", maxWidth: "40rem" }}>
-              {lawyerChoiceQuestions.map((question) => (
-                <li key={question}>{question}</li>
-              ))}
-            </ol>
-            <p style={proseBody}>
-              In Victoria, a law practice generally has to give you written costs information when fees are likely to be
-              over $750, not counting GST and outlays. Ask for an estimate in writing.
-            </p>
-            <p style={proseBody}>
-              Worried you can&apos;t afford it? Victoria Legal Aid may be able to help, depending on your circumstances
-              and the type of matter.
-            </p>
+        <Section tone="white" id="choosing-a-lawyer" className="truganina-choose-lawyer-section">
+          <div className="contact-intro-grid shepparton-how-to-choose-grid truganina-choose-lawyer-grid">
+            <div className="contact-intro-main">
+              <h2>Getting the Right Legal Support for Your Circumstances</h2>
+              <p style={proseLead}>
+                A good fit is a lawyer who handles your kind of problem, explains it clearly and is open about costs.
+              </p>
+              <p style={proseBody}>
+                Maybe you typed <strong>Best Indian Lawyer in Truganina</strong> into Google. Fair enough, but a search
+                result can&apos;t tell you who suits your situation. These questions will help more:
+              </p>
+            </div>
+            <div className="shepparton-choose-panel truganina-choose-lawyer-panel">
+              <p className="truganina-choose-lawyer-panel__label">Questions to ask at the first call</p>
+              <ol className="shepparton-civil-path-list shepparton-choose-points">
+                {lawyerChoiceQuestions.map((question) => (
+                  <li key={question}>{question}</li>
+                ))}
+              </ol>
+            </div>
+          </div>
+          <div className="service-detail-grid truganina-choose-lawyer-footnotes">
+            <article className="service-text-block">
+              <h3>Written cost information in Victoria</h3>
+              <p>
+                In Victoria, a law practice generally has to give you written costs information when fees are likely to
+                be over $750, not counting GST and outlays. Ask for an estimate in writing.
+              </p>
+            </article>
+            <article className="service-text-block">
+              <h3>If cost is a worry</h3>
+              <p>
+                Worried you can&apos;t afford it? Victoria Legal Aid may be able to help, depending on your circumstances
+                and the type of matter.
+              </p>
+            </article>
           </div>
         </Section>
 
