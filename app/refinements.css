@@ -2047,3 +2047,12 @@ html { scroll-padding-top: 8.5rem; }
 .contract-dispute-lawyer-melbourne-page .cta-section {
   padding-block: clamp(2.25rem, 4vw, 3.5rem);
 }
+
+/* Child custody lawyer Melbourne — hero form & tighter intro-to-matters gap */
+.child-custody-lawyer-melbourne-page #legal-advice.section {
+  padding-block-end: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+.child-custody-lawyer-melbourne-page #matters.section {
+  padding-block-start: clamp(0.5rem, 1vw, 0.85rem);
+}

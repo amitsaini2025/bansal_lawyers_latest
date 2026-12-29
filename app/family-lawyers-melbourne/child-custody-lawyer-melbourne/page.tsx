@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import { StructuredData } from "@/components/seo";
 import {
   Breadcrumbs,
@@ -8,16 +10,19 @@ import {
   CtaSection,
   Faq,
   Hero,
+  HeroBookingPlaceholder,
   Section,
   SectionHeader,
   TrustBar,
 } from "@/components/ui";
+import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { createMetadata } from "@/lib/metadata";
 import {
   createBreadcrumbSchema,
   createFaqSchema,
   createLegalServiceSchema,
 } from "@/lib/schema";
+import { businessDetails } from "@/lib/site";
 
 export const metadata: Metadata = createMetadata({
   title: "Child Custody Lawyer Melbourne | Parenting Orders & Family Law Advice",
@@ -81,6 +86,27 @@ const whyChoosePoints = [
   "Support with urgent parenting concerns where required",
 ];
 
+const lawyers = [
+  {
+    name: "Ajay Bansal",
+    role: "Director & Principal Lawyer",
+    email: businessDetails.email,
+    phoneHref: businessDetails.phoneTel,
+    profileHref: "/about/ajay-bansal",
+    image: "/images/team/ajay-bansal-director.webp",
+    alt: "Ajay Bansal - Director & Principal Lawyer at Bansal Lawyers Melbourne",
+  },
+  {
+    name: "Michael Saleh",
+    role: "Solicitor",
+    email: businessDetails.email,
+    phoneHref: businessDetails.phoneTel,
+    profileHref: "/about/michael-saleh",
+    image: "/images/team/michael-saleh-solicitor.png",
+    alt: "Michael Saleh - Solicitor at Bansal Lawyers Melbourne",
+  },
+] as const;
+
 const custodyFaqs = [
   {
     question: "Can Bansal Lawyers help with child custody matters?",
@@ -117,6 +143,7 @@ const custodyFaqs = [
 ];
 
 export default function ChildCustodyLawyerMelbournePage() {
+  const turnstileSiteKey = getTurnstileSiteKey();
   const breadcrumbs = [
     { label: "Home", href: "/" },
     {
@@ -127,7 +154,7 @@ export default function ChildCustodyLawyerMelbournePage() {
   ];
 
   return (
-    <>
+    <div className="child-custody-lawyer-melbourne-page">
       <StructuredData data={createLegalServiceSchema()} />
       <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
       <StructuredData data={createFaqSchema(custodyFaqs)} />
@@ -171,6 +198,9 @@ export default function ChildCustodyLawyerMelbournePage() {
           label: "Book a Consultation",
           href: "/contact/",
         }}
+        aside={
+          <HeroBookingPlaceholder defaultPracticeArea="family" turnstileSiteKey={turnstileSiteKey} />
+        }
       />
 
       <TrustBar
@@ -406,6 +436,74 @@ export default function ChildCustodyLawyerMelbournePage() {
         </Container>
       </Section>
 
+      <Section tone="warm" id="our-team">
+        <Container>
+          <div className="team-clean-header">
+            <div className="team-clean-eyebrow">
+              <span className="team-clean-eyebrow__line" aria-hidden="true" />
+              <span>LEGAL PRACTITIONERS</span>
+              <span className="team-clean-eyebrow__line" aria-hidden="true" />
+            </div>
+            <h2 className="team-clean-title">
+              Meet Our <span className="team-clean-title__serif">Legal Team</span>
+            </h2>
+            <p className="team-clean-intro">
+              Experienced Melbourne legal professionals committed to clear communication, thorough preparation,
+              and practical advice.
+            </p>
+          </div>
+          <div className="team-clean-grid">
+            {lawyers.map((member) => (
+              <article key={member.name} className="team-clean-card">
+                <Link
+                  href={member.profileHref}
+                  className="team-clean-card__media-link"
+                  title={`View ${member.name}'s profile`}
+                >
+                  <Image
+                    src={member.image}
+                    alt={member.alt}
+                    fill
+                    sizes="(max-width: 580px) 100vw, 420px"
+                    className="team-clean-card__img"
+                  />
+                </Link>
+                <div className="team-clean-card__content">
+                  <h3 className="team-clean-card__name">
+                    <Link href={member.profileHref}>{member.name}</Link>
+                  </h3>
+                  <a href={`mailto:${member.email}`} className="team-clean-card__email">
+                    {member.email}
+                  </a>
+                  <p className="team-clean-card__role">{member.role}</p>
+                  <div className="team-clean-card__socials">
+                    <a
+                      href={member.phoneHref}
+                      className="team-clean-card__icon-link"
+                      aria-label={`Call ${member.name}`}
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                      </svg>
+                    </a>
+                    <Link
+                      href={member.profileHref}
+                      className="team-clean-card__icon-link"
+                      aria-label={`View ${member.name}'s profile`}
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
       {/* 9. Speak With a Child Custody Lawyer in Melbourne [H2] */}
       <CtaSection
         title="Speak With a Child Custody Lawyer in Melbourne"
@@ -419,6 +517,39 @@ export default function ChildCustodyLawyerMelbournePage() {
         phoneLabel="Direct Family Solicitor"
         badges={["Child-focused parenting arrangements", "Consent orders & mediation guidance", "Melbourne CBD & virtual consultations"]}
       />
+
+      <Section tone="white" id="office">
+        <Container>
+          <div className="location-grid">
+            <div>
+              <h2>Our Melbourne Office</h2>
+              <p style={{ fontSize: "1.05rem", lineHeight: "1.7", color: "var(--ink)", marginTop: "1rem" }}>
+                The office is at Level 8, 278 Collins Street, Melbourne VIC 3000, between Swanston and Elizabeth
+                Streets. Trams on Collins Street stop nearby.
+              </p>
+              <p style={{ color: "var(--ink-secondary)", lineHeight: "1.7", marginTop: "1rem" }}>
+                Book a consultation at our CBD office for family, divorce, criminal, civil, commercial or property
+                matters, or start with a phone or video call from anywhere in Australia or India.
+              </p>
+              <address style={{ fontStyle: "normal", margin: "1.5rem 0", color: "var(--navy-950)", fontWeight: 600 }}>
+                {businessDetails.address}
+              </address>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <ButtonLink href="/contact/" variant="primary">
+                  Book a Consultation
+                </ButtonLink>
+                <ButtonLink
+                  href="https://www.google.com/maps/dir/?api=1&destination=Level+8,+278+Collins+Street+Melbourne+VIC+3000"
+                  variant="secondary"
+                >
+                  Get Directions
+                </ButtonLink>
+              </div>
+            </div>
+            <OfficeMapEmbed />
+          </div>
+        </Container>
+      </Section>
 
       {/* Topic Cluster Quick Links */}
       <Section tone="warm" id="related-services">
@@ -493,6 +624,6 @@ export default function ChildCustodyLawyerMelbournePage() {
       <Section tone="white" id="faqs">
         <Faq items={custodyFaqs} />
       </Section>
-    </>
+    </div>
   );
 }
