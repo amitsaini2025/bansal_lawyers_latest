@@ -2048,11 +2048,27 @@ html { scroll-padding-top: 8.5rem; }
   padding-block: clamp(2.25rem, 4vw, 3.5rem);
 }
 
-/* Child custody lawyer Melbourne — hero form & tighter intro-to-matters gap */
+/* Child custody lawyer Melbourne — hero form & tighter section spacing */
+.child-custody-lawyer-melbourne-page .section {
+  padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+
+.child-custody-lawyer-melbourne-page .section + .section {
+  padding-block-start: clamp(0.35rem, 0.85vw, 0.55rem);
+}
+
+.child-custody-lawyer-melbourne-page .section-header {
+  margin-bottom: clamp(0.65rem, 1.25vw, 0.9rem);
+}
+
 .child-custody-lawyer-melbourne-page #legal-advice.section {
-  padding-block-end: clamp(0.65rem, 1.25vw, 1rem);
+  padding-block-end: clamp(0.25rem, 0.6vw, 0.45rem);
 }
 
 .child-custody-lawyer-melbourne-page #matters.section {
-  padding-block-start: clamp(0.5rem, 1vw, 0.85rem);
+  padding-block-start: clamp(0.2rem, 0.5vw, 0.4rem);
+}
+
+.child-custody-lawyer-melbourne-page #matters .section-header {
+  margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
 }
