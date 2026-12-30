@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { StructuredData } from "@/components/seo";
+import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
+import { ClientVideoStoriesSection } from "@/components/sections/ClientVideoStoriesSection";
+import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
+import { LatestLegalInsightsSection } from "@/components/sections/LatestLegalInsightsSection";
+import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import {
   ButtonLink,
+  Container,
   CtaSection,
   Faq,
   Hero,
@@ -15,10 +21,11 @@ import {
   SectionHeader,
   TrustBar,
 } from "@/components/ui";
+import { homepageGoogleTestimonials } from "@/lib/homepage-google-testimonials";
 import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { createMetadata } from "@/lib/metadata";
 import { createHomePageGraphSchema, HOME_PAGE_SCHEMA_TITLE } from "@/lib/schema";
-import { firmMotto, siteUrl } from "@/lib/site";
+import { businessDetails, firmMotto, siteUrl } from "@/lib/site";
 import { TypingHeroTitle } from "@/components/ui/TypingHeroTitle";
 
 /** Home-only: keep trailing slash (Next Metadata API would strip it on "/"). */
@@ -176,6 +183,8 @@ const homepageFaqs = [
   },
 ];
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   const turnstileSiteKey = getTurnstileSiteKey();
   return (
@@ -184,6 +193,7 @@ export default function HomePage() {
       <StructuredData data={createHomePageGraphSchema(homepageFaqs)} />
 
       {/* 1. Hero Section */}
+      <div className="homepage-page">
       <Hero
         title={<TypingHeroTitle />}
         tagline={firmMotto}
@@ -337,6 +347,39 @@ export default function HomePage() {
         action={{ label: "Book a Consultation", href: "/contact" }}
       />
 
+      <Section tone="white" id="office" className="homepage-office-section">
+        <Container>
+          <div className="location-grid">
+            <div>
+              <h2>Our Melbourne Office</h2>
+              <p style={{ fontSize: "1.05rem", lineHeight: "1.7", color: "var(--ink)", marginTop: "1rem" }}>
+                The office is at Level 8, 278 Collins Street, Melbourne VIC 3000, between Swanston and Elizabeth
+                Streets. Trams on Collins Street stop nearby.
+              </p>
+              <p style={{ color: "var(--ink-secondary)", lineHeight: "1.7", marginTop: "1rem" }}>
+                Book a consultation at our CBD office for family, divorce, criminal, civil, commercial or property
+                matters, or start with a phone or video call from anywhere in Australia or India.
+              </p>
+              <address style={{ fontStyle: "normal", margin: "1.5rem 0", color: "var(--navy-950)", fontWeight: 600 }}>
+                {businessDetails.address}
+              </address>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                <ButtonLink href="/contact/" variant="primary">
+                  Book a Consultation
+                </ButtonLink>
+                <ButtonLink
+                  href="https://www.google.com/maps/dir/?api=1&destination=Level+8,+278+Collins+Street+Melbourne+VIC+3000"
+                  variant="secondary"
+                >
+                  Get Directions
+                </ButtonLink>
+              </div>
+            </div>
+            <OfficeMapEmbed />
+          </div>
+        </Container>
+      </Section>
+
       {/* 8. FAQ Section */}
       <Section tone="warm" id="faq">
         <Faq
@@ -348,6 +391,24 @@ export default function HomePage() {
           contactHref="/contact"
         />
       </Section>
+
+      <section
+        className="client-testimonials-section client-testimonials-section--corner-badge"
+        id="client-reviews"
+      >
+        <Container>
+          <header className="client-testimonials-section__header">
+            <h2>What Our Clients Say About Us</h2>
+          </header>
+          <ClientTestimonialsCarousel items={homepageGoogleTestimonials} />
+          <GoogleReviewSummaryBadge />
+        </Container>
+      </section>
+
+      <ClientVideoStoriesSection />
+
+      <LatestLegalInsightsSection />
+      </div>
     </>
   );
 }

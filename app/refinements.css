@@ -2072,3 +2072,257 @@ html { scroll-padding-top: 8.5rem; }
 .child-custody-lawyer-melbourne-page #matters .section-header {
   margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
 }
+
+/* Homepage — footer stack spacing (CTA → office → FAQ → reviews → stories → insights) */
+.homepage-page #faq.section {
+  padding-block-end: clamp(0.45rem, 1vw, 0.7rem);
+  padding-block-start: clamp(0.85rem, 1.75vw, 1.2rem);
+}
+
+.homepage-page .homepage-office-section.section {
+  padding-block: clamp(1.35rem, 2.5vw, 2rem);
+  background: linear-gradient(180deg, #f3f7fc 0%, #f8fafc 100%);
+  border-block: 1px solid rgba(11, 26, 54, 0.12);
+}
+
+.homepage-page .cta-section {
+  padding-block-start: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.homepage-page .client-video-stories-section {
+  padding-block: clamp(0.85rem, 1.75vw, 1.2rem) clamp(0.35rem, 0.85vw, 0.5rem);
+}
+
+.homepage-page .legal-insights-section {
+  padding-block: clamp(0.25rem, 0.6vw, 0.45rem) clamp(0.65rem, 1.25vw, 0.85rem);
+}
+
+.homepage-page .client-testimonials-section {
+  padding-block: clamp(1.35rem, 2.5vw, 2rem) clamp(0.65rem, 1.25vw, 0.9rem);
+}
+
+.homepage-page .client-testimonials-section + .client-video-stories-section {
+  padding-block-start: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+.legal-insights-panel__card-footer {
+  border-top: 0;
+  padding-top: 0.35rem;
+}
+
+.legal-insights-panel__learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.legal-insights-panel__learn-more::after {
+  content: "→";
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.legal-insights-panel__learn-more:hover {
+  text-decoration: underline;
+}
+
+.client-video-stories-section__header {
+  max-width: 40rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.client-video-stories-section__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  margin: 0 0 0.65rem;
+}
+
+.client-video-stories-section__header h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  color: var(--navy-950);
+}
+
+.client-video-stories-section__intro {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.client-video-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.35rem);
+}
+
+.client-video-stories-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.client-video-stories__thumb,
+.client-video-stories__iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 0;
+  background: var(--navy-950);
+  cursor: pointer;
+}
+
+.client-video-stories__thumb--link {
+  text-decoration: none;
+}
+
+.client-video-stories__thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.client-video-stories__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 26, 54, 0.25);
+  pointer-events: none;
+}
+
+.client-video-stories__play-bg {
+  fill: #212121;
+  fill-opacity: 0.8;
+}
+
+.client-video-stories__play-icon {
+  fill: #fff;
+}
+
+.client-video-stories__youtube-label {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.55rem;
+  z-index: 1;
+  padding: 0.2rem 0.45rem;
+  border-radius: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(17, 17, 17, 0.82);
+  pointer-events: none;
+}
+
+.client-video-stories-card__summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.client-video-stories-card__name {
+  margin: 0.35rem 0 0;
+  font-weight: 700;
+  color: var(--navy-950);
+}
+
+.client-video-stories-card__role {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.legal-insights-section__header {
+  max-width: 52rem;
+  margin-bottom: clamp(1rem, 2vw, 1.35rem);
+}
+
+.legal-insights-section__header h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  color: var(--navy-950);
+}
+
+.legal-insights-section__intro {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.legal-insights-panel {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.legal-insights-panel__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--navy-950);
+}
+
+.legal-insights-panel__media {
+  position: relative;
+}
+
+.legal-insights-panel__category {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+  background: rgba(11, 26, 54, 0.88);
+  color: #fff;
+}
+
+.legal-insights-panel__card .blog-card__description {
+  min-height: 0;
+  -webkit-line-clamp: 2;
+}
+
+.legal-insights-panel__footer {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.legal-insights-panel__footer a {
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.legal-insights-panel__footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .client-video-stories-grid {
+    grid-template-columns: 1fr;
+  }
+}
