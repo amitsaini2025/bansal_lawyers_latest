@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { blogArticles } from "@/lib/blog-data";
+import { redirectedBlogSlugs } from "@/lib/blog/legacy-slugs";
 import { listPublishedBlogPosts } from "@/lib/blog/store";
 import { listPublishedCases } from "@/lib/cases/store";
 import { staticCaseSlugs } from "@/lib/cases/static";
@@ -640,6 +641,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const posts = await listPublishedBlogPosts();
     const dynamicBlogRoutes: MetadataRoute.Sitemap = posts
       .filter((post) => !staticHrefs.has(`/blog/${post.slug}`))
+      .filter((post) => !redirectedBlogSlugs.has(post.slug))
       .map((post) => ({
         url: `${siteUrl}/blog/${post.slug}`,
         lastModified: post.modifiedAt.toISOString().slice(0, 10),

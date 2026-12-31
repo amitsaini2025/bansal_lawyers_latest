@@ -454,6 +454,36 @@ const nextConfig = {
         destination: "/property-lawyers-melbourne/property-dispute-lawyer-melbourne",
         permanent: true,
       },
+      {
+        source: "/index.html",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/practice-areas-bkk",
+        destination: "/immigration-lawyers-melbourne",
+        permanent: true,
+      },
+      {
+        source: "/blog/what-should-you-do-if-the-police-want-to-question-you-in-victoria",
+        destination: "/blog/police-questioning-rights-victoria",
+        permanent: true,
+      },
+      {
+        source: "/what-should-you-do-if-the-police-want-to-question-you-in-victoria",
+        destination: "/blog/police-questioning-rights-victoria",
+        permanent: true,
+      },
+      {
+        source: "/judicial-review-of-migration-decisions-in-australia-a-guide-by-bansal-lawyers",
+        destination: "/blog/understanding-judicial-review-of-migration-decisions-in-australia",
+        permanent: true,
+      },
+      {
+        source: "/contact/submit",
+        destination: "/contact",
+        permanent: true,
+      },
     ];
     const taken = new Set([...reservedRootPaths(), ...manual.map((rule) => rule.source)]);
     return [apexHost, ...manual, ...legacyBlogRedirects(taken)];

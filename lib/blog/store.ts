@@ -4,6 +4,7 @@ import { formatBlogPublishedLabel, formatMelbourneBlogDate } from "@/lib/blog/da
 import { blogArticles, parseBlogPublishedDate } from "@/lib/blog-data";
 import { slugify } from "@/lib/admin/labels";
 import { staticBlogSlugs, type IngestDraft, type IngestPatch } from "@/lib/blog/ingest";
+import { redirectedBlogSlugs } from "@/lib/blog/legacy-slugs";
 import { plainTextFromHtml } from "@/lib/blog/html";
 import { uploadFilePath } from "@/lib/blog/photo";
 import { adminExecute, adminRows, columnsOf, tableReady } from "@/lib/admin/db";
@@ -205,7 +206,11 @@ export async function listBlogIndexArticles(): Promise<BlogArticleItem[]> {
   const dbByHref = new Map(dbPosts.map((post) => [`/blog/${post.slug}`.replace(/\/$/, ""), post]));
   const extras = dbPosts
     .map(toBlogCard)
-    .filter((article) => !staticHrefs.has(article.href.replace(/\/$/, "")));
+    .filter((article) => !staticHrefs.has(article.href.replace(/\/$/, "")))
+    .filter((article) => {
+      const slug = article.href.replace(/^\/blog\//, "").replace(/\/$/, "");
+      return !redirectedBlogSlugs.has(slug);
+    });
 
   const staticCards = blogArticles.map((article) => {
     const href = article.href.replace(/\/$/, "");

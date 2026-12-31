@@ -102,6 +102,35 @@ function createOrganizationLegalService() {
       "@type": "City" as const,
       name: "Melbourne",
     },
+    openingHoursSpecification: melbourneOfficeOpeningHours,
+  };
+}
+
+const lawyerProfileUrls: Record<string, string> = {
+  "Ajay Bansal": `${siteUrl}/about/ajay-bansal`,
+  "Michael Saleh": `${siteUrl}/about/michael-saleh`,
+};
+
+function createFirmAuthor() {
+  return {
+    "@type": "Organization" as const,
+    "@id": organizationId,
+    name: businessDetails.name,
+    url: siteUrl,
+  };
+}
+
+function createArticleAuthor(authorName = "Ajay Bansal") {
+  const name = authorName.trim() || businessDetails.name;
+  if (name.toLowerCase() === businessDetails.name.toLowerCase()) {
+    return createFirmAuthor();
+  }
+
+  const url = lawyerProfileUrls[name];
+  return {
+    "@type": "Person" as const,
+    name,
+    ...(url ? { url } : {}),
   };
 }
 
@@ -261,7 +290,7 @@ export const INDIAN_LAWYERS_MELBOURNE_PAGE_TITLE =
 export const INDIAN_LAWYERS_MELBOURNE_PAGE_DESCRIPTION =
   "Looking for Indian lawyers in Melbourne? Bansal Lawyers assists with family, divorce, criminal, civil, commercial and property law matters. Advice in English, Hindi and Punjabi.  Contact our team.";
 
-const legalServiceId = `${siteUrl}/#legalservice`;
+const legalServiceId = organizationId;
 
 function createHubLegalServiceNode() {
   return {
@@ -287,12 +316,7 @@ const INDIAN_LAWYERS_GEELONG_WEBPAGE_DESCRIPTION =
 
 function createGeelongLegalServiceReference() {
   return {
-    "@type": "LegalService" as const,
-    "@id": legalServiceId,
-    name: businessDetails.name,
-    url: `${siteUrl}/`,
-    email: businessDetails.email,
-    ...createLegalServicePhoneFields(),
+    ...createOrganizationLegalService(),
     areaServed: {
       "@type": "City" as const,
       name: "Melbourne",
@@ -513,12 +537,7 @@ export const INDIAN_LAWYERS_BALLARAT_PAGE_DESCRIPTION =
 
 function createBallaratLegalServiceReference() {
   return {
-    "@type": "LegalService" as const,
-    "@id": legalServiceId,
-    name: businessDetails.name,
-    url: homeUrl,
-    email: businessDetails.email,
-    ...createLegalServicePhoneFields(),
+    ...createOrganizationLegalService(),
     areaServed: {
       "@type": "City" as const,
       name: "Ballarat",
@@ -1982,11 +2001,7 @@ export function createArticleSchema({
     url: url,
     datePublished: datePublished,
     dateModified: dateModified,
-    author: {
-      "@type": "Person",
-      name: authorName,
-      url: `${siteUrl}/about/ajay-bansal`,
-    },
+    author: createArticleAuthor(authorName),
     publisher: {
       "@type": "Organization",
       "@id": `${siteUrl}/#organization`,
@@ -2401,6 +2416,7 @@ export function createBailInVictoriaBlogGraphSchema(faqs: FaqItem[]) {
           "@type": "ImageObject",
           url: imageUrl,
         },
+        author: createFirmAuthor(),
         publisher: {
           "@type": "Organization",
           "@id": organizationId,
@@ -2483,11 +2499,7 @@ export function createHowToResolveACivilDisputeInVictoriaBlogGraphSchema(faqs: F
           "@type": "ImageObject",
           url: imageUrl,
         },
-        author: {
-          "@type": "Organization",
-          name: businessDetails.name,
-          url: homeUrl,
-        },
+        author: createFirmAuthor(),
         publisher: {
           "@type": "Organization",
           "@id": organizationId,
@@ -2580,6 +2592,7 @@ export function createHowToAppealVisaRefusalArtBlogGraphSchema(faqs: FaqItem[]) 
         mainEntityOfPage: { "@id": webpageId },
         headline: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE,
         description: HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_DESCRIPTION,
+        author: createFirmAuthor(),
         publisher: { "@id": legalServiceId },
         inLanguage: "en-AU",
         articleSection: "Immigration Law",
