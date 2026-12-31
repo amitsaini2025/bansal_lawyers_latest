@@ -126,7 +126,7 @@ export async function sendLoginCodeAction(formData: FormData) {
     console.error("[Admin]", error);
     bounce("/admin/login", "The sign-in code could not be sent. Try again in a moment.");
   }
-  done("/admin/login", `A sign-in code was sent to ${email}.`);
+  done("/admin/login", "A sign-in code was sent to your email.");
 }
 
 export async function verifyLoginCodeAction(formData: FormData) {
