@@ -34,7 +34,7 @@ export const metadata: Metadata = createMetadata({
     "VCAT civil dispute",
     "civil litigation Victoria",
   ],
-  image: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg",
+  image: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.webp",
 });
 
 const breadcrumbs = [
@@ -165,12 +165,13 @@ export default function HowToResolveACivilDisputeInVictoriaPage() {
             }}
           >
             <Image
-              src="/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg"
+              src="/images/blog/how-to-resolve-a-civil-dispute-in-victoria.webp"
               alt="How to resolve a civil dispute in Victoria — steps and legal options — Bansal Lawyers"
-              width={1200}
-              height={628}
+              width={896}
+              height={669}
               style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
-              priority
+              fetchPriority="high"
+              loading="eager"
             />
           </div>
 

@@ -7,8 +7,22 @@ import { useEffect, useRef, useState } from "react";
 import { megaMenuModules } from "@/lib/megaMenuData";
 import { businessDetails, navigation, socialLinks } from "@/lib/site";
 
+function normalizePath(pathname: string) {
+  if (!pathname) return "/";
+  return pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+}
+
+/** Article, case-study, and profile pages mark their banner or portrait as the high-priority image. */
+function pageHasPrimaryContentImage(pathname: string) {
+  const path = normalizePath(pathname);
+  if (path.startsWith("/blog/")) return true;
+  if (path.startsWith("/success-stories/")) return true;
+  return path === "/about/ajay-bansal" || path === "/about/michael-saleh";
+}
+
 export function Header() {
   const pathname = usePathname();
+  const logoIsPrimaryImage = !pageHasPrimaryContentImage(pathname);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const [activeModuleId, setActiveModuleId] = useState<string>("immigration");
@@ -295,7 +309,8 @@ export function Header() {
               alt="Bansal Lawyers"
               width={212}
               height={56}
-              priority
+              loading="eager"
+              fetchPriority={logoIsPrimaryImage ? "high" : undefined}
               className="brand__img"
             />
           </Link>

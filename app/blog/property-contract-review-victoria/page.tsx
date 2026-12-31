@@ -29,7 +29,7 @@ export const metadata: Metadata = createMetadata({
     "Cooling-Off Period Victoria",
     "Property Lawyers Melbourne",
   ],
-  image: "/images/blog/property-contract-review-victoria.jpg",
+  image: "/images/blog/property-contract-review-victoria.webp",
 });
 
 const breadcrumbs = [
@@ -138,17 +138,18 @@ export default function PropertyContractReviewVictoriaPage() {
               }}
             >
               <Image
-                src="/images/blog/property-contract-review-victoria.jpg"
+                src="/images/blog/property-contract-review-victoria.webp"
                 alt="What to check before signing a property contract in Victoria — Bansal Lawyers"
-                width={1024}
-                height={580}
+                width={896}
+                height={508}
                 style={{
                   width: "100%",
                   height: "auto",
                   display: "block",
                   objectFit: "cover",
                 }}
-                priority
+                fetchPriority="high"
+                loading="eager"
               />
             </div>
 

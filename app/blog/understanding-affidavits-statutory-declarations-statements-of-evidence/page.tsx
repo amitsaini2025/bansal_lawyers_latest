@@ -188,7 +188,8 @@ export default function AffidavitsStatutoryDeclarationsGuidePage() {
                   src="/images/melbourne-legal-chambers.webp"
                   alt="Understanding Affidavit, Statutory Declarations, and Statements of Evidence"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

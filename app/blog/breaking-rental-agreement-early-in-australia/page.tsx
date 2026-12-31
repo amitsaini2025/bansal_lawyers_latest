@@ -174,7 +174,8 @@ export default function BreakingRentalAgreementEarlyPage() {
                   display: "block",
                   objectFit: "cover",
                 }}
-                priority
+                fetchPriority="high"
+                loading="eager"
               />
             </div>
 

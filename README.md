@@ -74,7 +74,7 @@ Main routes:
 
 `app/sitemap.ts` and `app/robots.ts` publish the sitemap and crawler rules. `public/llms.txt` and `public/llms-full.txt` are the AI knowledge files. `next.config.mjs` redirects the apex host to `www`, old Laravel URLs, `/recent-cases` to `/success-stories`, and built-in blog slugs from `/slug` to `/blog/slug`.
 
-`app/globals.css` holds the original styles. `app/refinements.css` holds navigation repairs and scoped page refinements. `components/layout/MainContent.tsx` leaves blog, legal-policy, success-story listing, and case-detail pages on the deferred presentation. Public pages also load the booking chat widget.
+`app/globals.css` holds the site styles, including navigation repairs and scoped page refinements, so public pages load one combined stylesheet. `components/layout/MainContent.tsx` leaves blog, legal-policy, success-story listing, and case-detail pages on the deferred presentation. Public pages also load the booking chat widget.
 
 ## Contact enquiries
 

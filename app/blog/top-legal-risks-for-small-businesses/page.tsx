@@ -188,7 +188,8 @@ export default function TopLegalRisksSmallBusinessesPage() {
                   src="/images/melbourne-legal-chambers.webp"
                   alt="Top 8 Legal Risks for Small Businesses"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

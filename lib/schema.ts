@@ -2385,7 +2385,7 @@ export const HOW_TO_RESOLVE_A_CIVIL_DISPUTE_IN_VICTORIA_BLOG_DESCRIPTION =
 export function createBailInVictoriaBlogGraphSchema(faqs: FaqItem[]) {
   const pageUrl = `${siteUrl}${BAIL_IN_VICTORIA_BLOG_PATH}`;
   const blogIndexUrl = `${siteUrl}/blog/`;
-  const imageUrl = `${siteUrl}/images/blog/bail-in-victoria-bail-application-guide.jpg`;
+  const imageUrl = `${siteUrl}/images/blog/bail-in-victoria-bail-application-guide.webp`;
 
   return {
     "@context": "https://schema.org",
@@ -2470,7 +2470,7 @@ export function createBailInVictoriaBlogGraphSchema(faqs: FaqItem[]) {
 export function createHowToResolveACivilDisputeInVictoriaBlogGraphSchema(faqs: FaqItem[]) {
   const pageUrl = `${siteUrl}${HOW_TO_RESOLVE_A_CIVIL_DISPUTE_IN_VICTORIA_BLOG_PATH}`;
   const blogIndexUrl = `${siteUrl}/blog/`;
-  const imageUrl = `${siteUrl}/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg`;
+  const imageUrl = `${siteUrl}/images/blog/how-to-resolve-a-civil-dispute-in-victoria.webp`;
 
   return {
     "@context": "https://schema.org",

@@ -7,7 +7,6 @@ import { SiteChrome } from "@/components/layout/SiteChrome";
 import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
-import "./refinements.css";
 
 const inter = Inter({
   subsets: ["latin"],

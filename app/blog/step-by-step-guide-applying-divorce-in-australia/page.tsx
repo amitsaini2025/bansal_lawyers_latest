@@ -186,7 +186,8 @@ export default function StepByStepDivorceGuidePage() {
                   src="/images/legal-consultation-clarity.webp"
                   alt="Step-by-Step Guide to Applying for Divorce in Australia"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

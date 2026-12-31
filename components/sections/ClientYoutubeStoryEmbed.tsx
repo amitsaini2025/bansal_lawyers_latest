@@ -34,7 +34,7 @@ export function ClientYoutubeStoryEmbed({ videoId, title }: ClientYoutubeStoryEm
   const inner = (
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="client-video-stories__thumb-img" src={thumbSrc} alt="" />
+      <img className="client-video-stories__thumb-img" src={thumbSrc} alt="" loading="lazy" />
       <span className="client-video-stories__play" aria-hidden="true">
         <svg viewBox="0 0 68 48" width="68" height="48">
           <path

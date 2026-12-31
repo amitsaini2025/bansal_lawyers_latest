@@ -196,7 +196,8 @@ export default function JudicialReviewMigrationDecisionsPage() {
                   alt="Judicial Review of Migration Decisions in Australia Federal Court"
                   width={900}
                   height={480}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{
                     width: "100%",
                     height: "auto",

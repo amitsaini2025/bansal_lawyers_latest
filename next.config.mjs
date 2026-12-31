@@ -60,6 +60,7 @@ const nextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000, // 1 year
   },
   async headers() {
     return [
@@ -75,6 +76,12 @@ const nextConfig = {
             value: `base-uri 'self'; object-src 'none'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self'; script-src ${scriptSrc}; script-src-attr 'none'`,
           },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
     ];
@@ -482,6 +489,31 @@ const nextConfig = {
       {
         source: "/contact/submit",
         destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/images/team/michael-saleh-solicitor.png",
+        destination: "/images/team/michael-saleh-solicitor.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/bail-in-victoria-bail-application-guide.jpg",
+        destination: "/images/blog/bail-in-victoria-bail-application-guide.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg",
+        destination: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/property-contract-review-victoria.jpg",
+        destination: "/images/blog/property-contract-review-victoria.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/parenting-orders-vs-parenting-plans-australia.jpg",
+        destination: "/images/blog/parenting-orders-vs-parenting-plans-australia.webp",
         permanent: true,
       },
     ];

@@ -167,7 +167,8 @@ export default function DivorceGuideArticlePage() {
                 width={1200}
                 height={675}
                 sizes="(max-width: 900px) 100vw, 860px"
-                priority
+                fetchPriority="high"
+                loading="eager"
                 style={{
                   width: "100%",
                   height: "auto",

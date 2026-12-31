@@ -185,7 +185,8 @@ export default function UnderstandingAdminLawInsightsPage() {
                   src="/images/cases/court-case-review.webp"
                   alt="Understanding Administrative Law Insights from Bansal Lawyers"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

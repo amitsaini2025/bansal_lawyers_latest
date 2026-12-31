@@ -174,7 +174,8 @@ export default function HidingAssetsDuringDivorcePage() {
                   display: "block",
                   objectFit: "cover",
                 }}
-                priority
+                fetchPriority="high"
+                loading="eager"
               />
             </div>
 

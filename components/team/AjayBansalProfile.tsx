@@ -122,7 +122,8 @@ export function AjayBansalProfile() {
                 src="/images/team/ajay-bansal-director.webp"
                 alt="Ajay Bansal - Director & Principal Lawyer at Bansal Lawyers Melbourne"
                 fill
-                priority
+                fetchPriority="high"
+                loading="eager"
                 sizes="(max-width: 760px) calc(100vw - 3rem), 420px"
               />
             </div>

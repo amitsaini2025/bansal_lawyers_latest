@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { existsSync } from "node:fs";
-import { unlink, mkdir, writeFile, readFile } from "node:fs/promises";
+import { copyFile, unlink, mkdir, writeFile, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -95,15 +95,33 @@ export async function renderBlogPhoto(input: Buffer) {
   return { thumb, full, thumbSize, fullSize };
 }
 
-function safeSlug(slug: string) {
-  const cleaned = slug.toLowerCase().replace(/[^a-z0-9-]/g, "").replace(/^-+|-+$/g, "").slice(0, 80);
-  return cleaned || "post";
+/** Topic slug used in stored photo names. A pasted page URL becomes its last path segment. */
+export function photoTopicSlug(value: string) {
+  let source = value.trim();
+  if (/^https?:\/\//i.test(source)) {
+    try {
+      const parts = new URL(source).pathname.split("/").filter(Boolean);
+      source = parts.at(-1) || source;
+    } catch {
+      // Keep the original value and clean it below.
+    }
+  }
+
+  let cleaned = source
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  const slugifiedUrl = cleaned.match(/^(?:https?)-www-.+-blog-(.+)$/);
+  if (slugifiedUrl?.[1]) cleaned = slugifiedUrl[1];
+
+  return cleaned.slice(0, 180) || "post";
 }
 
 export async function storeBlogPhoto(input: Buffer, slug: string) {
   const rendered = await renderBlogPhoto(input);
   const stamp = randomBytes(4).toString("hex");
-  const base = `${safeSlug(slug).slice(0, 40)}-${stamp}`;
+  const base = `${photoTopicSlug(slug)}-${stamp}`;
   const thumbName = `${base}-thumb.webp`;
   const fullName = `${base}.webp`;
   const dirs = [storageDir(), legacyDir()];
@@ -161,6 +179,45 @@ export async function readUpload(publicPath: string): Promise<Buffer | null> {
   const file = uploadFilePath(publicPath);
   if (!file) return null;
   return readFile(file);
+}
+
+/** New public path for an existing upload, keeping its unique suffix and thumbnail marker. */
+export function renamedUploadPath(publicPath: string, slug: string): string | null {
+  const prefix = publicPath.startsWith(MEDIA_PREFIX)
+    ? MEDIA_PREFIX
+    : publicPath.startsWith(LEGACY_PREFIX)
+      ? LEGACY_PREFIX
+      : "";
+  if (!prefix) return null;
+  const name = publicPath.slice(prefix.length);
+  const match = /^(.*)-([a-f0-9]{8})(-thumb)?\.webp$/.exec(name);
+  if (!match) return null;
+  const next = `${photoTopicSlug(slug)}-${match[2]}${match[3] ?? ""}.webp`;
+  return `${prefix}${next}`;
+}
+
+/** Copies a stored photo to its topic name in every folder that already has the original. */
+export async function duplicateStoredPhoto(
+  from: string,
+  to: string
+): Promise<"copied" | "present" | "missing"> {
+  const fromName = uploadName(from);
+  const toName = uploadName(to);
+  if (!fromName || !toName) throw new BlogPhotoError("That photo path cannot be renamed.");
+  let found = false;
+  let copied = false;
+  for (const root of [storageDir(), legacyDir()]) {
+    const source = path.resolve(root, fromName);
+    if (!existsSync(source)) continue;
+    found = true;
+    const destination = path.resolve(root, toName);
+    if (existsSync(destination)) continue;
+    await mkdir(root, { recursive: true });
+    await copyFile(source, destination);
+    copied = true;
+  }
+  if (!found) return "missing";
+  return copied ? "copied" : "present";
 }
 
 export async function deleteBlogUploads(publicPaths: string[]) {

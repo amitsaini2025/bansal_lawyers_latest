@@ -31,7 +31,7 @@ export const metadata: Metadata = createMetadata({
     "Criminal Lawyers Melbourne",
     "Bail Conditions Victoria",
   ],
-  image: "/images/blog/bail-in-victoria-bail-application-guide.jpg",
+  image: "/images/blog/bail-in-victoria-bail-application-guide.webp",
 });
 
 const breadcrumbs = [
@@ -143,17 +143,18 @@ export default function BailInVictoriaBailApplicationGuidePage() {
               }}
             >
               <Image
-                src="/images/blog/bail-in-victoria-bail-application-guide.jpg"
+                src="/images/blog/bail-in-victoria-bail-application-guide.webp"
                 alt="Bail in Victoria — how a bail application works after recent reforms — Bansal Lawyers"
-                width={1200}
-                height={630}
+                width={896}
+                height={669}
                 style={{
                   width: "100%",
                   height: "auto",
                   display: "block",
                   objectFit: "cover",
                 }}
-                priority
+                fetchPriority="high"
+                loading="eager"
               />
             </div>
 

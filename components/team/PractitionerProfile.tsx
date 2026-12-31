@@ -37,7 +37,7 @@ export function PractitionerProfile({
               </div>
             </div>
             <div className="practitioner-hero__portrait">
-              <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 760px) calc(100vw - 3rem), 420px" />
+              <Image src={image} alt={imageAlt} fill fetchPriority="high" loading="eager" sizes="(max-width: 760px) calc(100vw - 3rem), 420px" />
             </div>
           </div>
         </Container>

@@ -253,7 +253,8 @@ export default function ExcitingChangesAdminReviewSystemPage() {
                   alt="Exciting Changes to Australia's Administrative Review System - ART Act 2024"
                   width={900}
                   height={480}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{
                     width: "100%",
                     height: "auto",

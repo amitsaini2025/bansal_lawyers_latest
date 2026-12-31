@@ -43,7 +43,8 @@ export function ImageTextSection({
             src={imageSrc}
             alt={imageAlt}
             fill
-            priority={priority}
+            fetchPriority={priority ? "high" : undefined}
+            loading={priority ? "eager" : "lazy"}
             sizes="(max-width: 960px) 100vw, 50vw"
             style={{
               objectFit: "cover",

@@ -185,7 +185,8 @@ export default function HumanRightsLegalRecourseGuidePage() {
                   src="/images/melbourne-legal-chambers.webp"
                   alt="Human Rights and Legal Recourse in Australia"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

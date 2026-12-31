@@ -96,7 +96,8 @@ export default async function DatabaseBlogPage({
                   alt={post.imageAlt}
                   width={1600}
                   height={900}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   sizes="(max-width: 900px) 100vw, 672px"
                 />
               </figure>
