@@ -33,6 +33,23 @@ function legacyBlogRedirects(taken) {
   return redirects;
 }
 
+const isDev = process.env.NODE_ENV === "development";
+
+/** Allow only the scripts this site loads. Inline Next.js/GTM snippets stay allowed. */
+const scriptSrc = [
+  "'self'",
+  "'unsafe-inline'",
+  ...(isDev ? ["'unsafe-eval'"] : []),
+  "https://www.googletagmanager.com",
+  "https://www.googleadservices.com",
+  "https://www.google.com",
+  "https://googleads.g.doubleclick.net",
+  "https://www.google-analytics.com",
+  "https://www.clarity.ms",
+  "https://scripts.clarity.ms",
+  "https://challenges.cloudflare.com",
+].join(" ");
+
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
@@ -55,7 +72,7 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
             key: "Content-Security-Policy",
-            value: "base-uri 'self'; object-src 'none'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self'; script-src-attr 'none'",
+            value: `base-uri 'self'; object-src 'none'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self'; script-src ${scriptSrc}; script-src-attr 'none'`,
           },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
         ],
