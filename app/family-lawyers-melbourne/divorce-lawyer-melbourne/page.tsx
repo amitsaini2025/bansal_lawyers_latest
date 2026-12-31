@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
-import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
+import { ClientVideoStoriesSection } from "@/components/sections/ClientVideoStoriesSection";
+import { HomepageGoogleReviewsSection } from "@/components/sections/HomepageGoogleReviewsSection";
+import { LatestLegalInsightsSection } from "@/components/sections/LatestLegalInsightsSection";
 import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import { StructuredData } from "@/components/seo";
 import {
@@ -17,7 +18,7 @@ import {
   TrustBar,
 } from "@/components/ui";
 import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
-import { familyLawyersMelbourneTestimonials } from "@/lib/family-lawyers-melbourne-testimonials";
+import { indianLawyersMelbourneTestimonials } from "@/lib/indian-lawyers-melbourne-testimonials";
 import { createMetadata } from "@/lib/metadata";
 import {
   createBreadcrumbSchema,
@@ -156,7 +157,7 @@ const divorceFaqs: FaqItem[] = [
   },
 ];
 
-export default function DivorceLawyerMelbournePage() {
+export default async function DivorceLawyerMelbournePage() {
   const turnstileSiteKey = getTurnstileSiteKey();
   const breadcrumbs = [
     { label: "Home", href: "/" },
@@ -228,16 +229,27 @@ export default function DivorceLawyerMelbournePage() {
           <div className="page-prose-column">
             <h2>Experienced Indian Divorce Lawyers in Melbourne</h2>
             <p style={proseLead}>
-              A divorce is a court order that legally ends a marriage. It does not divide property or decide where
-              children live, and it does not settle child support. Those are separate family law issues. You can start
-              working on them while you are separated, and you do not have to wait until the divorce is final.
+              When you&apos;re going through a divorce, it helps to speak with someone who knows the process and
+              understands what it can involve for an Indian family. You might have married in India, your spouse might live
+              overseas, or there could be property in both countries. If you&apos;re looking for Divorce Lawyers for
+              Indian Community Melbourne, these details can shape the advice you need.
             </p>
             <p style={proseBody}>
-              In Australia, divorce is handled through the Federal Circuit and Family Court of Australia (FCFCOA). You
-              must have been separated for at least 12 months before you apply, and you or your spouse must meet the
-              Australian connection test. If you married in India, you can still apply here when the marriage is
-              recognised in Australia. We help you understand the requirements, prepare documents and plan what comes
-              after the divorce order.
+              That&apos;s where our background can help. Our Director and Principal Lawyer,{" "}
+              <Link href="/about/ajay-bansal">Ajay Bansal</Link>, has more than seven years of legal experience,
+              including appearances in Victorian and Federal courts. He advises in English, Hindi and Punjabi, so you can
+              explain what&apos;s happened in the language you&apos;re most comfortable with.
+            </p>
+            <p style={proseBody}>
+              We help with the divorce application, separation advice, and parenting and property issues. We&apos;ll also
+              tell you plainly where you stand under Australian law and when you may need a lawyer in India too.
+            </p>
+            <p style={proseBody}>
+              A divorce legally ends your marriage, but it doesn&apos;t divide your property or decide where your children
+              live. Those are separate steps. Our{" "}
+              <Link href="/family-lawyers-melbourne/">Indian family lawyers in Melbourne</Link> can also guide you through
+              serving papers, affidavits and court dates. You don&apos;t need to have everything sorted before you call.
+              Bring what you have, and we&apos;ll work out what else is needed.
             </p>
           </div>
         </Container>
@@ -272,7 +284,11 @@ export default function DivorceLawyerMelbournePage() {
                 Divorce does not divide your assets. A property settlement looks at what you own and owe, including the
                 home, savings, super, businesses and debts. Under the Family Law Act, a court must be satisfied that any
                 property order is just and equitable, and since 10 June 2025 this process is set out more clearly in the
-                Act, according to the Attorney-General&apos;s Department. If you want to see how this applies to your own
+                Act, according to the{" "}
+                <a href="https://www.ag.gov.au/" target="_blank" rel="noopener noreferrer">
+                  Attorney-General&apos;s Department
+                </a>
+                . If you want to see how this applies to your own
                 situation, a good first step is a{" "}
                 <Link href="/family-lawyers-melbourne/property-settlement-lawyer-melbourne/">
                   property settlement review
@@ -285,12 +301,12 @@ export default function DivorceLawyerMelbournePage() {
               <p>
                 Most people say child custody, but Australian law talks about parenting arrangements: where children
                 live, how time is shared, and who makes big decisions. Every decision is guided by what is best for the
-                child. If you are working out arrangements and need help with{" "}
+                child. If you need help with child custody and parenting matters, our{" "}
                 <Link href="/family-lawyers-melbourne/child-custody-lawyer-melbourne/">
-                  child custody and parenting matters
-                </Link>
-                , we can cover everything from reaching an agreement and putting a parenting plan in writing to taking
-                the next legal step.
+                  child custody lawyers in Melbourne
+                </Link>{" "}
+                can cover everything from reaching an agreement and putting a parenting plan in writing to taking the
+                next legal step.
               </p>
             </article>
             <article className="service-text-block">
@@ -318,9 +334,9 @@ export default function DivorceLawyerMelbournePage() {
                 If you are in immediate danger, call 000. In Victoria, a family violence intervention order is a court
                 order that restricts a person&apos;s behaviour towards you, and you can apply through the
                 Magistrates&apos; Court of Victoria. Police can also apply for you. Whether you need to apply for an
-                order or have been served with one,{" "}
-                <Link href="/family-lawyers-melbourne/family-violence-lawyer-melbourne/">family violence advice</Link> is
-                available, including when parenting or property issues are running at the same time.
+                order or have been served with one, advice is available from{" "}
+                <Link href="/family-lawyers-melbourne/family-violence-lawyer-melbourne/">family violence lawyers</Link>,
+                especially when parenting or property issues are occurring simultaneously.
               </p>
             </article>
           </div>
@@ -415,21 +431,22 @@ export default function DivorceLawyerMelbournePage() {
 
             <h3 style={{ marginTop: "2rem" }}>Documents Required for a Divorce Application</h3>
             <p style={proseBody}>
-              The court&apos;s practice direction sets out what is needed. Typically, you will need:
+              Requirements are set by the court&apos;s practice direction.
             </p>
             <ol className="points-list" style={{ marginTop: "0.75rem" }}>
               <li>
-                Your marriage certificate (with an English translation and the translator&apos;s affidavit if needed).
+                Marriage certificate (including English translation and translator&apos;s affidavit if necessary).
               </li>
               <li>The Affidavit for eFiling Application (Divorce).</li>
-              <li>Proof of your Australian connection, such as citizenship or visa documents.</li>
-              <li>Extra affidavits if you separated under one roof.</li>
+              <li>Proof of Australian connection (e.g., citizenship or visa documents).</li>
+              <li>Extra affidavits if the couple separated while living under one roof.</li>
               <li>Details of arrangements for any children under 18.</li>
             </ol>
             <p style={proseBody}>
-              The court fee is $1,170, or $390 if you qualify for the reduced fee, from 1 July 2026 under the{" "}
-              <Link href="/blog/understanding-family-law-court-fees-australia/">court&apos;s guidelines</Link>. These
-              fees are reviewed every year.
+              The court fee is $1,170, or $390 for those who qualify for a reduced fee. These specific rates are listed as
+              being from 1 July 2026 according to the{" "}
+              <Link href="/blog/understanding-family-law-court-fees-australia/">court&apos;s guidelines</Link>. Fees are
+              reviewed annually.
             </p>
 
             <h3 style={{ marginTop: "2rem" }}>Sole and Joint Divorce Applications</h3>
@@ -638,10 +655,10 @@ export default function DivorceLawyerMelbournePage() {
               <h3>Understanding Your Individual Divorce and Separation Circumstances</h3>
               <p>
                 We begin by asking questions. When did you separate? Where do you and your spouse live? Are there
-                children? What do you own in Australia and overseas, and what outcome do you want? Many of the people we
-                help have ties to India, and you can read more about how we approach those matters in our work with{" "}
-                <Link href="/indian-lawyers-melbourne/">Indian clients in Melbourne</Link>. Your answers shape the advice
-                we give.
+                children? What do you own in Australia and overseas, and what outcome do you want? Our{" "}
+                <Link href="/indian-lawyers-melbourne/">Indian lawyers in Melbourne</Link> have ties to India, and you
+                can read more about how we approach those matters in our work with Indian clients in Melbourne. Your
+                answers shape the advice we give.
               </p>
             </article>
             <article className="service-text-block">
@@ -693,18 +710,11 @@ export default function DivorceLawyerMelbournePage() {
         </Container>
       </Section>
 
-      <section className="client-testimonials-section client-testimonials-section--corner-badge" id="client-reviews">
-        <Container>
-          <header className="client-testimonials-section__header">
-            <h2>What Our Clients Say About Us</h2>
-          </header>
-          <ClientTestimonialsCarousel items={familyLawyersMelbourneTestimonials} />
-          <GoogleReviewSummaryBadge />
-          <p style={{ textAlign: "center", marginTop: "1.5rem" }}>
-            <Link href="/family-lawyers-melbourne/">Indian family lawyers in Melbourne</Link>
-          </p>
-        </Container>
-      </section>
+      <HomepageGoogleReviewsSection items={indianLawyersMelbourneTestimonials} />
+
+      <ClientVideoStoriesSection />
+
+      <LatestLegalInsightsSection />
 
       <Section tone="white" id="office">
         <Container>
