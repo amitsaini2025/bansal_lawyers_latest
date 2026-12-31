@@ -285,15 +285,15 @@ export default async function DivorceLawyerMelbournePage() {
                 home, savings, super, businesses and debts. Under the Family Law Act, a court must be satisfied that any
                 property order is just and equitable, and since 10 June 2025 this process is set out more clearly in the
                 Act, according to the{" "}
-                <a href="https://www.ag.gov.au/" target="_blank" rel="noopener noreferrer">
+                <a
+                  href="https://www.ag.gov.au/families-and-marriage/publications/family-law-property-changes-10-june-2025-fact-sheet-separating-couples"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Attorney-General&apos;s Department
                 </a>
-                . If you want to see how this applies to your own
-                situation, a good first step is a{" "}
-                <Link href="/family-lawyers-melbourne/property-settlement-lawyer-melbourne/">
-                  property settlement review
-                </Link>{" "}
-                of what you own and owe, followed by a clear explanation of your options.
+                . If you want to see how this applies to your own situation, a good first step is a property
+                settlement review of what you own and owe, followed by a clear explanation of your options.
               </p>
             </article>
             <article className="service-text-block">
