@@ -1,7 +1,4 @@
-import {
-  googleBusinessProfileUrl,
-  googleBusinessReviewsSummary,
-} from "@/lib/site";
+import { googleBusinessReviewsSummary, googleBusinessReviewsUrl } from "@/lib/site";
 
 function StarIcon() {
   return (
@@ -23,7 +20,7 @@ export function GoogleReviewSummaryBadge({
     <div className="google-review-badge-wrap" id="google-reviews-link">
       <a
         className="google-review-badge"
-        href={googleBusinessProfileUrl}
+        href={googleBusinessReviewsUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Google reviews — ${rating.toFixed(1)} stars, ${reviewCount} reviews for Bansal Lawyers`}

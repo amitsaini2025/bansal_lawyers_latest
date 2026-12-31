@@ -1,7 +1,10 @@
 import { ClientYoutubeStoryEmbed } from "@/components/sections/ClientYoutubeStoryEmbed";
 import { Container } from "@/components/ui";
 import { bansalClientVideoStories } from "@/lib/bansal-client-video-stories";
-import { getBansalLawyersLatestYoutubeVideoIds } from "@/lib/bansal-lawyers-youtube-channel";
+import {
+  bansalLawyersYouTubeChannelUrl,
+  getBansalLawyersLatestYoutubeVideoIds,
+} from "@/lib/bansal-lawyers-youtube-channel";
 
 export async function ClientVideoStoriesSection() {
   const latestVideoIds = await getBansalLawyersLatestYoutubeVideoIds(bansalClientVideoStories.length);
@@ -28,6 +31,20 @@ export async function ClientVideoStoriesSection() {
             </article>
           ))}
         </div>
+
+        <p className="client-video-stories-section__footer">
+          <a
+            href={bansalLawyersYouTubeChannelUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="client-video-stories-section__cta"
+          >
+            View all client stories
+            <span className="client-video-stories-section__cta-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </p>
       </Container>
     </section>
   );

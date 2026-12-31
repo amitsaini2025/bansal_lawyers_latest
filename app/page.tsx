@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { StructuredData } from "@/components/seo";
-import { ClientTestimonialsCarousel } from "@/components/sections/ClientTestimonialsCarousel";
 import { ClientVideoStoriesSection } from "@/components/sections/ClientVideoStoriesSection";
-import { GoogleReviewSummaryBadge } from "@/components/sections/GoogleReviewSummaryBadge";
+import { HomepageGoogleReviewsSection } from "@/components/sections/HomepageGoogleReviewsSection";
 import { LatestLegalInsightsSection } from "@/components/sections/LatestLegalInsightsSection";
 import { OfficeMapEmbed } from "@/components/sections/OfficeMapEmbed";
 import {
@@ -21,7 +20,7 @@ import {
   SectionHeader,
   TrustBar,
 } from "@/components/ui";
-import { homepageGoogleTestimonials } from "@/lib/homepage-google-testimonials";
+import { indianLawyersMelbourneTestimonials } from "@/lib/indian-lawyers-melbourne-testimonials";
 import { getTurnstileSiteKey } from "@/lib/booking/turnstile";
 import { createMetadata } from "@/lib/metadata";
 import { createHomePageGraphSchema, HOME_PAGE_SCHEMA_TITLE } from "@/lib/schema";
@@ -392,18 +391,7 @@ export default function HomePage() {
         />
       </Section>
 
-      <section
-        className="client-testimonials-section client-testimonials-section--corner-badge"
-        id="client-reviews"
-      >
-        <Container>
-          <header className="client-testimonials-section__header">
-            <h2>What Our Clients Say About Us</h2>
-          </header>
-          <ClientTestimonialsCarousel items={homepageGoogleTestimonials} />
-          <GoogleReviewSummaryBadge />
-        </Container>
-      </section>
+      <HomepageGoogleReviewsSection items={indianLawyersMelbourneTestimonials} />
 
       <ClientVideoStoriesSection />
 

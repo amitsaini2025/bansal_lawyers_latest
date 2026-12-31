@@ -20,8 +20,12 @@ export const officeHoursDescription = "Monday to Friday, 9:30 am to 6:00 pm";
 /** Firm motto (homepage hero and footer). */
 export const firmMotto = "There is no legal puzzle that we can't solve.";
 
-/** Google Business Profile (reviews & listing). */
+/** Google Business Profile (listing / share link). */
 export const googleBusinessProfileUrl = "https://share.google/BwO1gQmlYQweKWxbh";
+
+/** Google local reviews for Bansal Lawyers Melbourne (opens the reviews panel). */
+export const googleBusinessReviewsUrl =
+  "https://www.google.com/search?q=bansal+lawyers+melbourne#lrd=0x6ad643331f984e41:0x3bf2f7943d9e5ebb,1";
 
 export const googleBusinessReviewsSummary = {
   displayName: "BANSAL Lawyers",
