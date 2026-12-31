@@ -9,6 +9,19 @@ export function blogTotalPages(articleCount: number): number {
   return Math.max(1, Math.ceil(articleCount / BLOG_ITEMS_PER_PAGE));
 }
 
+export const BLOG_LISTING_TITLE = "Legal Insights & Updates | Bansal Lawyers Melbourne";
+
+/** Canonical listing URLs use /blog for page 1 and /blog?page=N for later pages. */
+export function blogListingPath(page: number): string {
+  return page <= 1 ? "/blog" : `/blog?page=${page}`;
+}
+
+export function blogListingTitle(page: number): string {
+  return page <= 1
+    ? BLOG_LISTING_TITLE
+    : `Legal Insights & Updates – Page ${page} | Bansal Lawyers`;
+}
+
 /** Canonical listing URLs use /blog for page 1 and /blog?page=N for later pages. */
 export function resolveBlogPageParam(
   raw: string | string[] | undefined,

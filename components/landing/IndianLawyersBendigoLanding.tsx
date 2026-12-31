@@ -368,7 +368,7 @@ export function IndianLawyersBendigoLanding({
                 Most court matters for Bendigo clients are heard at the Bendigo Law Courts, 188 Hargreaves Street.
                 It&apos;s one building with{" "}
                 <a
-                  href="https://www.magistratescourt.vic.gov.au/locations/bendigo"
+                  href="https://www.mcv.vic.gov.au/court/bendigo-law-courts"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -491,7 +491,7 @@ export function IndianLawyersBendigoLanding({
             Under Victorian law, your lawyer must give you a written estimate of the total cost if your legal costs are
             likely to be more than $750, not counting GST and disbursements. You can read more about{" "}
             <a
-              href="https://lsbc.vic.gov.au/consumers/legal-costs/your-right-written-costs-estimate"
+              href="https://lsbc.vic.gov.au/consumers/legal-costs-and-billing/get-your-lawyers-costs-writing"
               rel="noopener noreferrer"
               target="_blank"
             >

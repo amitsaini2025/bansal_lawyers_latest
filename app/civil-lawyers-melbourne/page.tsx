@@ -134,7 +134,7 @@ const civilFaqs = [
       <>
         It depends on the work involved, the forum and how far the dispute goes.{" "}
         <a
-          href="https://www.lsc.vic.gov.au/for-consumers/costs-and-billing/about-legal-costs"
+          href="https://lsbc.vic.gov.au/legal-costs-what-rights-does-consumer-have"
           rel="noopener noreferrer"
           target="_blank"
         >

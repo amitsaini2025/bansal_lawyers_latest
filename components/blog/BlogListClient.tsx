@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Container, Section, SectionHeader } from "@/components/ui";
 import { sortBlogArticlesByDateNewest } from "@/lib/blog-data";
-import { BLOG_ITEMS_PER_PAGE } from "@/lib/blog/pagination";
+import { BLOG_ITEMS_PER_PAGE, blogListingPath, blogListingTitle } from "@/lib/blog/pagination";
+import { siteUrl } from "@/lib/site";
 
 export interface BlogArticleItem {
   id: string;
@@ -121,8 +122,21 @@ export function BlogListClient({ articles, initialPage = 1 }: BlogListClientProp
     setCurrentPage(1);
   };
 
-  const getPageHref = (pageNumber: number) =>
-    pageNumber <= 1 ? "/blog" : `/blog?page=${pageNumber}`;
+  const getPageHref = (pageNumber: number) => blogListingPath(pageNumber);
+
+  useEffect(() => {
+    const listingUrl = new URL(blogListingPath(safeCurrentPage), siteUrl).toString();
+    document.title = blogListingTitle(safeCurrentPage);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", listingUrl);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", listingUrl);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", blogListingTitle(safeCurrentPage));
+  }, [safeCurrentPage]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);

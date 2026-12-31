@@ -346,7 +346,7 @@ const assaultConsequenceAreas = [
     body: (
       <>
         A conviction can appear on a police check, and many employers ask for one. Victoria&apos;s{" "}
-        <a href="https://www.justice.vic.gov.au/spentconvictions" rel="noopener noreferrer">
+        <a href="https://www.justice.vic.gov.au/spent-convictions" rel="noopener noreferrer">
           spent convictions scheme
         </a>{" "}
         can clear some convictions later. For adults, it&apos;s generally a 10-year wait without reoffending, or 5 years if you

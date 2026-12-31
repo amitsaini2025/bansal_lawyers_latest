@@ -441,7 +441,7 @@ export default function BailInVictoriaBailApplicationGuidePage() {
                 <p style={{ marginBottom: "1rem" }}>
                   The{" "}
                   <a
-                    href="https://www.magistratescourt.vic.gov.au/"
+                    href="https://www.mcv.vic.gov.au/"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

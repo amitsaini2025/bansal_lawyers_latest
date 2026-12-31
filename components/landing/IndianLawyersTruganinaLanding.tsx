@@ -212,7 +212,7 @@ export function IndianLawyersTruganinaLanding({
               <p>
                 The{" "}
                 <a
-                  href="https://www.fcfcoa.gov.au/fl/divorce/apply-for-divorce"
+                  href="https://www.fcfcoa.gov.au/fl/divorce/apply"
                   rel="noopener noreferrer"
                   target="_blank"
                 >
@@ -227,7 +227,7 @@ export function IndianLawyersTruganinaLanding({
                 translator&apos;s sworn statement. Married under two years? You&apos;ll usually need a counselling
                 certificate too. Check{" "}
                 <a
-                  href="https://www.fcfcoa.gov.au/fl/divorce/who-can-apply"
+                  href="https://www.fcfcoa.gov.au/fl/divorce/divorce-overview"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

@@ -159,7 +159,7 @@ export function ArtVisaRefusalArtDocArticleBody() {
                 whether you&apos;re in immigration detention, and the ART can&apos;t extend it for migration reviews. You
                 also have to pay the fee within the deadline, not after it. If you&apos;re not sure which date applies,{" "}
                 <Link
-                  href="https://www.art.gov.au/applying-review/migration-and-refugee"
+                  href="https://www.art.gov.au/applying-review/immigration-and-citizenship"
                   style={linkStyle}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -255,7 +255,7 @@ export function ArtVisaRefusalArtDocArticleBody() {
                 The ART charges an application fee for most migration reviews, and you need to pay it before your
                 deadline. Here&apos;s how it works for most visa refusals, based on the{" "}
                 <Link
-                  href="https://www.art.gov.au/applying-review/fees"
+                  href="https://www.art.gov.au/help-and-resources/fees"
                   style={linkStyle}
                   rel="noopener noreferrer"
                   target="_blank"

@@ -4,7 +4,12 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { cache } from "react";
 import { BlogListClient } from "@/components/blog/BlogListClient";
-import { blogTotalPages, resolveBlogPageParam } from "@/lib/blog/pagination";
+import {
+  blogListingPath,
+  blogListingTitle,
+  blogTotalPages,
+  resolveBlogPageParam,
+} from "@/lib/blog/pagination";
 import { listBlogIndexArticles } from "@/lib/blog/store";
 import { StructuredData } from "@/components/seo";
 import { Container, CtaSection, Section, SectionHeader } from "@/components/ui";
@@ -12,10 +17,8 @@ import { createMetadata } from "@/lib/metadata";
 import { createBreadcrumbSchema, createCollectionPageSchema, createLegalServiceSchema } from "@/lib/schema";
 
 const blogMetadata = {
-  title: "Legal Insights & Updates | Bansal Lawyers Melbourne",
   description:
     "Stay informed with our expert articles on legal trends, industry news, and professional insights. Our Melbourne lawyers publish practical guidance on family law, migration and visa matters, criminal defence, commercial disputes, and property law.",
-  path: "/blog",
   keywords: [
     "Legal Insights Melbourne",
     "Australian Legal Updates",
@@ -28,6 +31,14 @@ const blogMetadata = {
     "Bansal Lawyers Blog",
   ],
 };
+
+function blogListingMetadata(page: number) {
+  return {
+    ...blogMetadata,
+    title: blogListingTitle(page),
+    path: blogListingPath(page),
+  };
+}
 
 const getBlogIndexArticles = cache(listBlogIndexArticles);
 
@@ -44,8 +55,8 @@ async function resolveBlogListing(searchParams: BlogPageProps["searchParams"]) {
 }
 
 export async function generateMetadata({ searchParams }: BlogPageProps): Promise<Metadata> {
-  await resolveBlogListing(searchParams);
-  return createMetadata(blogMetadata);
+  const { page } = await resolveBlogListing(searchParams);
+  return createMetadata(blogListingMetadata(page));
 }
 
 export const dynamic = "force-dynamic";
@@ -59,10 +70,10 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       <StructuredData data={createLegalServiceSchema()} />
       <StructuredData
         data={createCollectionPageSchema({
-          title: "Legal Insights & Updates | Bansal Lawyers Melbourne",
+          title: blogListingTitle(page),
           description:
             "Expert articles from Bansal Lawyers on family law, migration, criminal defence, commercial disputes, and property law.",
-          path: "/blog",
+          path: blogListingPath(page),
         })}
       />
       <StructuredData data={createBreadcrumbSchema(breadcrumbs)} />
