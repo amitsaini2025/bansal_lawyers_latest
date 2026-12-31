@@ -23,7 +23,7 @@ export default async function LoginPage({
         <p className="admin-lead">
           {pending
             ? "Enter the six-digit code sent to your email. It expires in 10 minutes."
-            : "Enter your staff email. A six-digit code will be sent to that address."}
+            : "Enter your staff email. If it can sign in, a six-digit code will be sent."}
         </p>
         <Flash notice={notice} error={error} />
         {pending ? (

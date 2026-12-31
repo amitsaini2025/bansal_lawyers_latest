@@ -2,10 +2,12 @@
 
 import { redirect } from "next/navigation";
 import { homeForRole, writerMayManage } from "@/lib/admin/access";
-import { beginLoginCode, clearLoginCode, currentLoginCode, endAdminSession, findActiveStaff, findStaffForLogin, requireAdmin, requireFullAdmin, startAdminSession, storeStaffLoginCode } from "@/lib/admin/auth";
+import { beginLoginCode, clearLoginCode, clearStaffLoginCode, currentLoginCode, endAdminSession, findActiveStaff, findStaffForLogin, requireAdmin, requireFullAdmin, startAdminSession } from "@/lib/admin/auth";
 import {
   ADMIN_OTP_MAX_ATTEMPTS,
   ADMIN_OTP_SECONDS,
+  LOGIN_CODE_NOTICE,
+  createDummyLoginChallenge,
   createLoginCode,
   hashLoginCode,
   loginCodeMatches,
@@ -78,55 +80,64 @@ async function loginEmail(formData: FormData): Promise<string> {
   return challenge?.email ?? "";
 }
 
+const LOGIN_SEND_MIN_MS = 700;
+
+function pause(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function finishLoginCodeRequest(started: number): Promise<never> {
+  const left = LOGIN_SEND_MIN_MS - (Date.now() - started);
+  if (left > 0) await pause(left);
+  done("/admin/login", LOGIN_CODE_NOTICE);
+}
+
 export async function sendLoginCodeAction(formData: FormData) {
+  const started = Date.now();
   const email = await loginEmail(formData);
   if (!email) bounce("/admin/login", "Enter the staff email address.");
 
   const blocked = loginCodeSendBlocked(email);
   if (blocked === "wait") bounce("/admin/login", "A code was just sent. Wait a minute before requesting another.");
   if (blocked === "limited") bounce("/admin/login", "Too many codes have been sent. Wait a few minutes and try again.");
+  noteLoginCodeSent(email);
 
   try {
     const staff = await findStaffForLogin(email);
-    if (!staff) bounce("/admin/login", "That email cannot sign in, or the staff account is not active.");
+    if (!staff) {
+      await beginLoginCode(createDummyLoginChallenge(email));
+    } else {
+      const code = createLoginCode();
+      const exp = Math.floor(Date.now() / 1000) + ADMIN_OTP_SECONDS;
+      await beginLoginCode({ id: staff.id, codeHash: hashLoginCode(staff.id, code), exp, attempts: 0, email: staff.email.toLowerCase() });
 
-    const code = createLoginCode();
-    const exp = Math.floor(Date.now() / 1000) + ADMIN_OTP_SECONDS;
-    await beginLoginCode({ id: staff.id, codeHash: hashLoginCode(staff.id, code), exp, attempts: 0, email: staff.email.toLowerCase() });
-
-    const config = getMailConfig();
-    const mailer = getMailTransporter();
-    if (!config || !mailer) {
-      await clearLoginCode();
-      bounce("/admin/login", "Email is not configured, so the sign-in code could not be sent.");
+      const config = getMailConfig();
+      const mailer = getMailTransporter();
+      if (!config || !mailer) {
+        console.error("[Admin] Email is not configured, so the sign-in code could not be sent.");
+        await beginLoginCode(createDummyLoginChallenge(email));
+      } else {
+        try {
+          await mailer.sendMail({
+            from: config.fromEmail,
+            to: staff.email,
+            subject: "Your Bansal Lawyers admin sign-in code",
+            text: `Your Bansal Lawyers sign-in code is ${code}. It expires in 10 minutes. If you did not request this code, you can ignore this email.`,
+            html: `<p>Your Bansal Lawyers sign-in code is</p><p style="font-size:28px;font-family:Consolas,monospace;letter-spacing:0">${code}</p><p>It expires in 10 minutes. If you did not request this code, you can ignore this email.</p>`,
+          });
+          await clearStaffLoginCode(staff.id);
+        } catch (error) {
+          console.error("[Admin] Sign-in code email failed", error);
+          await beginLoginCode(createDummyLoginChallenge(email));
+        }
+      }
     }
-
-    try {
-      await mailer.sendMail({
-        from: config.fromEmail,
-        to: staff.email,
-        subject: "Your Bansal Lawyers admin sign-in code",
-        text: `Your Bansal Lawyers sign-in code is ${code}. It expires in 10 minutes. If you did not request this code, you can ignore this email.`,
-        html: `<p>Your Bansal Lawyers sign-in code is</p><p style="font-size:28px;font-family:Consolas,monospace;letter-spacing:0">${code}</p><p>It expires in 10 minutes. If you did not request this code, you can ignore this email.</p>`,
-      });
-    } catch (error) {
-      console.error("[Admin] Sign-in code email failed", error);
-      await clearLoginCode();
-      bounce("/admin/login", "The sign-in code could not be sent. Try again in a moment.");
-    }
-    await storeStaffLoginCode(staff.id, code);
-    noteLoginCodeSent(email);
   } catch (error) {
     if (isNextRedirect(error)) throw error;
-    await clearLoginCode();
-    if (error instanceof AdminDatabaseError) bounce("/admin/login", error.message);
-    if (databaseUnreachable(error)) {
-      bounce("/admin/login", "The staff database could not be reached, so the sign-in code was not sent.");
-    }
     console.error("[Admin]", error);
-    bounce("/admin/login", "The sign-in code could not be sent. Try again in a moment.");
+    await beginLoginCode(createDummyLoginChallenge(email));
   }
-  done("/admin/login", "A sign-in code was sent to your email.");
+  await finishLoginCodeRequest(started);
 }
 
 export async function verifyLoginCodeAction(formData: FormData) {
@@ -134,7 +145,7 @@ export async function verifyLoginCodeAction(formData: FormData) {
   const challenge = await currentLoginCode();
   if (!challenge) bounce("/admin/login", "Request a new sign-in code.");
 
-  if (!loginCodeMatches(challenge.id, submitted, challenge.codeHash)) {
+  if (challenge.dummy || !loginCodeMatches(challenge.id, submitted, challenge.codeHash)) {
     const attempts = challenge.attempts + 1;
     if (attempts >= ADMIN_OTP_MAX_ATTEMPTS) {
       await clearLoginCode();
@@ -150,6 +161,7 @@ export async function verifyLoginCodeAction(formData: FormData) {
       await clearLoginCode();
       bounce("/admin/login", "Sign-in is unavailable because that staff account is not active.");
     }
+    await clearStaffLoginCode(staff.id);
     await startAdminSession(staff.id);
     redirect(homeForRole(staff.role));
   } catch (error) {

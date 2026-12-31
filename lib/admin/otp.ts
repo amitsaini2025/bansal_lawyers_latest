@@ -2,10 +2,9 @@ import { createHash, createHmac, randomInt, timingSafeEqual } from "crypto";
 import { adminSessionSecret } from "@/lib/admin/session";
 
 export const ADMIN_OTP_COOKIE = "bl_admin_otp";
-export const ADMIN_OTP_EMAIL = "admin@bansallawyers.com.au";
-export const CONTENT_WRITER_EMAIL = "bansallawyersvrushali@gmail.com";
 export const ADMIN_OTP_SECONDS = 10 * 60;
 export const ADMIN_OTP_MAX_ATTEMPTS = 5;
+export const LOGIN_CODE_NOTICE = "If that email can sign in, a code has been sent.";
 
 const sends = new Map<string, { count: number; windowStart: number; lastAt: number }>();
 
@@ -15,6 +14,7 @@ export interface OtpChallenge {
   exp: number;
   attempts: number;
   email?: string;
+  dummy?: boolean;
 }
 
 export function createLoginCode(): string {
@@ -66,13 +66,30 @@ export function readOtpChallenge(token: string | undefined, now = Date.now(), se
     const attempts = Number(parsed.attempts);
     const codeHash = String(parsed.codeHash ?? "");
     const email = typeof parsed.email === "string" ? parsed.email.trim().toLowerCase() : "";
+    const dummy = parsed.dummy === true;
     if (!Number.isInteger(id) || id <= 0 || !Number.isFinite(exp) || exp * 1000 <= now) return null;
     if (!Number.isInteger(attempts) || attempts < 0 || attempts > ADMIN_OTP_MAX_ATTEMPTS) return null;
     if (!codeHash) return null;
-    return email.includes("@") ? { id, codeHash, exp, attempts, email } : { id, codeHash, exp, attempts };
+    const challenge: OtpChallenge = { id, codeHash, exp, attempts };
+    if (email.includes("@")) challenge.email = email;
+    if (dummy) challenge.dummy = true;
+    return challenge;
   } catch {
     return null;
   }
+}
+
+export function createDummyLoginChallenge(email: string, now = Date.now(), secret = adminSessionSecret()): OtpChallenge {
+  const id = 1;
+  const discarded = createLoginCode();
+  return {
+    id,
+    codeHash: hashLoginCode(id, discarded, secret),
+    exp: Math.floor(now / 1000) + ADMIN_OTP_SECONDS,
+    attempts: 0,
+    email: email.trim().toLowerCase(),
+    dummy: true,
+  };
 }
 
 export function loginCodeSendBlocked(key: string, now = Date.now()): "ok" | "wait" | "limited" {

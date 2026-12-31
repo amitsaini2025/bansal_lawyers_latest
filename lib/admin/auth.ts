@@ -113,17 +113,14 @@ export async function findStaffForLogin(email: string): Promise<StaffUser | null
   return createWriter(normalized);
 }
 
-/** Ensures nullable `login_code` exists, then stores the emailed OTP for debugging. Never throws into login. */
-export async function storeStaffLoginCode(staffId: number, code: string) {
+/** Clears a leftover plaintext login code if that column is already present. Never throws into login. */
+export async function clearStaffLoginCode(staffId: number) {
   try {
     const columns = await columnsOf("admins");
-    if (!columns.has("login_code")) {
-      await adminExecute("ALTER TABLE admins ADD COLUMN login_code VARCHAR(6) NULL DEFAULT NULL");
-      columns.add("login_code");
-    }
-    await adminExecute("UPDATE admins SET login_code = ? WHERE id = ?", [code, staffId]);
+    if (!columns.has("login_code")) return;
+    await adminExecute("UPDATE admins SET login_code = NULL WHERE id = ?", [staffId]);
   } catch (error) {
-    console.error("[Admin] Could not store login code on admins", error);
+    console.error("[Admin] Could not clear stored login code", error);
   }
 }
 
