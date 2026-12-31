@@ -1133,12 +1133,9 @@ h3 {
 
 .hero-typing-dynamic-line {
   display: inline-grid;
-  align-items: center;
+  align-items: start;
   min-height: 1.35em;
-  height: 1.35em;
   color: #fbbf24;
-  border-bottom: 3px solid rgba(251, 191, 36, 0.45);
-  padding-bottom: 2px;
   line-height: 1.15;
   white-space: nowrap;
 }
@@ -1158,6 +1155,10 @@ h3 {
 .hero-typing-live {
   display: inline-flex;
   align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  border-bottom: 3px solid rgba(251, 191, 36, 0.45);
+  padding-bottom: 2px;
 }
 
 .hero-typing-word {
@@ -5701,10 +5702,8 @@ a.matter-item:hover .matter-item__arrow {
   }
 
   .hero-typing-dynamic-line {
-    white-space: normal;
-    word-break: break-word;
-    min-height: 2.5em;
-    height: 2.5em;
+    white-space: nowrap;
+    min-height: 1.35em;
   }
 
   .hero__tagline {
@@ -5925,11 +5924,9 @@ a.matter-item:hover .matter-item__arrow {
   }
 
   .hero-typing-dynamic-line {
-    white-space: normal;
-    word-break: break-word;
+    white-space: nowrap;
     font-size: 0.95em;
-    min-height: 2.5em;
-    height: 2.5em;
+    min-height: 1.35em;
   }
 }
 
@@ -7227,9 +7224,10 @@ html { scroll-padding-top: 8.5rem; }
 .site-main--refined .hero__actions .button { box-shadow: none; }
 .site-main--refined .hero-typing-dynamic-line {
   color: #e8c16b;
-  border-bottom-color: rgb(232 193 107 / 35%);
   min-height: 1.35em;
-  height: 1.35em;
+}
+.site-main--refined .hero-typing-live {
+  border-bottom-color: rgb(232 193 107 / 35%);
 }
 .site-main--refined .hero-typing-word { color: #e8c16b; text-shadow: none; }
 .site-main--refined .hero-typing-cursor { color: #e8c16b; }
@@ -7554,6 +7552,10 @@ html { scroll-padding-top: 8.5rem; }
   .site-main--refined .section-header { margin-bottom: 1.75rem; }
   .site-main--refined .hero__grid { padding-block: 3.25rem; gap: 2.25rem; }
   .site-main--refined .hero h1 { font-size: clamp(2.25rem, 11vw, 3rem); }
+  .site-main--refined .hero-typing-dynamic-line {
+    white-space: nowrap;
+    min-height: 1.35em;
+  }
   .site-main--refined .hero__actions { gap: .75rem; }
   .site-main--refined .hero__actions .button { width: 100%; }
   .site-main--refined .trust-bar li { min-height: 3.75rem; }
