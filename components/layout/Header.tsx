@@ -15,7 +15,7 @@ function normalizePath(pathname: string) {
 /** Article, case-study, and profile pages mark their banner or portrait as the high-priority image. */
 function pageHasPrimaryContentImage(pathname: string) {
   const path = normalizePath(pathname);
-  if (path.startsWith("/blog/")) return true;
+  if (path === "/blog" || path.startsWith("/blog/")) return true;
   if (path.startsWith("/success-stories/")) return true;
   return path === "/about/ajay-bansal" || path === "/about/michael-saleh";
 }

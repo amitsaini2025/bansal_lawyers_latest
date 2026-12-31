@@ -1132,14 +1132,32 @@ h3 {
 }
 
 .hero-typing-dynamic-line {
-  display: inline-flex;
+  display: inline-grid;
   align-items: center;
-  min-height: 1.3em;
+  min-height: 1.35em;
+  height: 1.35em;
   color: #fbbf24;
   border-bottom: 3px solid rgba(251, 191, 36, 0.45);
   padding-bottom: 2px;
   line-height: 1.15;
   white-space: nowrap;
+}
+
+.hero-typing-sizer,
+.hero-typing-live {
+  grid-area: 1 / 1;
+}
+
+.hero-typing-sizer {
+  visibility: hidden;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hero-typing-live {
+  display: inline-flex;
+  align-items: center;
 }
 
 .hero-typing-word {
@@ -5682,6 +5700,13 @@ a.matter-item:hover .matter-item__arrow {
     overflow-wrap: anywhere;
   }
 
+  .hero-typing-dynamic-line {
+    white-space: normal;
+    word-break: break-word;
+    min-height: 2.5em;
+    height: 2.5em;
+  }
+
   .hero__tagline {
     font-size: clamp(1.12rem, 4.8vw, 1.45rem);
     margin-bottom: 1.1rem;
@@ -5903,6 +5928,8 @@ a.matter-item:hover .matter-item__arrow {
     white-space: normal;
     word-break: break-word;
     font-size: 0.95em;
+    min-height: 2.5em;
+    height: 2.5em;
   }
 }
 
@@ -6536,15 +6563,35 @@ a.matter-item:hover .matter-item__arrow {
    ========================================================================== */
 .blog-hero-section {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: #0a192f;
-  background-image: linear-gradient(rgba(10, 25, 47, 0.88), rgba(10, 25, 47, 0.94)), url('/images/cases/court-case-review.webp');
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
   color: #ffffff;
   text-align: center;
   padding: clamp(4.5rem, 8vw, 6.5rem) 1.5rem clamp(4rem, 7vw, 5.5rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.blog-hero-section__image {
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.blog-hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(10, 25, 47, 0.88), rgba(10, 25, 47, 0.94));
+  pointer-events: none;
+}
+
+.blog-hero-section__content {
+  position: relative;
+  z-index: 2;
+  max-width: 52rem;
+  margin: 0 auto;
 }
 
 .blog-hero-section h1 {
@@ -7182,6 +7229,7 @@ html { scroll-padding-top: 8.5rem; }
   color: #e8c16b;
   border-bottom-color: rgb(232 193 107 / 35%);
   min-height: 1.35em;
+  height: 1.35em;
 }
 .site-main--refined .hero-typing-word { color: #e8c16b; text-shadow: none; }
 .site-main--refined .hero-typing-cursor { color: #e8c16b; }
@@ -9408,11 +9456,16 @@ html { scroll-padding-top: 8.5rem; }
   text-decoration: none;
 }
 
-.client-video-stories__thumb-img {
+.client-video-stories__thumb-img,
+.client-video-stories__thumb-placeholder {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+.client-video-stories__thumb-placeholder {
+  background: var(--navy-950);
 }
 
 .client-video-stories__play {

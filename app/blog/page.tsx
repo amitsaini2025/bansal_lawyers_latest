@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { BlogListClient } from "@/components/blog/BlogListClient";
 import { listBlogIndexArticles } from "@/lib/blog/store";
@@ -46,7 +47,15 @@ export default async function BlogPage() {
 
       {/* Hero Section matching exact design */}
       <section className="blog-hero-section">
-        <div style={{ maxWidth: "52rem", margin: "0 auto" }}>
+        <Image
+          src="/images/cases/court-case-review.webp"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          className="blog-hero-section__image"
+        />
+        <div className="blog-hero-section__content">
           <h1>Legal Insights &amp; Updates</h1>
           <p>
             Stay informed with our expert articles on legal trends, industry news, and

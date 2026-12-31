@@ -2,11 +2,11 @@ import Script from "next/script";
 
 const GTM_ID = "GTM-KGBFD265";
 
-/** Google Tag Manager only. GA4 (G-Y5R6G1TRVV) is configured inside this container. */
+/** Google Tag Manager only. GA4 (G-Y5R6G1TRVV) and Ads are configured inside this container. */
 export function GoogleTagManager() {
   return (
     <>
-      <Script id="google-tag-manager" strategy="afterInteractive">
+      <Script id="google-tag-manager" strategy="lazyOnload">
         {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

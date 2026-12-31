@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   bansalLawyersYouTubeChannelUrl,
   youtubeVideoThumbnailUrl,
@@ -14,7 +14,56 @@ type ClientYoutubeStoryEmbedProps = {
 
 export function ClientYoutubeStoryEmbed({ videoId, title }: ClientYoutubeStoryEmbedProps) {
   const [playing, setPlaying] = useState(false);
+  const [thumbSrc, setThumbSrc] = useState<string | null>(null);
+  const thumbRef = useRef<HTMLElement | null>(null);
   const watchHref = videoId ? youtubeVideoWatchUrl(videoId) : bansalLawyersYouTubeChannelUrl;
+  const resolvedThumbSrc = videoId ? youtubeVideoThumbnailUrl(videoId) : "/images/collins-street-office.webp";
+
+  useEffect(() => {
+    const node = thumbRef.current;
+    if (!node) return;
+
+    let cancelled = false;
+    const loadThumb = () => {
+      if (!cancelled) setThumbSrc(resolvedThumbSrc);
+    };
+
+    const observe = () => {
+      if (!("IntersectionObserver" in window)) {
+        loadThumb();
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            loadThumb();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "200px 0px" },
+      );
+      observer.observe(node);
+      return () => observer.disconnect();
+    };
+
+    let stopObserving: (() => void) | undefined;
+    const startLazyLoad = () => {
+      stopObserving = observe();
+    };
+
+    if (document.readyState === "complete") {
+      startLazyLoad();
+    } else {
+      window.addEventListener("load", startLazyLoad, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", startLazyLoad);
+      stopObserving?.();
+    };
+  }, [resolvedThumbSrc]);
 
   if (videoId && playing) {
     return (
@@ -29,12 +78,23 @@ export function ClientYoutubeStoryEmbed({ videoId, title }: ClientYoutubeStoryEm
     );
   }
 
-  const thumbSrc = videoId ? youtubeVideoThumbnailUrl(videoId) : "/images/collins-street-office.webp";
-
   const inner = (
     <>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="client-video-stories__thumb-img" src={thumbSrc} alt="" loading="lazy" />
+      {thumbSrc ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          className="client-video-stories__thumb-img"
+          src={thumbSrc}
+          alt=""
+          width={480}
+          height={360}
+          loading="lazy"
+          decoding="async"
+          fetchPriority="low"
+        />
+      ) : (
+        <span className="client-video-stories__thumb-placeholder" aria-hidden="true" />
+      )}
       <span className="client-video-stories__play" aria-hidden="true">
         <svg viewBox="0 0 68 48" width="68" height="48">
           <path
@@ -51,6 +111,9 @@ export function ClientYoutubeStoryEmbed({ videoId, title }: ClientYoutubeStoryEm
   if (videoId) {
     return (
       <button
+        ref={(node) => {
+          thumbRef.current = node;
+        }}
         type="button"
         className="client-video-stories__thumb"
         onClick={() => setPlaying(true)}
@@ -63,6 +126,9 @@ export function ClientYoutubeStoryEmbed({ videoId, title }: ClientYoutubeStoryEm
 
   return (
     <a
+      ref={(node) => {
+        thumbRef.current = node;
+      }}
       className="client-video-stories__thumb client-video-stories__thumb--link"
       href={watchHref}
       target="_blank"
