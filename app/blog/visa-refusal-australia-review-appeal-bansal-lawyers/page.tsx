@@ -137,7 +137,6 @@ export default function VisaRefusalReviewAppealPage() {
           path: "/blog/visa-refusal-australia-review-appeal-bansal-lawyers",
           datePublished: "2025-01-01",
           dateModified: "2025-01-01",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

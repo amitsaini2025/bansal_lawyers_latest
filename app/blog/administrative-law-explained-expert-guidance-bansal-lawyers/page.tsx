@@ -92,7 +92,6 @@ export default function AdministrativeLawGuidePage() {
           path: "/blog/administrative-law-explained-expert-guidance-bansal-lawyers",
           datePublished: "2025-01-23",
           dateModified: "2025-01-23",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

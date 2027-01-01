@@ -92,7 +92,6 @@ export default function CoParentingAfterDivorcePage() {
           path: "/blog/guide-to-successful-co-parenting-after-divorce",
           datePublished: "2025-01-21",
           dateModified: "2025-01-21",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

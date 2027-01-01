@@ -133,14 +133,10 @@ const civilFaqs = [
     answer: (
       <>
         It depends on the work involved, the forum and how far the dispute goes.{" "}
-        <a
-          href="https://www.lsc.vic.gov.au/for-consumers/costs-and-billing/about-legal-costs"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
+        <>
           In Victoria, a lawyer generally has to give you written costs disclosure when likely costs are more
           than $750, not counting GST and disbursements
-        </a>
+        </>
         , and fees must be fair and reasonable. We&apos;ll give you a written estimate before we start and
         tell you if it changes. Our debt recovery lawyers and litigation team work the same way.
       </>

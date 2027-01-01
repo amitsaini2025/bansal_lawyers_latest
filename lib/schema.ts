@@ -330,6 +330,11 @@ export function createIndianLawyersGeelongPageGraphSchema(faqs: FaqItem[]) {
         about: { "@id": serviceId },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": faqId },
+        author: {
+          "@type": "Person",
+          name: "Ajay Bansal",
+          url: `${siteUrl}/about/ajay-bansal`,
+        },
       },
       {
         "@type": "Service",
@@ -574,6 +579,11 @@ export function createIndianLawyersBallaratPageGraphSchema(faqs: FaqItem[]) {
         about: { "@id": serviceId },
         breadcrumb: { "@id": breadcrumbId },
         mainEntity: { "@id": faqId },
+        author: {
+          "@type": "Person",
+          name: "Ajay Bansal",
+          url: `${siteUrl}/about/ajay-bansal`,
+        },
       },
       {
         "@type": "BreadcrumbList",

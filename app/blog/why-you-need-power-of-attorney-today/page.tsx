@@ -95,7 +95,6 @@ export default function WhyYouNeedPowerOfAttorneyTodayPage() {
           path: "/blog/why-you-need-power-of-attorney-today",
           datePublished: "2025-01-13",
           dateModified: "2025-01-13",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

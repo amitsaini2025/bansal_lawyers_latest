@@ -117,7 +117,6 @@ export default function NationalInnovationVisaPage() {
           path: "/blog/breaking-australia-national-innovation-visa-set-to-revolutionize-immigration-in-2024",
           datePublished: "2024-12-27",
           dateModified: "2024-12-27",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

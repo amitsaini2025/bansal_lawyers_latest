@@ -345,11 +345,8 @@ const assaultConsequenceAreas = [
     title: "Criminal Record and Employment Considerations",
     body: (
       <>
-        A conviction can appear on a police check, and many employers ask for one. Victoria&apos;s{" "}
-        <a href="https://www.justice.vic.gov.au/spentconvictions" rel="noopener noreferrer">
-          spent convictions scheme
-        </a>{" "}
-        can clear some convictions later. For adults, it&apos;s generally a 10-year wait without reoffending, or 5 years if you
+        A conviction can appear on a police check, and many employers ask for one. Victoria&apos;s spent convictions
+        scheme can clear some convictions later. For adults, it&apos;s generally a 10-year wait without reoffending, or 5 years if you
         were under 21 when sentenced. Most sentences of 30 months or less can be spent automatically, but serious violence
         offences are treated differently and reoffending restarts the clock. Some checks, including some licensing and
         immigration ones, can still see spent convictions.

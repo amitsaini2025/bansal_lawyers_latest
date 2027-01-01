@@ -261,7 +261,7 @@ export default function IndianLawyersSheppartonPage() {
                 , from working out your separation date to the court paperwork. If you&apos;d rather apply yourself, you
                 can use the{" "}
                 <a
-                  href="https://online.fcfcoa.gov.au/"
+                  href="https://www.fcfcoa.gov.au/fl/divorce/apply"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

@@ -92,7 +92,6 @@ export default function StrongBrandLegalConsiderationsPage() {
           path: "/blog/how-to-build-strong-brand-legal-considerations-for-your-business-identity-in-australia",
           datePublished: "2025-01-27",
           dateModified: "2025-01-27",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

@@ -320,7 +320,7 @@ export async function saveIngestedBlog(draft: IngestDraft): Promise<SavedBlogDra
   put("category", draft.category);
   put("meta_title", draft.title.slice(0, 250));
   put("meta_description", draft.shortDescription.slice(0, 500));
-  put("author", "Bansal Lawyers");
+  put("author", "Ajay Bansal");
   put("image", DEFAULT_BLOG_IMAGE);
   put("featured_image", DEFAULT_BLOG_IMAGE);
   put("image_src", DEFAULT_BLOG_IMAGE);

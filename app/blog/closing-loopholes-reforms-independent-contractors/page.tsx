@@ -92,7 +92,6 @@ export default function ClosingLoopholesReformsPage() {
           path: "/blog/closing-loopholes-reforms-independent-contractors",
           datePublished: "2025-03-06",
           dateModified: "2025-03-06",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

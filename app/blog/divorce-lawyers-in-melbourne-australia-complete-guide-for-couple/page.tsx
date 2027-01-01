@@ -89,7 +89,6 @@ export default function DivorceGuideArticlePage() {
           path: "/blog/divorce-lawyers-in-melbourne-australia-complete-guide-for-couple",
           datePublished: "2026-01-31",
           dateModified: "2026-01-31",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

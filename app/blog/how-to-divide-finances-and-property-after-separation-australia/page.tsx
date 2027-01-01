@@ -98,7 +98,6 @@ export default function DividingFinancesPropertyGuidePage() {
           path: "/blog/how-to-divide-finances-and-property-after-separation-australia",
           datePublished: "2025-01-16",
           dateModified: "2025-01-16",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

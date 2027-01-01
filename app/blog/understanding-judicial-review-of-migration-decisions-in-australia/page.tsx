@@ -91,7 +91,6 @@ export default function JudicialReviewMigrationDecisionsPage() {
           path: "/blog/understanding-judicial-review-of-migration-decisions-in-australia",
           datePublished: "2024-12-19",
           dateModified: "2024-12-19",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

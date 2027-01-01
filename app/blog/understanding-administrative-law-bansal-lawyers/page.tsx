@@ -95,7 +95,6 @@ export default function UnderstandingAdminLawInsightsPage() {
           path: "/blog/understanding-administrative-law-bansal-lawyers",
           datePublished: "2025-01-14",
           dateModified: "2025-01-14",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

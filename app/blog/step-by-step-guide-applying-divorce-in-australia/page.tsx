@@ -96,7 +96,6 @@ export default function StepByStepDivorceGuidePage() {
           path: "/blog/step-by-step-guide-applying-divorce-in-australia",
           datePublished: "2025-01-15",
           dateModified: "2025-01-15",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

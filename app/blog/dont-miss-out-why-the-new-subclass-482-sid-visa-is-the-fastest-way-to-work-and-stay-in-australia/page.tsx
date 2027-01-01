@@ -131,7 +131,6 @@ export default function Subclass482SidVisaPage() {
           path: "/blog/dont-miss-out-why-the-new-subclass-482-sid-visa-is-the-fastest-way-to-work-and-stay-in-australia",
           datePublished: "2024-12-11",
           dateModified: "2026-10-16",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

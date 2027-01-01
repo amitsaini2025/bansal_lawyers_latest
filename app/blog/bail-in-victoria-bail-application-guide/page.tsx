@@ -438,15 +438,7 @@ export default function BailInVictoriaBailApplicationGuidePage() {
                   the road.
                 </p>
                 <p style={{ marginBottom: "1rem" }}>
-                  The{" "}
-                  <a
-                    href="https://www.magistratescourt.vic.gov.au/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Magistrates&apos; Court
-                  </a>{" "}
-                  has a form for a further bail application. The Supreme Court hears applications and appeals under
+                  The Magistrates&apos; Court has a form for a further bail application. The Supreme Court hears applications and appeals under
                   practice note SC CR 2.
                 </p>
                 <p style={{ margin: 0 }}>

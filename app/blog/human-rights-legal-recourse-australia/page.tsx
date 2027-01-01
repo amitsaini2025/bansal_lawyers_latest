@@ -95,7 +95,6 @@ export default function HumanRightsLegalRecourseGuidePage() {
           path: "/blog/human-rights-legal-recourse-australia",
           datePublished: "2025-01-03",
           dateModified: "2025-01-03",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

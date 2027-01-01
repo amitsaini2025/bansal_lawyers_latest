@@ -98,7 +98,6 @@ export default function DeFactoVsMarriageGuidePage() {
           path: "/blog/understanding-de-facto-relationship-vs-marriage-australia",
           datePublished: "2025-01-08",
           dateModified: "2025-01-08",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

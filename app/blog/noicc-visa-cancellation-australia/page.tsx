@@ -98,7 +98,6 @@ export default function NoiccVisaCancellationGuidePage() {
           path: "/blog/noicc-visa-cancellation-australia",
           datePublished: "2025-01-11",
           dateModified: "2025-01-11",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

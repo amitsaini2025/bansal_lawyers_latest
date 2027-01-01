@@ -121,7 +121,6 @@ export default function NavigatingCorporateLitigationPage() {
           path: "/blog/navigating-corporate-litigation",
           datePublished: "2024-12-05",
           dateModified: "2024-12-05",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

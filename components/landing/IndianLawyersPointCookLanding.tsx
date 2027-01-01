@@ -251,7 +251,7 @@ export function IndianLawyersPointCookLanding() {
                 spouse living in India doesn&apos;t stop you from applying, but getting the court papers to them can take extra
                 steps. The court&apos;s own steps for applying are set out on its{" "}
                 <a
-                  href="https://www.fcfcoa.gov.au/fl/divorce/apply-for-divorce"
+                  href="https://www.fcfcoa.gov.au/fl/divorce/apply"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

@@ -92,7 +92,6 @@ export default function HidingAssetsDuringDivorcePage() {
           path: "/blog/hiding-assets-during-divorce-australia",
           datePublished: "2025-01-24",
           dateModified: "2025-01-24",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

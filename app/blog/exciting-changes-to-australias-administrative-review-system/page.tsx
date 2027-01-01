@@ -137,7 +137,6 @@ export default function ExcitingChangesAdminReviewSystemPage() {
           path: "/blog/exciting-changes-to-australias-administrative-review-system",
           datePublished: "2024-12-31",
           dateModified: "2024-12-31",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

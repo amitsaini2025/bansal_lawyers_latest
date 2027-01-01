@@ -90,7 +90,6 @@ export default function PowerOfAttorneyGuidePage() {
           path: "/blog/why-you-need-power-of-attorney-bansal-lawyers-australia",
           datePublished: "2025-01-22",
           dateModified: "2025-01-22",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

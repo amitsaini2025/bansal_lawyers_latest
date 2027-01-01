@@ -65,7 +65,6 @@ export default function ParentingOrdersVsParentingPlansPage() {
           path: "/blog/parenting-orders-vs-parenting-plans-australia",
           datePublished: "2026-11-12",
           dateModified: "2026-11-12",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

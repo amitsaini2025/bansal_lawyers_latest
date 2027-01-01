@@ -71,7 +71,7 @@ export default async function DatabaseBlogPage({
           path,
           datePublished: isoDate(post.publishedAt),
           dateModified: isoDate(post.modifiedAt),
-          authorName: "Bansal Lawyers",
+          authorName: "Ajay Bansal",
           image: post.imageFull,
         })}
       />

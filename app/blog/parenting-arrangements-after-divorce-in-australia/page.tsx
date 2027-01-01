@@ -92,7 +92,6 @@ export default function ParentingArrangementsAfterDivorcePage() {
           path: "/blog/parenting-arrangements-after-divorce-in-australia",
           datePublished: "2025-01-18",
           dateModified: "2025-01-18",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

@@ -92,7 +92,6 @@ export default function CivilDisputeResolutionActPage() {
           path: "/blog/what-is-the-civil-dispute-resolution-act-2011-australia",
           datePublished: "2025-03-28",
           dateModified: "2025-03-28",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

@@ -314,7 +314,11 @@ export default function HowToResolveACivilDisputeInVictoriaPage() {
                   <li>
                     <strong>Dispute Settlement Centre of Victoria (DSCV):</strong> a government mediation service, free for
                     eligible disputes. The{" "}
-                    <a href="https://www.disputeresolution.vic.gov.au/" rel="noopener noreferrer" target="_blank">
+                    <a
+                      href="https://www.vic.gov.au/dispute-settlement-centre-victoria"
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
                       DSCV website
                     </a>{" "}
                     explains who can use it and how to apply.

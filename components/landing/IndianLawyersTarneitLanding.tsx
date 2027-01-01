@@ -325,7 +325,7 @@ export function IndianLawyersTarneitLanding() {
               <p>
                 The court filing fee is $1,170, or $390 if you qualify for the reduced fee, from 1 July 2026. Check{" "}
                 <a
-                  href="https://www.fcfcoa.gov.au/fl/divorce/apply-for-divorce"
+                  href="https://www.fcfcoa.gov.au/fl/divorce/apply"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

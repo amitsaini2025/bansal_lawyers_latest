@@ -91,7 +91,6 @@ export default function FamilyLawCourtFeesGuidePage() {
           path: "/blog/understanding-family-law-court-fees-australia",
           datePublished: "2025-01-17",
           dateModified: "2025-01-17",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

@@ -98,7 +98,6 @@ export default function AffidavitsStatutoryDeclarationsGuidePage() {
           path: "/blog/understanding-affidavits-statutory-declarations-statements-of-evidence",
           datePublished: "2025-01-07",
           dateModified: "2025-01-07",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

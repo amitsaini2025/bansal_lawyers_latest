@@ -98,7 +98,6 @@ export default function HowToAppealArtGuidePage() {
           path: "/blog/how-to-appeal-visa-refusal-cancellation-art",
           datePublished: "2025-01-06",
           dateModified: "2025-01-06",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

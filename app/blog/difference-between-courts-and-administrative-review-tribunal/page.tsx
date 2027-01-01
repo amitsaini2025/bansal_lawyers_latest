@@ -97,7 +97,6 @@ export default function DifferenceCourtsAndArtPage() {
           path: "/blog/difference-between-courts-and-administrative-review-tribunal",
           datePublished: "2025-01-04",
           dateModified: "2025-01-04",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

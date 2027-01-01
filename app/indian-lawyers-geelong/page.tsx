@@ -208,7 +208,7 @@ export default function IndianLawyersGeelongPage() {
                 and a connection to Australia. You&apos;ll need your marriage certificate too, with an English translation
                 if needed. The court explains{" "}
                 <a
-                  href="https://www.fcfcoa.gov.au/fl/divorce/who-can-apply"
+                  href="https://www.fcfcoa.gov.au/fl/divorce/divorce-overview"
                   rel="noopener noreferrer"
                   target="_blank"
                 >

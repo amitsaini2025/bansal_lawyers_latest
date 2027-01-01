@@ -85,7 +85,6 @@ export default function StudentVisaMinisterialDirectionPage() {
           path: "/blog/important-changes-to-student-visa-processing-ministerial-direction",
           datePublished: "2024-12-22",
           dateModified: "2026-10-16",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />

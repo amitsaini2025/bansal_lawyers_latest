@@ -18,7 +18,7 @@ export function DynamicArticleMeta({
   category,
   initialWords,
   initialReadTime,
-  authorName = "Bansal Lawyers",
+  authorName = "Ajay Bansal",
   contentSelector = "[data-blog-content]",
   freezeCounts = false,
 }: DynamicArticleMetaProps) {

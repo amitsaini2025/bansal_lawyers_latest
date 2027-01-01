@@ -92,7 +92,6 @@ export default function BreakingRentalAgreementEarlyPage() {
           path: "/blog/breaking-rental-agreement-early-in-australia",
           datePublished: "2025-01-20",
           dateModified: "2025-01-20",
-          authorName: "Bansal Lawyers",
         })}
       />
       <StructuredData data={createLegalServiceSchema()} />
