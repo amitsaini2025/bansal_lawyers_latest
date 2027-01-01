@@ -97,7 +97,13 @@ export default async function DatabaseCasePage({
                 sizes="(max-width: 900px) 100vw, 672px"
               />
             </figure>
-            <div dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(item.body) }} />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: sanitizeBlogHtml(item.body, {
+                  successStorySlugs: stories.map((story) => story.slug),
+                }),
+              }}
+            />
             <p>
               This case update is general information about Australian law. It is not advice for your
               circumstances. <Link href="/contact">Contact Bansal Lawyers</Link> before you rely on it.

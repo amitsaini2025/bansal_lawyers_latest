@@ -102,7 +102,13 @@ export default async function DatabaseBlogPage({
                 />
               </figure>
             ) : null}
-            <div dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(post.body) }} />
+            <div
+              dangerouslySetInnerHTML={{
+                __html: sanitizeBlogHtml(post.body, {
+                  blogSlugs: posts.map((item) => item.slug),
+                }),
+              }}
+            />
             <p>
               This article is general information about Australian law. It is not advice for your
               circumstances. <Link href="/contact">Contact Bansal Lawyers</Link> before you rely on it.

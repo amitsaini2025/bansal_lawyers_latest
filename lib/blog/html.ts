@@ -25,6 +25,8 @@ const ALLOWED_TAGS = new Set([
   "td",
   "caption",
 ]);
+import { type InternalLinkContext, normalizeInternalHref } from "@/lib/internal-links";
+
 const ALIGNABLE = new Set(["p", "h2", "h3", "h4", "blockquote", "td", "th", "caption"]);
 
 /** Browser editing commands use b, i, and div. Map those before the allow-list runs. */
@@ -135,7 +137,7 @@ function safeUrl(value: string): string | null {
 }
 
 /** Keeps a small set of article tags. Plain text becomes paragraphs. */
-export function sanitizeBlogHtml(input: string): string {
+export function sanitizeBlogHtml(input: string, linkContext: InternalLinkContext = {}): string {
   const source = input.replace(/\u0000/g, "").trim();
   if (!source) return "";
   if (!/<[a-z!/]/i.test(source)) {
@@ -160,7 +162,8 @@ export function sanitizeBlogHtml(input: string): string {
       if (tag === "td" || tag === "th") return `<${tag}${spanAttr(rawAttrs, "colspan")}${spanAttr(rawAttrs, "rowspan")}${align}>`;
       if (tag !== "a") return `<${tag}${align}>`;
       const hrefMatch = /href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(rawAttrs);
-      const href = safeUrl(hrefMatch?.[1] || hrefMatch?.[2] || hrefMatch?.[3] || "");
+      const rawHref = hrefMatch?.[1] || hrefMatch?.[2] || hrefMatch?.[3] || "";
+      const href = safeUrl(normalizeInternalHref(rawHref, linkContext));
       if (!href) return "";
       return `<a href="${escapeAttr(href)}" rel="noopener noreferrer">`;
     })
