@@ -152,7 +152,7 @@ const legalTeamMembers = [
     phone: businessDetails.phone,
     phoneHref: businessDetails.phoneTel,
     profileHref: "/about/michael-saleh",
-    image: "/images/team/michael-saleh-solicitor.png",
+    image: "/images/team/michael-saleh-solicitor.webp",
     alt: "Michael Saleh - Solicitor at Bansal Lawyers Melbourne",
   },
 ];

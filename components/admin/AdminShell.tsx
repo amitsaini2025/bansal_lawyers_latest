@@ -14,6 +14,7 @@ const links = [
   { href: "/admin/blogs", label: "Blog posts", writer: true },
   { href: "/admin/success-stories", label: "Success stories", writer: true },
   { href: "/admin/contacts", label: "Contact management", writer: false },
+  { href: "/admin/health", label: "Server health", writer: false },
 ];
 
 export function AdminShell({ name, role, children }: { name: string; role: StaffRole; children: ReactNode }) {

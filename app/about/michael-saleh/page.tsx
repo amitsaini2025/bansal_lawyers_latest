@@ -21,7 +21,7 @@ export default function MichaelSalehProfilePage() {
     "@id": `${siteUrl}/about/michael-saleh#person`,
     name: "Michael Saleh",
     url: `${siteUrl}/about/michael-saleh`,
-    image: `${siteUrl}/images/team/michael-saleh-solicitor.png`,
+    image: `${siteUrl}/images/team/michael-saleh-solicitor.webp`,
     jobTitle: "Solicitor",
     worksFor: {
       "@type": "Organization",
@@ -52,7 +52,7 @@ export default function MichaelSalehProfilePage() {
       <PractitionerProfile
         name="Michael Saleh"
         role="Solicitor"
-        image="/images/team/michael-saleh-solicitor.png"
+        image="/images/team/michael-saleh-solicitor.webp"
         imageAlt="Michael Saleh - Solicitor at Bansal Lawyers"
         summary="A solicitor and court advocate with experience across Victorian courts, tribunals, civil litigation, and criminal defence."
         credentials={[

@@ -1,16 +1,18 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { homeForRole, parseWriterEmails, roleForEmail, writerEmails, writerMayManage } from "../lib/admin/access.ts";
-import { CONTENT_WRITER_EMAIL } from "../lib/admin/otp.ts";
+
+process.env.ADMIN_OTP_EMAIL = "admin@example.com";
+process.env.CONTENT_WRITER_EMAILS = "writer@example.com, extra.writer@example.com";
 
 test("content writer emails are a role, and the principal address stays an admin", () => {
-  const writers = parseWriterEmails(" Writer@Example.com , not-an-email, admin@bansallawyers.com.au ");
+  const writers = parseWriterEmails(" Writer@Example.com , not-an-email, admin@example.com ");
   assert.deepEqual(writers, ["writer@example.com"]);
   assert.equal(roleForEmail("writer@example.com", writers), "writer");
-  assert.equal(roleForEmail("admin@bansallawyers.com.au", writers), "admin");
+  assert.equal(roleForEmail("admin@example.com", writers), "admin");
   assert.equal(roleForEmail("client@example.com", writers), null);
-  assert.equal(roleForEmail(CONTENT_WRITER_EMAIL, writerEmails()), "writer");
-  assert.equal(CONTENT_WRITER_EMAIL, "bansallawyersvrushali@gmail.com");
+  assert.equal(roleForEmail("extra.writer@example.com", writerEmails()), "writer");
+  assert.equal(roleForEmail("admin@example.com", writerEmails()), "admin");
 });
 
 test("writers manage blogs and success stories and land on the blog list", () => {

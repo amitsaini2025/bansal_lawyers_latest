@@ -220,7 +220,8 @@ export default function NationalInnovationVisaPage() {
                   alt="Australia National Innovation Visa Subclass 858"
                   width={900}
                   height={480}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{
                     width: "100%",
                     height: "auto",

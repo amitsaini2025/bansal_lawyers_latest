@@ -887,40 +887,13 @@ h3 {
   gap: 1.25rem;
 }
 
-.header-phone {
-  display: flex;
-  flex-direction: column;
-  color: var(--navy-950);
-  line-height: 1.25;
-  text-decoration: none;
-}
-
-.header-phone small {
-  color: var(--muted);
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.header-phone strong {
-  font-size: 0.95rem;
-  color: var(--brand-blue);
-  font-weight: 700;
-}
-
-.header-phone:hover strong {
-  text-decoration: underline;
-}
-
 .desktop-nav {
   display: flex;
 }
 
 .mobile-nav-panel,
 .header-mobile-call-btn,
-.menu-toggle,
-.nav-close {
+.menu-toggle {
   display: none;
 }
 
@@ -1159,14 +1132,33 @@ h3 {
 }
 
 .hero-typing-dynamic-line {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.3em;
+  display: inline-grid;
+  align-items: start;
+  min-height: 1.35em;
   color: #fbbf24;
-  border-bottom: 3px solid rgba(251, 191, 36, 0.45);
-  padding-bottom: 2px;
   line-height: 1.15;
   white-space: nowrap;
+}
+
+.hero-typing-sizer,
+.hero-typing-live {
+  grid-area: 1 / 1;
+}
+
+.hero-typing-sizer {
+  visibility: hidden;
+  display: inline-flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hero-typing-live {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  border-bottom: 3px solid rgba(251, 191, 36, 0.45);
+  padding-bottom: 2px;
 }
 
 .hero-typing-word {
@@ -1316,20 +1308,6 @@ h3 {
   border: 1px solid #bfdbfe;
 }
 
-.hero-booking-card__mockup-note {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  color: #64748b;
-  margin-bottom: 0.35rem;
-}
-
-.hero-booking-card__mockup-note svg {
-  color: var(--brand-blue);
-  flex-shrink: 0;
-}
-
 .hero-booking-card__top {
   display: flex;
   align-items: center;
@@ -1433,23 +1411,6 @@ h3 {
   color: #334155;
 }
 
-.booking-field__label-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  border: 0;
-}
-
-.booking-field__date-indicator {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #0284c7;
-}
-
 .booking-select-wrapper {
   position: relative;
 }
@@ -1505,32 +1466,6 @@ h3 {
   border-color: var(--brand-blue);
   background: #eff6ff;
   color: var(--brand-blue);
-  font-weight: 700;
-}
-
-.booking-slots-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.35rem;
-}
-
-.booking-slot-btn {
-  padding: 0.45rem 0.2rem;
-  border: 1px solid #e2e8f0;
-  background: #ffffff;
-  color: #334155;
-  border-radius: 4px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.booking-slot-btn--active {
-  background: var(--navy-950);
-  color: #ffffff;
-  border-color: var(--navy-950);
   font-weight: 700;
 }
 
@@ -1595,27 +1530,6 @@ h3 {
   gap: 0.4rem;
 }
 
-.hero-booking-card__integration-tag {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  color: #64748b;
-  line-height: 1.35;
-  background: #f8fafc;
-  padding: 0.35rem 0.5rem;
-  border-radius: 4px;
-  border: 1px solid #e2e8f0;
-}
-
-.hero-booking-card__integration-tag svg {
-  width: 0.95rem;
-  height: 0.95rem;
-  flex-shrink: 0;
-  margin-top: 0.05rem;
-  color: #94a3b8;
-}
-
 .hero-booking-card__urgent {
   display: flex;
   align-items: center;
@@ -1631,99 +1545,6 @@ h3 {
 }
 
 /* Professional Legal Card on Hero (Backwards compatibility) */
-.hero-card {
-  position: relative;
-  padding: clamp(1.8rem, 3vw, 2.5rem);
-  background: var(--white);
-  color: var(--ink);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.35);
-}
-
-.hero-card__header {
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero-card__badge {
-  display: inline-block;
-  padding: 0.25rem 0.65rem;
-  margin-bottom: 0.75rem;
-  background: var(--blue-50);
-  border: 1px solid var(--blue-200);
-  color: var(--brand-blue);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  border-radius: var(--radius-sm);
-}
-
-.hero-card__header h3 {
-  margin-bottom: 0.5rem;
-  color: var(--navy-950);
-  font-size: 1.35rem;
-}
-
-.hero-card__header p {
-  margin-bottom: 0;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-  line-height: 1.5;
-}
-
-.hero-card__list {
-  padding: 0;
-  margin: 0 0 1.75rem;
-  list-style: none;
-  display: grid;
-  gap: 0.85rem;
-}
-
-.hero-card__list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  font-size: 0.92rem;
-  color: var(--ink);
-  font-weight: 500;
-}
-
-.hero-card__list svg {
-  width: 1.2rem;
-  height: 1.2rem;
-  color: var(--brand-blue);
-  flex-shrink: 0;
-  margin-top: 0.15rem;
-}
-
-.hero-card__footer {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--line);
-}
-
-.hero-card__call {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.75rem 1rem;
-  background: var(--blue-50);
-  border-radius: var(--radius-sm);
-  color: var(--brand-blue);
-  text-decoration: none;
-  font-size: 0.92rem;
-  transition: background var(--transition);
-}
-
-.hero-card__call:hover {
-  background: var(--blue-100);
-}
-
-.hero-card__call strong {
-  font-size: 1rem;
-}
 
 /* Breadcrumbs */
 .breadcrumbs {
@@ -2254,10 +2075,6 @@ a.who-we-help-chip {
   margin-bottom: 1.25rem;
 }
 
-.process-step-label {
-  display: none !important;
-}
-
 .process-number {
   display: inline-flex;
   align-items: center;
@@ -2539,26 +2356,6 @@ a.who-we-help-chip {
   flex-shrink: 0;
 }
 
-.client-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.client-tags li {
-  padding: 0.55rem 1.15rem;
-  border: 1px solid var(--blue-200);
-  background: var(--white);
-  color: var(--navy-900);
-  font-size: 0.9rem;
-  font-weight: 600;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 1px 3px rgba(10, 27, 50, 0.04);
-}
-
 /* Executive Who We Help Chips */
 .who-we-help-chips {
   display: flex;
@@ -2615,62 +2412,6 @@ a.who-we-help-chip {
 }
 
 /* Executive Who We Help Card Grid */
-.who-we-help-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
-  gap: 1.15rem;
-  margin-top: 2rem;
-}
-
-.who-we-help-card {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.15rem 1.35rem;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--brand-blue);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: all var(--transition);
-}
-
-.who-we-help-card:hover {
-  border-color: var(--brand-blue);
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-2px);
-}
-
-.who-we-help-card__icon {
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: var(--radius-sm);
-  background: var(--blue-50);
-  color: var(--brand-blue);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: all var(--transition);
-}
-
-.who-we-help-card:hover .who-we-help-card__icon {
-  background: var(--brand-blue);
-  color: var(--white);
-}
-
-.who-we-help-card__icon svg {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-.who-we-help-card__title {
-  margin: 0;
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--navy-950);
-  line-height: 1.3;
-}
 
 /* Homepage Trust & Clarity Split Section */
 .trust-clarity-grid {
@@ -2853,26 +2594,6 @@ a.who-we-help-chip {
 .prose h2,
 .prose h3 {
   color: var(--navy-950);
-}
-
-.blog-db-hero {
-  background: var(--navy-900);
-  color: var(--white);
-  padding: clamp(2.75rem, 5.5vw, 4.25rem) 0 clamp(2.25rem, 4.5vw, 3.25rem);
-}
-
-.blog-db-hero__inner {
-  max-width: 56rem;
-  margin: 0 auto;
-}
-
-.blog-db-hero h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.85rem, 4vw, 2.75rem);
-  line-height: 1.22;
-  color: var(--white);
-  margin: 0;
-  font-weight: 700;
 }
 
 .blog-db-article {
@@ -3123,15 +2844,6 @@ a.who-we-help-chip {
   border: 1px solid var(--line);
   border-left: 4px solid var(--brand-blue);
   box-shadow: var(--shadow-sm);
-}
-
-.quote-mark {
-  display: block;
-  height: 2.5rem;
-  color: var(--brand-blue);
-  font-family: var(--font-heading), Georgia, serif;
-  font-size: 3.5rem;
-  line-height: 1;
 }
 
 .testimonial-card blockquote {
@@ -3866,30 +3578,6 @@ a.who-we-help-chip {
 
 .contact-form-wrapper--centered {
   margin-top: 2.25rem;
-}
-
-.contact-layout {
-  display: grid;
-  grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.25fr);
-  gap: clamp(3rem, 7vw, 6rem);
-}
-
-.contact-aside {
-  padding: 2rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: var(--surface-alt);
-}
-
-.contact-aside h2 {
-  font-size: 1.6rem;
-  margin-bottom: 1rem;
-}
-
-.contact-aside a,
-.contact-aside span {
-  display: block;
-  margin-bottom: 0.85rem;
 }
 
 .contact-form {
@@ -4759,37 +4447,6 @@ a.who-we-help-chip {
   margin-top: 0.45rem;
 }
 
-.ajay-profile-section-header {
-  max-width: none;
-  margin-bottom: clamp(1.5rem, 3vw, 2rem);
-}
-
-.ajay-profile-final-cta {
-  max-width: 44rem;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.ajay-profile-final-cta h2 {
-  margin: 0 0 0.85rem;
-  color: var(--white);
-}
-
-.ajay-profile-final-cta p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 1.05rem;
-  line-height: 1.7;
-}
-
-.ajay-profile-final-cta__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.35rem;
-}
-
 .section.ajay-profile-office-media {
   padding-block: clamp(1.5rem, 3vw, 2.25rem);
 }
@@ -5123,40 +4780,6 @@ a.who-we-help-chip {
 }
 
 /* Content Layout (Article / Policy) */
-.content-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
-  gap: clamp(3rem, 7vw, 6rem);
-}
-
-.content-sidebar {
-  align-self: start;
-  padding: 1.75rem;
-  border-top: 3px solid var(--brand-blue);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--brand-blue);
-  background: var(--surface-alt);
-}
-
-.content-sidebar h2 {
-  font-size: 1.05rem;
-  margin-bottom: 1rem;
-}
-
-.content-sidebar a {
-  display: block;
-  padding-block: 0.65rem;
-  border-bottom: 1px solid var(--line);
-  color: var(--navy-950);
-  font-size: 0.88rem;
-  text-decoration: none;
-  transition: color var(--transition);
-}
-
-.content-sidebar a:hover {
-  color: var(--brand-blue);
-}
 
 /* Service Matters Grid */
 .matters-grid {
@@ -5524,37 +5147,6 @@ a.matter-item:hover .matter-item__arrow {
 }
 
 /* FAQ QA Cards for H3 Hierarchy */
-.faq-h3-grid {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.faq-h3-card {
-  padding: 1.75rem 2rem;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--brand-blue);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition);
-}
-
-.faq-h3-card:hover {
-  border-color: var(--brand-blue);
-}
-
-.faq-h3-card h3 {
-  margin-bottom: 0.75rem;
-  font-size: 1.2rem;
-  color: var(--navy-950);
-}
-
-.faq-h3-card p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--ink-secondary);
-}
 
 /* Footer: Executive Navy */
 .site-footer {
@@ -5695,9 +5287,6 @@ a.matter-item:hover .matter-item__arrow {
 
 /* 1. Large Tablets & Small Desktops (max-width: 1080px) */
 @media (max-width: 1080px) {
-  .header-phone {
-    display: none;
-  }
 
   .process-grid,
   .contact-cards-grid,
@@ -6032,64 +5621,6 @@ a.matter-item:hover .matter-item__arrow {
     font-size: 1.05rem;
   }
 
-  .mobile-drawer-contact {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-  }
-
-  .mobile-contact-title {
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
-    margin-bottom: 0.25rem;
-  }
-
-  .mobile-contact-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    text-decoration: none;
-    color: var(--navy-950);
-  }
-
-  .mobile-contact-item svg {
-    width: 1.2rem;
-    height: 1.2rem;
-    color: var(--brand-blue);
-    flex-shrink: 0;
-    margin-top: 0.15rem;
-  }
-
-  .mobile-contact-label {
-    font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  .mobile-contact-item strong {
-    font-size: 0.95rem;
-    color: var(--navy-950);
-  }
-
-  .mobile-contact-item span {
-    font-size: 0.88rem;
-    color: var(--ink);
-  }
-
-  .mobile-contact-languages {
-    font-size: 0.82rem;
-    color: var(--ink-secondary);
-    border-top: 1px solid var(--line);
-    padding-top: 0.65rem;
-    margin-top: 0.25rem;
-  }
-
   /* Grid layout adaptations for tablets */
   .hero__grid {
     min-height: auto;
@@ -6124,9 +5655,7 @@ a.matter-item:hover .matter-item__arrow {
   .card-grid,
   .image-text,
   .location-grid,
-  .location-grid__media,
-  .contact-layout,
-  .content-layout {
+  .location-grid__media {
     grid-template-columns: 1fr;
   }
 
@@ -6170,6 +5699,11 @@ a.matter-item:hover .matter-item__arrow {
     font-size: clamp(1.75rem, 7.5vw, 2.35rem);
     line-height: 1.15;
     overflow-wrap: anywhere;
+  }
+
+  .hero-typing-dynamic-line {
+    white-space: nowrap;
+    min-height: 1.35em;
   }
 
   .hero__tagline {
@@ -6324,51 +5858,6 @@ a.matter-item:hover .matter-item__arrow {
     font-size: 16px !important;
   }
 
-  .faq-list summary {
-    font-size: 1.05rem;
-    padding: 1.15rem 2.75rem 1.15rem 0;
-  }
-
-  .faq-list summary::after {
-    top: 1.15rem;
-    width: 1.65rem;
-    height: 1.65rem;
-    font-size: 1rem;
-  }
-
-  .faq-list details > div {
-    padding: 0 1rem 1.35rem 0;
-    font-size: 0.96rem;
-  }
-
-  .faq-h3-grid {
-    grid-template-columns: 1fr;
-    gap: 0.75rem;
-  }
-
-  .faq-h3-card {
-    padding: 1.15rem;
-  }
-
-  .faq-h3-card h3 {
-    font-size: 1.02rem;
-    line-height: 1.35;
-  }
-
-  .faq-h3-card p {
-    font-size: 0.92rem;
-    line-height: 1.6;
-  }
-
-  .faq-h3-grid + div {
-    padding: 1.5rem 1rem !important;
-  }
-
-  .faq-h3-grid + div .button {
-    width: 100%;
-    justify-content: center;
-  }
-
   .card-grid--two,
   .practice-areas-grid,
   .process-grid,
@@ -6435,216 +5924,13 @@ a.matter-item:hover .matter-item__arrow {
   }
 
   .hero-typing-dynamic-line {
-    white-space: normal;
-    word-break: break-word;
+    white-space: nowrap;
     font-size: 0.95em;
+    min-height: 1.35em;
   }
 }
 
 /* About Page Components */
-.team-members-list {
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
-  margin-top: 2.5rem;
-}
-
-.team-member-card {
-  display: grid;
-  grid-template-columns: minmax(18rem, 24rem) 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--brand-blue);
-  border-radius: var(--radius-md);
-  padding: clamp(2rem, 3.5vw, 3rem);
-  box-shadow: var(--shadow-sm);
-  align-items: center;
-  transition: all var(--transition);
-}
-
-.team-member-card--reverse {
-  grid-template-columns: 1fr minmax(18rem, 24rem);
-}
-
-.team-member-card:hover {
-  box-shadow: var(--shadow-hover);
-  border-color: var(--brand-blue);
-  transform: translateY(-2px);
-}
-
-.team-member-image-col {
-  width: 100%;
-}
-
-.team-member-image-frame {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  min-height: 22rem;
-  border-radius: var(--radius-md);
-  background: linear-gradient(145deg, #09172B 0%, #102D53 55%, #184275 100%);
-  border: 2px solid var(--gold);
-  box-shadow: 0 16px 32px -8px rgba(10, 26, 54, 0.35);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  padding: 1.5rem;
-  text-align: center;
-}
-
-.team-member-image-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.team-member-image-frame:has(img) {
-  padding: 0;
-  border: 2px solid var(--blue-200);
-}
-
-.team-member-placeholder-avatar {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-}
-
-.team-member-placeholder-icon {
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(197, 160, 89, 0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--gold);
-  margin-bottom: 0.25rem;
-}
-
-.team-member-placeholder-icon svg {
-  width: 3rem;
-  height: 3rem;
-}
-
-.team-member-placeholder-initials {
-  font-size: 2.25rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: #ffffff;
-  line-height: 1;
-}
-
-.team-member-placeholder-role {
-  font-size: 0.85rem;
-  color: var(--gold);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.team-member-placeholder-hint {
-  font-size: 0.76rem;
-  color: rgba(255, 255, 255, 0.75);
-  background: rgba(0, 0, 0, 0.35);
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  border: 1px dashed rgba(255, 255, 255, 0.35);
-  margin-top: 0.35rem;
-}
-
-.team-member-content-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-}
-
-.team-member-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.team-member-name {
-  font-size: clamp(1.6rem, 2.2vw, 2.1rem);
-  font-weight: 800;
-  color: var(--navy-950);
-  line-height: 1.15;
-  margin-bottom: 0.35rem;
-}
-
-.team-member-role {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--brand-blue);
-  display: block;
-}
-
-.team-member-badge {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.3rem 0.75rem;
-  border-radius: 999px;
-  background: var(--blue-50);
-  color: var(--brand-blue);
-  border: 1px solid var(--blue-200);
-  white-space: nowrap;
-}
-
-.team-member-bio p {
-  color: var(--ink-secondary);
-  font-size: 0.98rem;
-  line-height: 1.7;
-  margin-bottom: 0.85rem;
-}
-
-.team-member-bio p:last-child {
-  margin-bottom: 0;
-}
-
-.team-member-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--line);
-}
-
-.team-member-languages-row {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-}
-
-.team-member-languages-label {
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #475569;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.team-member-cta-row {
-  margin-top: 0.35rem;
-}
 
 /* Side-by-side About Us Layouts */
 .about-split-section {
@@ -6872,584 +6158,20 @@ a.matter-item:hover .matter-item__arrow {
 /* ==========================================================================
    Meet Our Team - Executive Showcase (Matching Design Spec)
    ========================================================================== */
-.team-showcase-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(2rem, 4vw, 3rem);
-  margin-top: 2.25rem;
-}
-
-.team-showcase-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: clamp(1.25rem, 2.5vw, 2rem);
-  align-items: stretch;
-}
 
 /* Left Card: Portrait Media Card */
-.team-showcase-media {
-  position: relative;
-  border-radius: 28px;
-  overflow: hidden;
-  background: #09172b;
-  min-height: 460px;
-  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.16);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.team-showcase-media__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.team-showcase-card:hover .team-showcase-media__img {
-  transform: scale(1.025);
-}
-
-.team-showcase-media__gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(9, 23, 43, 0) 35%,
-    rgba(9, 23, 43, 0.35) 65%,
-    rgba(9, 23, 43, 0.82) 100%
-  );
-  pointer-events: none;
-  z-index: 1;
-}
 
 /* Floating Bottom Card inside Media */
-.team-showcase-floating-card {
-  position: relative;
-  z-index: 2;
-  margin: 1.25rem;
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 1rem 1.25rem;
-  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.22);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.team-showcase-floating-card__name {
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #0f172a;
-  line-height: 1.25;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-.team-showcase-floating-card__role {
-  font-size: 0.86rem;
-  color: #64748b;
-  font-weight: 500;
-  margin: 0.2rem 0 0;
-  line-height: 1.3;
-}
-
-.team-showcase-floating-card__actions {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-shrink: 0;
-}
-
-.team-showcase-action-btn {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #334155;
-  transition: all 0.2s ease;
-  text-decoration: none;
-}
-
-.team-showcase-action-btn:hover {
-  background: var(--blue-50);
-  border-color: var(--brand-blue);
-  color: var(--brand-blue);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-}
 
 /* Right Card: Story / Bio Card */
-.team-showcase-story {
-  background: #ffffff;
-  border-radius: 28px;
-  border: 1px solid rgba(0, 0, 0, 0.07);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.team-showcase-story__eyebrow {
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  margin-bottom: 0.4rem;
-  display: block;
-}
-
-.team-showcase-story__title {
-  font-size: clamp(1.75rem, 2.5vw, 2.15rem);
-  font-weight: 800;
-  color: #0f172a;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.15rem;
-}
-
-.team-showcase-story__bio p {
-  font-size: 0.96rem;
-  line-height: 1.68;
-  color: #334155;
-  margin-bottom: 0.85rem;
-}
-
-.team-showcase-story__bio p:last-child {
-  margin-bottom: 0;
-}
-
-.team-showcase-btn-group {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.team-showcase-btn-group .button {
-  flex: 1 1 12rem;
-  justify-content: center;
-  min-height: 3.15rem;
-  border-radius: 14px;
-  font-size: 0.95rem;
-  font-weight: 600;
-}
 
 /* Dividers & Meta rows */
-.team-showcase-divider {
-  height: 1px;
-  background: #f1f5f9;
-  margin: 1.35rem 0 1.15rem;
-  border: none;
-}
-
-.team-showcase-meta-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.team-showcase-meta-label {
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #94a3b8;
-  margin: 0;
-}
-
-.team-showcase-meta-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  align-items: center;
-}
-
-.team-showcase-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: #1e293b;
-}
-
-.team-showcase-pill--highlight {
-  background: var(--blue-50);
-  border-color: var(--blue-200);
-  color: var(--brand-blue);
-  font-weight: 700;
-}
-
-.team-showcase-cta {
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid #f1f5f9;
-}
-
-.team-showcase-cta .button {
-  width: 100%;
-  justify-content: center;
-  border-radius: 14px;
-  min-height: 3.25rem;
-  font-size: 0.98rem;
-  font-weight: 600;
-}
 
 /* Responsive adjustments */
-@media (max-width: 960px) {
-  .team-showcase-card {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .team-showcase-media {
-    min-height: 480px;
-    border-radius: 24px;
-  }
-
-  .team-showcase-floating-card {
-    margin: 1.25rem;
-    border-radius: 16px;
-    padding: 1rem 1.15rem;
-  }
-
-  .team-showcase-story {
-    padding: clamp(1.75rem, 5vw, 2.25rem);
-    border-radius: 24px;
-  }
-}
-
-@media (max-width: 520px) {
-  .team-showcase-media {
-    min-height: 400px;
-  }
-
-  .team-showcase-floating-card {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-
-  .team-showcase-floating-card__actions {
-    width: 100%;
-    justify-content: flex-start;
-  }
-}
 
 /* Side-by-Side Team Grid (Compact 2-col) */
-.about-team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3vw, 2.5rem);
-  margin-top: 2.5rem;
-}
-
-.team-card-compact {
-  display: flex;
-  flex-direction: column;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--brand-blue);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-  transition: all var(--transition);
-}
-
-.team-card-compact:hover {
-  box-shadow: var(--shadow-hover);
-  border-color: var(--brand-blue);
-  transform: translateY(-2px);
-}
-
-.team-card-compact__media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  background: linear-gradient(145deg, #09172B 0%, #102D53 55%, #184275 100%);
-  overflow: hidden;
-  border-bottom: 1px solid var(--line);
-}
-
-.team-card-compact__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-  transition: transform 0.4s ease;
-}
-
-.team-card-compact:hover .team-card-compact__media img {
-  transform: scale(1.02);
-}
-
-.team-card-compact__body {
-  display: flex;
-  flex-direction: column;
-  flex-grow: 1;
-  padding: clamp(1.5rem, 2.5vw, 2rem);
-  gap: 1.15rem;
-}
-
-.team-card-compact__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.team-card-compact__name {
-  font-size: clamp(1.4rem, 2vw, 1.75rem);
-  font-weight: 800;
-  color: var(--navy-950);
-  line-height: 1.2;
-  margin-bottom: 0.25rem;
-}
-
-.team-card-compact__role {
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: var(--brand-blue);
-  display: block;
-}
-
-.team-card-compact__bio p {
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  margin-bottom: 0.75rem;
-}
-
-.team-card-compact__bio p:last-child {
-  margin-bottom: 0;
-}
-
-.team-card-compact__meta {
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.team-card-compact__languages {
-  font-size: 0.92rem;
-  color: var(--ink);
-  font-weight: 500;
-}
-
-@media (max-width: 860px) {
-  .about-team-grid {
-    grid-template-columns: 1fr;
-  }
-}
 
 /* Legacy team grid (backward compatibility) */
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
-}
-
-.team-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--brand-blue);
-  border-radius: var(--radius-md);
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  transition: all var(--transition);
-}
-
-.team-card:hover {
-  box-shadow: var(--shadow-hover);
-  transform: translateY(-3px);
-  border-color: var(--brand-blue);
-}
-
-.team-card__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: 1.25rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
-  flex-wrap: wrap;
-}
-
-.team-card__profile {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.team-card__avatar {
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, #0A1A36 0%, #1B4C89 100%);
-  border: 2px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--white);
-  box-shadow: 0 4px 12px rgba(10, 26, 54, 0.2);
-  flex-shrink: 0;
-  overflow: hidden;
-  position: relative;
-}
-
-.team-card__avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.team-card__avatar-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  color: #ffffff;
-}
-
-.team-card__avatar-initials {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #ffffff;
-  letter-spacing: 0.05em;
-}
-
-.team-card__avatar-sub {
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  font-weight: 700;
-  margin-top: 0.15rem;
-}
-
-.team-card__name {
-  font-size: 1.65rem;
-  font-weight: 800;
-  color: var(--navy-950);
-  margin-bottom: 0.25rem;
-}
-
-.team-card__role {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--brand-blue);
-  display: block;
-}
-
-.team-card__badge {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.25rem 0.65rem;
-  border-radius: 999px;
-  background: var(--blue-50);
-  color: var(--brand-blue);
-  border: 1px solid var(--blue-200);
-  white-space: nowrap;
-}
-
-.team-card__body p {
-  color: var(--ink-secondary);
-  font-size: 0.96rem;
-  line-height: 1.65;
-  margin-bottom: 1rem;
-}
-
-.team-card__body p:last-child {
-  margin-bottom: 0;
-}
-
-.team-card__footer {
-  margin-top: auto;
-  padding-top: 1.5rem;
-  border-top: 1px dashed var(--line);
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.team-card__languages {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.team-card__languages-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #475569;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.team-card__lang-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.lang-badge-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.8rem;
-  background: var(--blue-50);
-  color: var(--brand-blue);
-  border: 1px solid var(--blue-200);
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  box-shadow: 0 1px 2px rgba(27, 76, 137, 0.08);
-  transition: all 0.15s ease;
-}
-
-.lang-badge-btn:hover {
-  background: var(--brand-blue);
-  color: var(--white);
-  border-color: var(--brand-blue);
-  transform: translateY(-1px);
-}
 
 /* Redesigned Core Values (3 + 2 Centered Grid) */
 .values-grid {
@@ -7786,17 +6508,7 @@ a.matter-item:hover .matter-item__arrow {
 }
 
 @media (max-width: 900px) {
-  .team-member-card,
-  .team-member-card--reverse {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
 
-  .team-member-card--reverse .team-member-image-col {
-    order: -1;
-  }
-
-  .team-grid,
   .practice-cluster-grid {
     grid-template-columns: 1fr;
   }
@@ -7848,15 +6560,35 @@ a.matter-item:hover .matter-item__arrow {
    ========================================================================== */
 .blog-hero-section {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: #0a192f;
-  background-image: linear-gradient(rgba(10, 25, 47, 0.88), rgba(10, 25, 47, 0.94)), url('/images/cases/court-case-review.webp');
-  background-position: center center;
-  background-size: cover;
-  background-repeat: no-repeat;
   color: #ffffff;
   text-align: center;
   padding: clamp(4.5rem, 8vw, 6.5rem) 1.5rem clamp(4rem, 7vw, 5.5rem);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.blog-hero-section__image {
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.blog-hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(10, 25, 47, 0.88), rgba(10, 25, 47, 0.94));
+  pointer-events: none;
+}
+
+.blog-hero-section__content {
+  position: relative;
+  z-index: 2;
+  max-width: 52rem;
+  margin: 0 auto;
 }
 
 .blog-hero-section h1 {
@@ -8405,5 +7137,2466 @@ article h1, article h2, article h3, article h4,
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Navigation repairs and page refinements. */
+/* Shared navigation repairs. Editorial page layouts and booking styles are retained. */
+html { scroll-padding-top: 8.5rem; }
+
+.site-header {
+  background: #fff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 2px 12px rgb(10 27 50 / 5%);
+}
+
+.header-main { min-height: 4.75rem; }
+.header-brand-col, .header-actions-col { min-width: 0; }
+.utility-badge, .utility-icon { color: #fff; }
+.utility-phone:hover, .utility-email:hover { color: #bcd5f5; }
+.utility-social-link:hover { background: #1b4c89; color: #fff; }
+.mega-menu__footer-tel { color: #fff; }
+.mega-menu__footer-tel:hover,
+.mega-menu__footer-tel:focus-visible { color: #bcd5f5; }
+.mega-menu__footer .button--primary {
+  color: #fff;
+  background: #2563eb;
+  border-color: #2563eb;
+}
+.mega-menu__footer .button--primary:hover {
+  color: #fff;
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+.mega-menu {
+  max-height: calc(100dvh - 8.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.mega-module-item:focus-visible, .mega-subpage-card:focus-visible {
+  outline-offset: -3px;
+  background: #f0f6fc;
+}
+
+@media (min-width: 961px) and (max-width: 1140px) {
+  .brand__img { max-width: 10rem; height: auto; }
+  .header-main { gap: 1rem; }
+  .header-cta-desktop { padding-inline: .85rem; }
+}
+
+@media (max-width: 960px) {
+  html { scroll-padding-top: 5.75rem; }
+  .header-main { min-height: 4.25rem; }
+  .header-brand-col { flex: 0 1 auto; min-width: 0; }
+  .header-actions-col { flex: 0 0 auto; min-width: 0; }
+  .brand__img { max-width: min(42vw, 10.5rem); }
+  .nav-shell { display: block; }
+  .mobile-nav-panel { padding: 1rem 1.25rem 3rem; }
+  .mobile-practice-accordion { display: block; }
+  .mobile-module-header { min-height: 2.75rem; }
+  .mobile-sublink { min-height: 2.75rem; }
+  .mobile-nav-link:focus-visible, .mobile-sublink:focus-visible {
+    outline-offset: -3px;
+    background: #f0f6fc;
+  }
+}
+
+/* Brand-preserving page refinements. Every selector is scoped to editable pages. */
+.site-main--refined {
+  --section-space: clamp(3rem, 5vw, 4.5rem);
+  --shadow-md: 0 8px 24px rgb(10 27 50 / 8%);
+}
+.site-main--refined .section { padding-block: var(--section-space); }
+.site-main--refined .section-header { margin-bottom: 2rem; max-width: 52rem; }
+.site-main--refined .section-header--center { margin-inline: auto; }
+.site-main--refined .section h2 {
+  font-size: clamp(1.65rem, 2.8vw, 2.2rem);
+  line-height: 1.3;
+  letter-spacing: -.025em;
+}
+.site-main--refined .section-header p { max-width: 65ch; line-height: 1.7; }
+.site-main--refined .section-header--center p { margin-inline: auto; }
+.site-main--refined .hero__content > p { font-size: clamp(1rem, 1.35vw, 1.1rem); }
+.site-main--refined .policy-meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.site-main--refined .hero__content a:not(.button) { color: #bcd5f5 !important; }
+.site-main--refined .hero__actions .button { box-shadow: none; }
+.site-main--refined .hero-typing-dynamic-line {
+  color: #e8c16b;
+  min-height: 1.35em;
+}
+.site-main--refined .hero-typing-live {
+  border-bottom-color: rgb(232 193 107 / 35%);
+}
+.site-main--refined .hero-typing-word { color: #e8c16b; text-shadow: none; }
+.site-main--refined .hero-typing-cursor { color: #e8c16b; }
+
+.site-main--refined .button:not(.hero__actions .button) {
+  box-shadow: none;
+  will-change: auto;
+}
+.site-main--refined .button:focus-visible { outline-offset: 4px; }
+.site-main--refined .button--primary:hover { box-shadow: 0 4px 12px rgb(27 76 137 / 12%); }
+.site-main--refined .button--text { justify-content: flex-start; }
+.site-main--refined .card-grid { gap: 1.25rem; }
+.site-main--refined .practice-card {
+  border-top-width: 2px;
+  box-shadow: none;
+  padding: clamp(1.4rem, 2.2vw, 1.8rem);
+  will-change: auto;
+}
+.site-main--refined .practice-card__icon-wrap {
+  margin-bottom: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.site-main--refined .practice-card h3 { font-size: 1.3rem; }
+.site-main--refined .practice-card p { margin-bottom: 1.25rem; }
+.site-main--refined .practice-card:hover { transform: none; box-shadow: none; }
+.site-main--refined a.practice-card:hover,
+.site-main--refined .practice-card:focus-within {
+  border-color: #1b4c89;
+  box-shadow: var(--shadow-md);
+}
+.site-main--refined .practice-cluster-card { box-shadow: none; will-change: auto; }
+.site-main--refined .practice-cluster-card:hover { transform: none; }
+.site-main--refined .matters-grid { gap: .85rem; }
+.site-main--refined .matter-item { box-shadow: none; border-left-width: 2px; }
+.site-main--refined .trust-bar li { min-height: 4.5rem; }
+.site-main--refined .trust-bar li:hover .trust-bar__icon-badge { transform: none; }
+
+/* Static information uses quieter surfaces; movement is reserved for controls. */
+.site-main--refined :is(.process-card, .value-card, .different-point-card, .client-type-item, .contact-detail-card) {
+  box-shadow: none;
+  transition: none;
+}
+.site-main--refined :is(.process-card, .value-card, .different-point-card, .client-type-item, .contact-detail-card):hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line);
+}
+.site-main--refined .process-card { padding: 1.5rem; border-top-width: 2px; }
+.site-main--refined .process-card__header { margin-bottom: .9rem; }
+.site-main--refined .cta-section { padding-block: clamp(3rem, 5vw, 4.5rem); }
+
+/* Team biographies remain intact in a compact portrait-and-text layout. */
+.site-main--refined .different-points-grid { gap: 1rem; }
+.site-main--refined .different-point-card { padding: 1.3rem; border-top-width: 2px; }
+.site-main--refined .values-grid { gap: 1rem; }
+.site-main--refined .value-card { padding: 1.5rem; border-top-width: 2px; }
+
+/* The actual enquiry form remains separate from the untouched booking placeholder. */
+.site-main--refined[data-page="contact"] #contact-form { background: #f8fafc; }
+.site-main--refined .contact-form-wrapper--centered { max-width: 56rem; margin-inline: auto; }
+.site-main--refined .contact-form { padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: none; }
+.site-main--refined .contact-form input,
+.site-main--refined .contact-form select,
+.site-main--refined .contact-form textarea { font-weight: 400; }
+.site-main--refined .contact-form ::placeholder { color: #64748b; opacity: 1; }
+.site-main--refined .contact-form [aria-invalid="true"] { border-color: #b42318; }
+.site-main--refined .contact-form .button:disabled { opacity: .65; cursor: wait; }
+.form-error { padding: 1rem; border: 1px solid #f0b4ae; border-radius: 4px; background: #fff4f2; color: #8a2017; }
+.form-error a { font-weight: 600; }
+.form-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.site-main--refined .contact-intro-grid { gap: 2rem; }
+.site-main--refined .contact-detail-card { padding: 1.4rem; border-top-width: 2px; }
+.site-main--refined .contact-detail-card a { overflow-wrap: anywhere; }
+.site-main--refined .contact-detail-card__header { gap: .75rem; }
+.site-main--refined .contact-intro-card__action a { text-align: center; }
+.site-main--refined .not-found-page .section--navy h1 { color: #fff; }
+.site-main--refined .not-found-page .section--navy .button--secondary {
+  color: #fff; border-color: #bcd5f5;
+}
+.site-main--refined .not-found-page .section--navy .button--secondary:hover {
+  background: #1b4c89;
+}
+
+/* Modern presentation layer: shared spacing and surfaces, without changing content or booking UI. */
+.site-main--refined {
+  --modern-surface: #ffffff;
+  --modern-muted: #f5f8fc;
+  --modern-line: #dce5ef;
+  --modern-radius: 14px;
+  --modern-shadow: 0 12px 30px rgb(10 27 50 / 7%);
+}
+.site-main--refined .section {
+  padding-block: clamp(3.5rem, 7vw, 6.25rem);
+}
+.site-main--refined .section--warm,
+.site-main--refined .section--slate { background: var(--modern-muted); }
+.site-main--refined .ajay-bansal-page .ajay-profile-scroll-layout .section:not(.ajay-indian-community-section) {
+  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+  background: var(--white);
+}
+.site-main--refined .ajay-bansal-page .ajay-profile-scroll-layout .section.ajay-profile-scroll-first-section {
+  padding-block-start: var(--ajay-scroll-aside-offset);
+  padding-block-end: clamp(2.75rem, 5vw, 4.25rem);
+}
+.site-main--refined .ajay-bansal-page .ajay-profile-scroll-layout .ajay-indian-community-section {
+  background: var(--modern-muted);
+}
+.site-main--refined .section-header { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+.site-main--refined .section-header h2 {
+  max-width: 18ch;
+  margin-bottom: .9rem;
+  font-size: clamp(1.8rem, 3vw, 2.55rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+.site-main--refined .section-header p { max-width: 62ch; font-size: 1rem; line-height: 1.7; }
+.site-main--refined .section-header--center h2 { margin-inline: auto; }
+
+.site-main--refined .hero__grid {
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding-block: clamp(4.25rem, 7vw, 6rem);
+}
+.site-main--refined .hero__content { max-width: 43rem; }
+.site-main--refined .hero h1 {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.55rem, 4.8vw, 4.25rem);
+  line-height: 1.1;
+  letter-spacing: -.03em;
+}
+.site-main--refined .hero__content > p { max-width: 39rem; line-height: 1.7; }
+.site-main--refined .hero__actions { margin-top: 2rem; }
+.site-main--refined .hero__actions .button { min-width: 12rem; }
+
+.site-main--refined .trust-bar { box-shadow: 0 6px 18px rgb(10 27 50 / 4%); }
+.site-main--refined .trust-bar li { min-height: 5rem; padding: 1rem 1.25rem; }
+.site-main--refined .trust-bar__icon-badge {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.site-main--refined .trust-clarity-grid,
+.site-main--refined .about-split-section,
+.site-main--refined .image-text { gap: clamp(2.25rem, 6vw, 5.5rem); }
+.site-main--refined .trust-clarity-content h2,
+.site-main--refined .about-split-content h2,
+.site-main--refined .image-text__content h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.8rem, 3vw, 2.45rem);
+  line-height: 1.22;
+}
+.site-main--refined .trust-clarity-media-frame,
+.site-main--refined .image-text__media,
+.site-main--refined .about-split-media > div {
+  border-radius: var(--modern-radius);
+  border-color: var(--modern-line);
+  box-shadow: var(--modern-shadow);
+}
+
+.site-main--refined .card-grid { gap: clamp(1rem, 2vw, 1.5rem); }
+.site-main--refined .practice-card,
+.site-main--refined .practice-cluster-card,
+.site-main--refined .value-card,
+.site-main--refined .different-point-card,
+.site-main--refined .contact-detail-card {
+  border-color: var(--modern-line);
+  border-radius: var(--modern-radius);
+  box-shadow: 0 5px 16px rgb(10 27 50 / 4%);
+}
+.site-main--refined .practice-card {
+  min-height: 100%;
+  padding: clamp(1.4rem, 2.5vw, 1.9rem);
+  border-top-width: 3px;
+}
+.site-main--refined .practice-card__icon-wrap {
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 1.2rem;
+  border-radius: 10px;
+}
+.site-main--refined .practice-card h3 { font-size: 1.25rem; }
+.site-main--refined .practice-card p { margin-bottom: 1.35rem; line-height: 1.65; }
+.site-main--refined .practice-card:hover,
+.site-main--refined .practice-cluster-card:hover,
+.site-main--refined .contact-detail-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--modern-shadow);
+}
+
+.site-main--refined .process-grid { gap: clamp(1rem, 2vw, 1.5rem); }
+.site-main--refined .process-card {
+  padding: clamp(1.35rem, 2.25vw, 1.8rem);
+  border-color: var(--modern-line);
+  border-top-width: 3px;
+  border-radius: var(--modern-radius);
+  box-shadow: 0 5px 16px rgb(10 27 50 / 4%);
+}
+.site-main--refined .process-number { border-radius: 9px; }
+
+.site-main--refined[data-page="contact"] #contact-form { background: #f5f8fc; }
+.site-main--refined .contact-form {
+  border-color: var(--modern-line);
+  border-radius: var(--modern-radius);
+  box-shadow: var(--modern-shadow);
+}
+.site-main--refined .contact-form-wrapper--centered { max-width: 58rem; }
+.site-main--refined .contact-detail-card { padding: 1.5rem; }
+.site-main--refined .contact-intro-card { border-radius: var(--modern-radius); }
+.site-main--refined .office-map-frame { border-radius: var(--modern-radius); }
+
+/* Practitioner profiles use one calm, responsive layout instead of page-specific overlays. */
+.site-main--refined .practitioner-hero {
+  color: #fff;
+  background: linear-gradient(135deg, #081a32 0%, #123862 100%);
+}
+.site-main--refined .practitioner-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(18rem, .75fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5.5rem);
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+}
+.site-main--refined .practitioner-hero__content { max-width: 44rem; }
+.site-main--refined .practitioner-hero__label,
+.site-main--refined .practitioner-profile__label {
+  margin: 0 0 .75rem;
+  color: #bcd5f5;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.site-main--refined .practitioner-hero h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.site-main--refined .practitioner-hero__role {
+  margin: .8rem 0 1.15rem;
+  color: #bcd5f5;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  font-weight: 600;
+}
+.site-main--refined .practitioner-hero__summary {
+  max-width: 42rem;
+  margin: 0;
+  color: rgb(255 255 255 / 82%);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+.site-main--refined .practitioner-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .85rem;
+  margin-top: 2rem;
+}
+.site-main--refined .practitioner-hero__actions .button { min-width: 12.5rem; justify-content: center; }
+.site-main--refined .practitioner-hero__portrait {
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: var(--modern-radius);
+  background: #0b203d;
+  box-shadow: 0 18px 44px rgb(1 10 23 / 28%);
+}
+.site-main--refined .practitioner-hero__portrait img { object-fit: cover; object-position: top center; }
+.site-main--refined .practitioner-profile__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 21rem);
+  align-items: start;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.site-main--refined .practitioner-profile__biography > h2,
+.site-main--refined .practitioner-profile__focus > h2,
+.site-main--refined .practitioner-profile__details h2 {
+  margin: 0 0 1.25rem;
+  color: var(--navy-950);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.2;
+}
+.site-main--refined .practitioner-profile__label { color: var(--brand-blue); }
+.site-main--refined .practitioner-profile__prose { display: grid; gap: 1rem; max-width: 68ch; }
+.site-main--refined .practitioner-profile__prose p { margin: 0; color: var(--ink-secondary); font-size: 1.03rem; line-height: 1.8; }
+.site-main--refined .practitioner-profile__focus { margin-top: clamp(2.75rem, 5vw, 4rem); }
+.site-main--refined .practitioner-profile__focus > h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
+.site-main--refined .practitioner-profile__focus-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.site-main--refined .practitioner-focus-card {
+  min-height: 100%;
+  padding: 1.35rem;
+  border: 1px solid var(--modern-line);
+  border-radius: 12px;
+  background: var(--modern-muted);
+}
+.site-main--refined .practitioner-focus-card h3 { margin: 0 0 .55rem; color: var(--navy-950); font-size: 1.05rem; line-height: 1.35; }
+.site-main--refined .practitioner-focus-card p { margin: 0; color: var(--ink-secondary); font-size: .94rem; line-height: 1.65; }
+.site-main--refined .practitioner-profile__details {
+  position: sticky;
+  top: 6.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--modern-line);
+  border-radius: var(--modern-radius);
+  background: #fff;
+  box-shadow: var(--modern-shadow);
+}
+.site-main--refined .practitioner-profile__details h2 { font-size: 1.35rem; }
+.site-main--refined .practitioner-profile__details dl { display: grid; gap: 1rem; margin: 0 0 1.5rem; }
+.site-main--refined .practitioner-profile__details dl > div { padding-bottom: 1rem; border-bottom: 1px solid var(--modern-line); }
+.site-main--refined .practitioner-profile__details dl > div:last-child { padding-bottom: 0; border-bottom: 0; }
+.site-main--refined .practitioner-profile__details dt { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.site-main--refined .practitioner-profile__details dd { margin: .28rem 0 0; color: var(--navy-950); font-size: .95rem; font-weight: 600; line-height: 1.45; }
+.site-main--refined .practitioner-profile__details .button { width: 100%; justify-content: center; }
+
+@media (max-width: 640px) {
+  .site-main--refined .section { padding-block: 3.25rem; }
+  .site-main--refined .section-header { margin-bottom: 1.75rem; }
+  .site-main--refined .hero__grid { padding-block: 3.25rem; gap: 2.25rem; }
+  .site-main--refined .hero h1 { font-size: clamp(2.25rem, 11vw, 3rem); }
+  .site-main--refined .hero-typing-dynamic-line {
+    white-space: nowrap;
+    min-height: 1.35em;
+  }
+  .site-main--refined .hero__actions { gap: .75rem; }
+  .site-main--refined .hero__actions .button { width: 100%; }
+  .site-main--refined .trust-bar li { min-height: 3.75rem; }
+  .site-main--refined .practice-card,
+  .site-main--refined .process-card { padding: 1.35rem; }
+  .site-main--refined .practitioner-hero__grid,
+  .site-main--refined .practitioner-profile__grid { grid-template-columns: 1fr; }
+  .site-main--refined .practitioner-hero__grid { padding-block: 3.25rem; }
+  .site-main--refined .practitioner-hero__portrait { width: min(100%, 22rem); order: -1; }
+  .site-main--refined .practitioner-hero__actions .button { width: 100%; }
+  .site-main--refined .practitioner-profile__focus-grid { grid-template-columns: 1fr; }
+  .site-main--refined .practitioner-profile__details { position: static; }
+}
+@media (max-width: 640px) {
+  .site-main--refined { --section-space: 2.5rem; }
+  .site-main--refined .section-header { margin-bottom: 1.5rem; }
+  .site-main--refined .hero__content > p { font-size: .98rem; }
+  .site-main--refined .card-grid { grid-template-columns: 1fr; }
+  .site-main--refined .trust-bar li { min-height: 3.25rem; }
+  .site-main--refined .contact-form .button { width: 100%; }
+  .site-main--refined .contact-form :is(input, select, textarea) { font-size: 16px; }
+  .site-main--refined .process-grid { gap: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-main--refined .hero-typing-cursor { display: none; }
+}
+
+.indian-lawyers-geelong-page .geelong-meet-ajay-section .image-text {
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.indian-lawyers-geelong-page .geelong-meet-ajay-section .image-text__content h2 {
+  margin-bottom: 1.25rem;
+}
+
+.indian-lawyers-geelong-page .geelong-meet-ajay-section .prose {
+  max-width: none;
+}
+
+.indian-lawyers-geelong-page .geelong-services-grid {
+  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.site-main--refined .indian-lawyers-geelong-page #legal-services .service-text-block {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.indian-lawyers-geelong-page #legal-services .service-text-block h3 {
+  font-size: clamp(1.28rem, 2.1vw, 1.5rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+}
+
+.indian-lawyers-geelong-page #legal-services .service-text-block p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.indian-lawyers-geelong-page #legal-services .service-text-block p + p {
+  margin-top: 1rem;
+}
+
+.indian-lawyers-geelong-page #legal-services .section-header {
+  max-width: none;
+}
+
+.indian-lawyers-geelong-page #legal-services .section-header p {
+  max-width: 52rem;
+}
+
+.indian-lawyers-geelong-page .service-text-block .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.indian-lawyers-geelong-page .geelong-why-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.indian-lawyers-geelong-page .trust-bar--geelong-hub .trust-bar__label {
+  font-size: clamp(0.82rem, 1.1vw, 0.92rem);
+  line-height: 1.35;
+}
+
+.indian-lawyers-geelong-page .geelong-how-to-choose-grid {
+  align-items: center;
+}
+
+.indian-lawyers-geelong-page .geelong-choose-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 1.5rem 1.65rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.indian-lawyers-geelong-page #area-help.section--navy {
+  padding-block: clamp(2rem, 4vw, 2.75rem);
+}
+
+/* Indian lawyers hub — how-to-choose (Melbourne + Geelong) */
+.hub-lawyer-choose-section .hub-lawyer-choose-grid {
+  align-items: center;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-intro .contact-intro-lead {
+  max-width: 36rem;
+  margin-bottom: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-intro .contact-intro-text {
+  max-width: 36rem;
+  margin-bottom: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-panel {
+  padding: clamp(1.35rem, 2.5vw, 1.85rem) clamp(1.5rem, 3vw, 2rem);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-panel__label {
+  margin: 0 0 1.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__item:first-child {
+  padding-top: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.15rem;
+  border-radius: 50%;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-200);
+  color: var(--brand-blue);
+  font-size: 0.72rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__question {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--navy-950);
+}
+
+.hub-lawyer-choose-section .hub-lawyer-choose-qa__answer {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 1100px) {
+  .indian-lawyers-geelong-page .geelong-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-geelong-page .geelong-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shepparton hub — layout */
+.indian-lawyers-shepparton-page .shepparton-meet-ajay-section .image-text,
+.indian-lawyers-ballarat-page .shepparton-meet-ajay-section .image-text {
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.indian-lawyers-shepparton-page .shepparton-meet-ajay-section .image-text__content h2,
+.indian-lawyers-ballarat-page .shepparton-meet-ajay-section .image-text__content h2 {
+  margin-bottom: 1.25rem;
+}
+
+.indian-lawyers-shepparton-page .shepparton-meet-ajay-section .prose,
+.indian-lawyers-ballarat-page .shepparton-meet-ajay-section .prose {
+  max-width: none;
+}
+
+.indian-lawyers-shepparton-page .shepparton-services-grid,
+.indian-lawyers-ballarat-page .shepparton-services-grid {
+  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.site-main--refined .indian-lawyers-shepparton-page #legal-services .service-text-block,
+.site-main--refined .indian-lawyers-ballarat-page #legal-services .service-text-block {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.indian-lawyers-shepparton-page #legal-services .service-text-block h3,
+.indian-lawyers-ballarat-page #legal-services .service-text-block h3 {
+  font-size: clamp(1.28rem, 2.1vw, 1.5rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+}
+
+.indian-lawyers-shepparton-page #legal-services .service-text-block p,
+.indian-lawyers-ballarat-page #legal-services .service-text-block p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.indian-lawyers-shepparton-page #legal-services .service-text-block p + p,
+.indian-lawyers-ballarat-page #legal-services .service-text-block p + p {
+  margin-top: 1rem;
+}
+
+.indian-lawyers-shepparton-page #legal-services .section-header,
+.indian-lawyers-ballarat-page #legal-services .section-header {
+  max-width: none;
+}
+
+.indian-lawyers-shepparton-page #legal-services .section-header p,
+.indian-lawyers-ballarat-page #legal-services .section-header p {
+  max-width: 52rem;
+}
+
+.indian-lawyers-shepparton-page .service-text-block .eyebrow,
+.indian-lawyers-ballarat-page .service-text-block .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.indian-lawyers-shepparton-page .shepparton-why-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.indian-lawyers-ballarat-page .shepparton-why-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+}
+
+.indian-lawyers-bendigo-page .shepparton-why-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.45rem);
+}
+
+.indian-lawyers-ballarat-page #why-choose .service-text-block {
+  padding: clamp(1.15rem, 2vw, 1.35rem) clamp(1.1rem, 1.85vw, 1.25rem);
+}
+
+.indian-lawyers-ballarat-page #why-choose .service-text-block h3 {
+  font-size: clamp(1.05rem, 1.45vw, 1.18rem);
+  line-height: 1.35;
+}
+
+.indian-lawyers-shepparton-page .trust-bar--shepparton-hub .trust-bar__label,
+.indian-lawyers-ballarat-page .trust-bar--ballarat-hub .trust-bar__label,
+.indian-lawyers-tarneit-page .trust-bar--ballarat-hub .trust-bar__label,
+.indian-lawyers-bendigo-page .trust-bar--bendigo-hub .trust-bar__label {
+  font-size: clamp(0.82rem, 1.1vw, 0.92rem);
+  line-height: 1.35;
+}
+
+.indian-lawyers-shepparton-page .shepparton-how-to-choose-grid,
+.indian-lawyers-ballarat-page .shepparton-how-to-choose-grid {
+  align-items: center;
+}
+
+.indian-lawyers-shepparton-page .shepparton-choose-panel,
+.indian-lawyers-ballarat-page .shepparton-choose-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: 1.5rem 1.65rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.indian-lawyers-shepparton-page .shepparton-choose-points,
+.indian-lawyers-ballarat-page .shepparton-choose-points {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+  gap: 1rem;
+}
+
+@media (max-width: 1100px) {
+  .indian-lawyers-shepparton-page .shepparton-why-grid,
+  .indian-lawyers-ballarat-page .shepparton-why-grid,
+.indian-lawyers-bendigo-page .shepparton-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-shepparton-page .shepparton-why-grid,
+  .indian-lawyers-ballarat-page .shepparton-why-grid,
+.indian-lawyers-bendigo-page .shepparton-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shepparton — tighter gap between sections */
+.site-main--refined .indian-lawyers-shepparton-page .section,
+.site-main--refined .indian-lawyers-ballarat-page .section {
+  padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+
+.site-main--refined .indian-lawyers-shepparton-page .section + .section,
+.site-main--refined .indian-lawyers-ballarat-page .section + .section {
+  padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
+}
+
+.site-main--refined .indian-lawyers-shepparton-page .section-header,
+.site-main--refined .indian-lawyers-ballarat-page .section-header {
+  margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.site-main--refined .indian-lawyers-shepparton-page .client-testimonials-section,
+.site-main--refined .indian-lawyers-ballarat-page .client-testimonials-section {
+  padding-block: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.indian-lawyers-shepparton-page #how-to-choose,
+.indian-lawyers-ballarat-page #how-to-choose {
+  padding-block-end: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+.indian-lawyers-shepparton-page #how-to-choose + #why-choose,
+.indian-lawyers-ballarat-page #how-to-choose + #why-choose {
+  padding-block-start: clamp(0.35rem, 0.85vw, 0.5rem);
+}
+
+.indian-lawyers-shepparton-page #india-australia-matters,
+.indian-lawyers-ballarat-page #india-australia-matters {
+  padding-block-end: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+.indian-lawyers-shepparton-page #india-australia-matters + #courts-and-processes,
+.indian-lawyers-ballarat-page #india-australia-matters + #courts-and-processes {
+  padding-block-start: clamp(0.35rem, 0.85vw, 0.5rem);
+}
+
+/* Shepparton — card grids (India/Australia + courts) */
+.shepparton-card-section .section-header {
+  max-width: 52rem;
+}
+
+.shepparton-card-section .section-header p {
+  max-width: none;
+}
+
+.indian-lawyers-shepparton-page .shepparton-card-grid,
+.indian-lawyers-ballarat-page .shepparton-card-grid,
+.indian-lawyers-bendigo-page .bendigo-india-australia-grid,
+.indian-lawyers-tarneit-page .shepparton-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2.5vw, 1.65rem);
+  margin-top: clamp(1.15rem, 2.5vw, 1.65rem);
+}
+
+.indian-lawyers-tarneit-page .shepparton-services-grid {
+  gap: clamp(1.75rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block {
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block h3 {
+  font-size: clamp(1.28rem, 2.1vw, 1.5rem);
+  line-height: 1.32;
+  margin: 0 0 1rem;
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block p {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.indian-lawyers-tarneit-page #legal-services .service-text-block p + p {
+  margin-top: 1rem;
+}
+
+.indian-lawyers-tarneit-page #legal-services .section-header {
+  max-width: none;
+}
+
+.indian-lawyers-tarneit-page #legal-services .section-header p {
+  max-width: 52rem;
+}
+
+.indian-lawyers-tarneit-page .service-text-block .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+}
+
+.indian-lawyers-tarneit-page .shepparton-why-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+}
+
+.indian-lawyers-tarneit-page #why-choose .service-text-block {
+  padding: clamp(1.15rem, 2vw, 1.35rem) clamp(1.1rem, 1.85vw, 1.25rem);
+}
+
+.indian-lawyers-tarneit-page #why-choose .service-text-block h3 {
+  font-size: clamp(1.05rem, 1.45vw, 1.18rem);
+  line-height: 1.35;
+}
+
+.indian-lawyers-tarneit-page .section {
+  padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+
+.indian-lawyers-tarneit-page .section + .section {
+  padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
+}
+
+.indian-lawyers-tarneit-page .section-header {
+  margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.indian-lawyers-tarneit-page .client-testimonials-section {
+  padding-block: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.indian-lawyers-tarneit-page #india-australia-matters {
+  padding-block-end: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+@media (max-width: 1100px) {
+  .indian-lawyers-tarneit-page .shepparton-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-tarneit-page .shepparton-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Truganina — approach cards in two rows (2×2) on desktop */
+.indian-lawyers-truganina-page #our-approach .shepparton-why-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+}
+
+.indian-lawyers-truganina-page #our-approach .service-text-block {
+  padding: clamp(1.15rem, 2vw, 1.35rem) clamp(1.1rem, 1.85vw, 1.25rem);
+}
+
+.indian-lawyers-truganina-page #our-approach .service-text-block h3 {
+  font-size: clamp(1.05rem, 1.45vw, 1.18rem);
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-truganina-page #our-approach .shepparton-why-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.indian-lawyers-truganina-page #choosing-a-lawyer.truganina-choose-lawyer-section {
+  padding-block: clamp(1.5rem, 2.75vw, 2.25rem);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-grid {
+  align-items: stretch;
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.indian-lawyers-truganina-page #choosing-a-lawyer .contact-intro-main h2 {
+  margin-bottom: 0.35rem;
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.15rem, 2vw, 1.45rem) clamp(1.15rem, 1.85vw, 1.35rem);
+  background: var(--warm-50, #f8f6f3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-panel__label {
+  margin: 0 0 0.85rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--navy-700, #1e3a5f);
+}
+
+.indian-lawyers-truganina-page #choosing-a-lawyer .shepparton-choose-points {
+  grid-template-columns: 1fr;
+  margin-top: 0;
+  gap: 0.65rem;
+  padding-left: 1.15rem;
+}
+
+.indian-lawyers-truganina-page #choosing-a-lawyer .shepparton-choose-points li {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+  max-width: 56rem;
+  margin: clamp(1.25rem, 2.5vw, 1.75rem) auto 0;
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes .service-text-block {
+  padding: clamp(1rem, 1.75vw, 1.2rem) clamp(1rem, 1.65vw, 1.15rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes .service-text-block h3 {
+  font-size: clamp(1rem, 1.35vw, 1.1rem);
+  line-height: 1.35;
+  margin-bottom: 0.5rem;
+}
+
+.indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes .service-text-block p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 900px) {
+  .indian-lawyers-truganina-page .truganina-choose-lawyer-footnotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+.indian-lawyers-truganina-page .truganina-challenges-table-wrap {
+  max-width: none;
+  margin-top: 0.25rem;
+}
+
+.indian-lawyers-truganina-page .truganina-challenges-closing {
+  max-width: 52rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.shepparton-topic-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  padding: clamp(1.35rem, 2.5vw, 1.75rem);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.shepparton-india-australia-section .shepparton-topic-card {
+  background: var(--surface-alt);
+}
+
+.shepparton-topic-card:hover {
+  border-color: var(--blue-200);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.shepparton-topic-card .eyebrow {
+  display: inline-block;
+  margin-bottom: 0.55rem;
+}
+
+.shepparton-topic-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+  line-height: 1.32;
+  color: var(--navy-950);
+}
+
+.shepparton-topic-card p {
+  margin: 0;
+  flex: 1;
+  font-size: 0.98rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.indian-lawyers-shepparton-page .shepparton-card-section__footnote,
+.indian-lawyers-ballarat-page .shepparton-card-section__footnote {
+  max-width: 52rem;
+  margin: clamp(1.1rem, 2.25vw, 1.5rem) 0 0;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.indian-lawyers-shepparton-page .shepparton-courts-path,
+.indian-lawyers-ballarat-page .shepparton-courts-path {
+  max-width: 52rem;
+  margin-top: clamp(1.35rem, 2.75vw, 1.85rem);
+}
+
+.shepparton-civil-path-intro {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.shepparton-civil-path-list {
+  margin: 0;
+  padding-left: 1.35rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  list-style-type: decimal;
+}
+
+.shepparton-civil-path-list li {
+  padding-left: 0.35rem;
+}
+
+.shepparton-civil-path-list li + li {
+  margin-top: 0.65rem;
+}
+
+@media (max-width: 900px) {
+  .indian-lawyers-shepparton-page .shepparton-card-grid,
+  .indian-lawyers-ballarat-page .shepparton-card-grid,
+  .indian-lawyers-bendigo-page .bendigo-india-australia-grid,
+  .indian-lawyers-tarneit-page .shepparton-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.indian-lawyers-bendigo-page #india-australia-matters .shepparton-topic-card p {
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.indian-lawyers-bendigo-page #india-australia-matters .shepparton-topic-card p a {
+  font-weight: 500;
+}
+
+/* Bendigo — Meet Ajay: pull text closer to portrait */
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text {
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: clamp(1.1rem, 2.25vw, 1.75rem);
+  align-items: start;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__media--portrait {
+  width: min(100%, 21rem);
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__content h2 {
+  margin-bottom: 0.85rem;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .prose {
+  max-width: none;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .prose p + p {
+  margin-top: 0.85rem;
+}
+
+.indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__action {
+  margin-top: 1.35rem;
+}
+
+@media (max-width: 960px) {
+  .indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .indian-lawyers-bendigo-page .shepparton-meet-ajay-section .image-text__media--portrait {
+    justify-self: center;
+    width: min(100%, 19rem);
+  }
+}
+
+/* Bendigo — consultation: row 1 = three cards, row 2 = documents */
+.indian-lawyers-bendigo-page #consultation .service-detail-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.75vw, 1.25rem);
+  align-items: stretch;
+}
+
+.indian-lawyers-bendigo-page #consultation .bendigo-consultation-documents {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1024px) {
+  .indian-lawyers-bendigo-page #consultation .service-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-bendigo-page #consultation .service-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bendigo — consultation documents list (matches content brief: simple bullets) */
+
+.indian-lawyers-bendigo-page .bendigo-documents-list {
+  margin: 1rem 0 0;
+  padding-left: 1.35rem;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.indian-lawyers-bendigo-page .bendigo-documents-list li {
+  padding-left: 0.35rem;
+  font-weight: 400;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.indian-lawyers-bendigo-page .bendigo-documents-list li + li {
+  margin-top: 0.5rem;
+}
+
+.indian-lawyers-bendigo-page .bendigo-documents-list li::marker {
+  color: var(--navy-950);
+}
+
+/* Bendigo — tighter footer: Speak with us + Melbourne office */
+.site-main--refined .indian-lawyers-bendigo-page #faqs.section {
+  padding-bottom: clamp(1rem, 2vw, 1.35rem);
+}
+
+.site-main--refined .indian-lawyers-bendigo-page #speak-with-us.cta-section {
+  padding-block: clamp(1.75rem, 3.5vw, 2.35rem) clamp(1rem, 2vw, 1.35rem);
+}
+
+.indian-lawyers-bendigo-page #speak-with-us .cta-section__text p + p {
+  margin-top: 0.5rem;
+}
+
+.indian-lawyers-bendigo-page #speak-with-us .cta-section__content h2 {
+  margin-bottom: 0.85rem;
+}
+
+.site-main--refined .indian-lawyers-bendigo-page #office.bendigo-office-section.section {
+  padding-top: clamp(1rem, 2vw, 1.35rem);
+}
+
+.indian-lawyers-melbourne-page .melbourne-hub-region-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 2rem;
+  margin-top: 1rem;
+}
+
+.indian-lawyers-melbourne-page .melbourne-hub-region-links__col {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.75;
+}
+
+.indian-lawyers-melbourne-page .melbourne-hub-region-links__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  color: var(--brand-blue);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.indian-lawyers-melbourne-page .melbourne-hub-region-links__link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-melbourne-page .melbourne-hub-region-links {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tarneit — India / Australia matters (card grid + full-width property table) */
+.indian-lawyers-tarneit-page #india-australia-matters .tarneit-india-australia-property-card {
+  grid-column: 1 / -1;
+  background: var(--white);
+}
+
+.indian-lawyers-tarneit-page #india-australia-matters .shepparton-topic-card p + p {
+  margin-top: 0.75rem;
+}
+
+.indian-lawyers-tarneit-page #india-australia-matters .tarneit-india-australia-steps {
+  margin: 0.85rem 0 0;
+  max-width: 40rem;
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table-wrap {
+  margin-top: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table {
+  width: 100%;
+  min-width: 28rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table thead th {
+  padding: 0.85rem 1.15rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy-950);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody th {
+  width: 42%;
+  padding: 0.9rem 1.15rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody td {
+  padding: 0.9rem 1.15rem;
+  color: var(--ink-secondary);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody tr:last-child th,
+.indian-lawyers-tarneit-page .tarneit-india-property-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  .indian-lawyers-tarneit-page .tarneit-india-property-table thead {
+    display: none;
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table,
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody,
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tr {
+    display: block;
+    min-width: 0;
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody th {
+    display: block;
+    width: auto;
+    padding-bottom: 0.35rem;
+    border-bottom: none;
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody td {
+    display: block;
+    padding-top: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .indian-lawyers-tarneit-page .tarneit-india-property-table tbody tr:last-child td {
+    border-bottom: none;
+    padding-bottom: 0.65rem;
+  }
+}
+
+/* Criminal service detail pages — tighter gaps between stacked sections */
+.assault-lawyer-melbourne-page .section,
+.police-interview-lawyer-melbourne-page .section,
+.drug-offence-lawyer-melbourne-page .section {
+  padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+
+.assault-lawyer-melbourne-page .section + .section,
+.police-interview-lawyer-melbourne-page .section + .section,
+.drug-offence-lawyer-melbourne-page .section + .section {
+  padding-block-start: clamp(0.4rem, 0.9vw, 0.6rem);
+}
+
+.assault-lawyer-melbourne-page .section-header,
+.police-interview-lawyer-melbourne-page .section-header,
+.drug-offence-lawyer-melbourne-page .section-header {
+  margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+}
+
+.police-interview-lawyer-melbourne-page .trust-bar + .section,
+.drug-offence-lawyer-melbourne-page .trust-bar + .section {
+  padding-block-start: clamp(0.75rem, 1.5vw, 1.15rem);
+}
+
+.drug-offence-lawyer-melbourne-page .section h2 {
+  margin-top: 0;
+}
+
+.police-interview-lawyer-melbourne-page .related-services-section.section {
+  padding-block: clamp(1rem, 2vw, 1.5rem);
+}
+
+.assault-lawyer-melbourne-page .section h2 {
+  margin-top: 0;
+}
+
+/* Doc intro directly under H1 in the dark hero */
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro {
+  margin-top: 1.15rem;
+  max-width: 44rem;
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro p {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.1vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro p + p {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro .assault-doc-lead {
+  font-size: clamp(1.04rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.assault-lawyer-melbourne-page .hero .assault-doc-hero-intro strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose > h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose .assault-doc-lead {
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose > h2 + .assault-doc-lead,
+.assault-lawyer-melbourne-page .assault-doc-prose h2 + .assault-doc-lead {
+  margin-top: 0.85rem;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-prose a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-ordered-list {
+  margin: 1rem 0 0;
+  padding-left: 1.35rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-ordered-list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-doc-list-tight {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .assault-doc-list-compact {
+  margin-top: 0.5rem;
+}
+
+.assault-lawyer-melbourne-page .assault-court-process {
+  max-width: min(48rem, 100%);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__timeline {
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__step {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  position: relative;
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 1.125rem;
+  top: 2.65rem;
+  bottom: -1rem;
+  width: 2px;
+  background: color-mix(in srgb, var(--brand-blue) 25%, var(--line));
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__marker {
+  flex-shrink: 0;
+  width: 2.35rem;
+  height: 2.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  background: linear-gradient(145deg, var(--navy-900), var(--brand-blue));
+  box-shadow: 0 4px 14px rgb(10 27 50 / 12%);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card {
+  padding: 1.1rem 1.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 18px rgb(10 27 50 / 4%);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card p {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+}
+
+.assault-lawyer-melbourne-page .assault-court-process__card a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+@media (max-width: 640px) {
+  .assault-lawyer-melbourne-page .assault-court-process__step {
+    gap: 0.75rem;
+  }
+
+  .assault-lawyer-melbourne-page .assault-court-process__card {
+    padding: 1rem;
+  }
+}
+
+.assault-lawyer-melbourne-page .assault-consequences {
+  max-width: min(72rem, 100%);
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.15rem 1.2rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 18px rgb(10 27 50 / 4%);
+  border-top: 3px solid color-mix(in srgb, var(--brand-blue) 65%, var(--navy-900));
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card p {
+  margin: 0;
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.assault-lawyer-melbourne-page .assault-consequences__card a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+@media (max-width: 960px) {
+  .assault-lawyer-melbourne-page .assault-consequences__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--navy-950);
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose h2 + .assault-legacy-lead,
+.assault-lawyer-melbourne-page .assault-legacy-prose .eyebrow + h2 + .assault-legacy-lead {
+  margin-top: 0.85rem;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose p.assault-legacy-lead {
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose .points-list {
+  margin-top: 1rem;
+}
+
+.assault-lawyer-melbourne-page .assault-legacy-prose--after-grid {
+  max-width: 52rem;
+  margin: 2rem auto 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table-wrap {
+  margin-top: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table thead th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy-950);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table tbody th {
+  width: 22%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table tbody td {
+  padding: 0.9rem 1rem;
+  color: var(--ink-secondary);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.assault-lawyer-melbourne-page .assault-charges-table tbody tr:last-child th,
+.assault-lawyer-melbourne-page .assault-charges-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Drug offence lawyer Melbourne — content review draft */
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro {
+  margin-top: 0.85rem;
+  max-width: 44rem;
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro p {
+  margin: 0;
+  font-size: clamp(1.02rem, 1.1vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro p + p {
+  margin-top: 0.55rem;
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro .drug-doc-lead {
+  font-size: clamp(1.04rem, 1.15vw, 1.1rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.drug-offence-lawyer-melbourne-page .hero .drug-doc-hero-intro a {
+  font-weight: 500;
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose > h2 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--navy-950);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose p {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose .drug-doc-lead {
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose > h2 + .drug-doc-lead,
+.drug-offence-lawyer-melbourne-page .drug-doc-prose h2 + .drug-doc-lead {
+  margin-top: 0.85rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-prose a {
+  font-weight: 500;
+  color: var(--link);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list {
+  margin: 1rem 0 0;
+  padding-left: 1.35rem;
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-list-tight {
+  margin-top: 0.75rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-defence-list {
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-defence-list li {
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list li + li {
+  margin-top: 0.65rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-doc-ordered-list li strong {
+  margin-right: 0.2rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table-wrap {
+  margin-top: 1.15rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table-wrap--compact {
+  margin-top: 0.85rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table--two-col {
+  min-width: 20rem;
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table thead th {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--navy-950);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody th {
+  width: 28%;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody td {
+  padding: 0.9rem 1rem;
+  color: var(--ink-secondary);
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  background: var(--white);
+}
+
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody tr:last-child th,
+.drug-offence-lawyer-melbourne-page .drug-charges-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Contract dispute lawyer Melbourne — tighter gap between intro and matters list */
+.contract-dispute-lawyer-melbourne-page #breach-of-contract-advice.section {
+  padding-block-end: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+.contract-dispute-lawyer-melbourne-page #contract-disputes.section {
+  padding-block-start: clamp(0.5rem, 1vw, 0.85rem);
+}
+
+.contract-dispute-lawyer-melbourne-page .section {
+  padding-block: clamp(1.35rem, 2.5vw, 2.1rem);
+}
+
+.contract-dispute-lawyer-melbourne-page .section + .section {
+  padding-block-start: clamp(0.45rem, 1vw, 0.7rem);
+}
+
+.contract-dispute-lawyer-melbourne-page .cta-section {
+  padding-block: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+/* Child custody lawyer Melbourne — hero form & tighter section spacing */
+.child-custody-lawyer-melbourne-page .section {
+  padding-block: clamp(1.25rem, 2.25vw, 1.85rem);
+}
+
+.child-custody-lawyer-melbourne-page .section + .section {
+  padding-block-start: clamp(0.35rem, 0.85vw, 0.55rem);
+}
+
+.child-custody-lawyer-melbourne-page .section-header {
+  margin-bottom: clamp(0.65rem, 1.25vw, 0.9rem);
+}
+
+.child-custody-lawyer-melbourne-page #legal-advice.section {
+  padding-block-end: clamp(0.25rem, 0.6vw, 0.45rem);
+}
+
+.child-custody-lawyer-melbourne-page #matters.section {
+  padding-block-start: clamp(0.2rem, 0.5vw, 0.4rem);
+}
+
+.child-custody-lawyer-melbourne-page #matters .section-header {
+  margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
+}
+
+/* Homepage — footer stack spacing (CTA → office → FAQ → reviews → stories → insights) */
+.homepage-page #faq.section {
+  padding-block-end: clamp(0.45rem, 1vw, 0.7rem);
+  padding-block-start: clamp(0.85rem, 1.75vw, 1.2rem);
+}
+
+.homepage-page .homepage-office-section.section {
+  padding-block: clamp(1.35rem, 2.5vw, 2rem);
+  background: linear-gradient(180deg, #f3f7fc 0%, #f8fafc 100%);
+  border-block: 1px solid rgba(11, 26, 54, 0.12);
+}
+
+.homepage-page .cta-section {
+  padding-block-start: clamp(1.35rem, 2.5vw, 2rem);
+}
+
+.homepage-page .client-video-stories-section {
+  padding-block: clamp(0.85rem, 1.75vw, 1.2rem) clamp(0.35rem, 0.85vw, 0.5rem);
+}
+
+.homepage-page .legal-insights-section {
+  padding-block: clamp(0.25rem, 0.6vw, 0.45rem) clamp(0.65rem, 1.25vw, 0.85rem);
+}
+
+.homepage-page .homepage-google-reviews-section {
+  padding-block: clamp(2rem, 4vw, 2.75rem) clamp(0.65rem, 1.25vw, 0.9rem);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 55%);
+}
+
+.homepage-page .homepage-google-reviews-section + .client-video-stories-section {
+  padding-block-start: clamp(0.85rem, 1.75vw, 1.15rem);
+}
+
+.homepage-google-reviews-section__header {
+  max-width: 40rem;
+  margin: 0 auto clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.homepage-google-reviews-section__header h2 {
+  margin: 0;
+  color: var(--navy-950);
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.homepage-google-reviews-section__header h2::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: 0.85rem auto 0;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.homepage-google-reviews-carousel {
+  position: relative;
+  padding-inline: clamp(2.5rem, 5vw, 3.25rem);
+}
+
+.homepage-google-reviews-carousel__viewport {
+  overflow: hidden;
+}
+
+.homepage-google-reviews-carousel__track {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.25rem);
+  align-items: stretch;
+}
+
+.homepage-google-reviews-carousel__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--navy-950);
+  font-size: 1.35rem;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgb(11 26 54 / 8%);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.homepage-google-reviews-carousel__arrow:hover:not(:disabled) {
+  border-color: rgb(11 26 54 / 22%);
+  box-shadow: 0 4px 12px rgb(11 26 54 / 12%);
+}
+
+.homepage-google-reviews-carousel__arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.homepage-google-reviews-carousel__arrow--prev {
+  left: 0;
+}
+
+.homepage-google-reviews-carousel__arrow--next {
+  right: 0;
+}
+
+.homepage-google-review-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 17rem;
+  padding: 1.25rem 1.25rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  box-shadow: 0 4px 18px rgb(11 26 54 / 6%);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.homepage-google-review-card:hover {
+  border-color: rgb(26 115 232 / 35%);
+  box-shadow: 0 8px 24px rgb(11 26 54 / 10%);
+}
+
+.homepage-google-review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.85rem;
+}
+
+.homepage-google-review-card__stars {
+  display: inline-flex;
+  gap: 0.1rem;
+  color: #f4b400;
+}
+
+.homepage-google-review-card__text {
+  flex: 1;
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.homepage-google-review-card__read-more {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-blue);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.homepage-google-review-card__read-more:hover {
+  text-decoration: underline;
+}
+
+.homepage-google-review-card__divider {
+  margin: 1rem 0 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.homepage-google-review-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.homepage-google-review-card__avatar {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--navy-950);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.homepage-google-review-card__author {
+  margin: 0;
+  color: var(--navy-950);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.homepage-google-review-card__meta {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.homepage-google-reviews-section__cta-wrap {
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  text-align: center;
+}
+
+.homepage-google-reviews-section__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy-950);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgb(11 26 54 / 10%);
+  transition:
+    filter 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.homepage-google-reviews-section__cta:hover {
+  filter: brightness(1.03);
+  box-shadow: 0 4px 14px rgb(11 26 54 / 14%);
+}
+
+.legal-insights-panel__card-footer {
+  border-top: 0;
+  padding-top: 0.35rem;
+}
+
+.legal-insights-panel__learn-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.legal-insights-panel__learn-more::after {
+  content: "→";
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.legal-insights-panel__learn-more:hover {
+  text-decoration: underline;
+}
+
+.client-video-stories-section__header {
+  max-width: 40rem;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.client-video-stories-section__eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-blue);
+  margin: 0 0 0.65rem;
+}
+
+.client-video-stories-section__header h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-serif);
+  color: var(--navy-950);
+}
+
+.client-video-stories-section__intro {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.client-video-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 1.35rem);
+}
+
+.client-video-stories-section__footer {
+  margin: clamp(1.35rem, 2.5vw, 1.75rem) 0 0;
+  text-align: center;
+}
+
+.client-video-stories-section__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy-950);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(11 26 54 / 6%);
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.client-video-stories-section__cta:hover {
+  border-color: rgb(11 26 54 / 22%);
+  background: #f8fafc;
+  box-shadow: 0 2px 6px rgb(11 26 54 / 8%);
+}
+
+.client-video-stories-section__cta-arrow {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+.client-video-stories-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.client-video-stories__thumb,
+.client-video-stories__iframe {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: 0;
+  background: var(--navy-950);
+  cursor: pointer;
+}
+
+.client-video-stories__thumb--link {
+  text-decoration: none;
+}
+
+.client-video-stories__thumb-img,
+.client-video-stories__thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.client-video-stories__thumb-placeholder {
+  background: var(--navy-950);
+}
+
+.client-video-stories__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11, 26, 54, 0.25);
+  pointer-events: none;
+}
+
+.client-video-stories__play-bg {
+  fill: #212121;
+  fill-opacity: 0.8;
+}
+
+.client-video-stories__play-icon {
+  fill: #fff;
+}
+
+.client-video-stories__youtube-label {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.55rem;
+  z-index: 1;
+  padding: 0.2rem 0.45rem;
+  border-radius: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(17, 17, 17, 0.82);
+  pointer-events: none;
+}
+
+.client-video-stories-card__summary {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.client-video-stories-card__name {
+  margin: 0.35rem 0 0;
+  font-weight: 700;
+  color: var(--navy-950);
+}
+
+.client-video-stories-card__role {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.legal-insights-section__header {
+  max-width: 52rem;
+  margin-bottom: clamp(1rem, 2vw, 1.35rem);
+}
+
+.legal-insights-section__header h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  color: var(--navy-950);
+}
+
+.legal-insights-section__intro {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink-secondary);
+}
+
+.legal-insights-panel {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.legal-insights-panel__title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--navy-950);
+}
+
+.legal-insights-panel__media {
+  position: relative;
+}
+
+.legal-insights-panel__category {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 1;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+  background: rgba(11, 26, 54, 0.88);
+  color: #fff;
+}
+
+.legal-insights-panel__card .blog-card__description {
+  min-height: 0;
+  -webkit-line-clamp: 2;
+}
+
+.legal-insights-panel__footer {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.legal-insights-panel__footer a {
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.legal-insights-panel__footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .client-video-stories-grid {
+    grid-template-columns: 1fr;
   }
 }

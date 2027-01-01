@@ -366,8 +366,15 @@ export function IndianLawyersBendigoLanding({
             intro={
               <>
                 Most court matters for Bendigo clients are heard at the Bendigo Law Courts, 188 Hargreaves Street.
-                It&apos;s one building with five courts and tribunals, so it helps to know which one your paperwork
-                mentions. Check your summons or notice, or ask us.
+                It&apos;s one building with{" "}
+                <a
+                  href="https://www.mcv.vic.gov.au/court/bendigo-law-courts"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  five courts and tribunals
+                </a>
+                , so it helps to know which one your paperwork mentions. Check your summons or notice, or ask us.
               </>
             }
           />
@@ -482,9 +489,15 @@ export function IndianLawyersBendigoLanding({
           </p>
           <p style={proseBody}>
             Under Victorian law, your lawyer must give you a written estimate of the total cost if your legal costs are
-            likely to be more than $750, not counting GST and disbursements. You also have a right to a written costs
-            estimate from the Legal Services Commissioner. If the estimate changes significantly, your lawyer must tell
-            you.
+            likely to be more than $750, not counting GST and disbursements. You can read more about{" "}
+            <a
+              href="https://lsbc.vic.gov.au/consumers/legal-costs-and-billing/get-your-lawyers-costs-writing"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              your right to a written costs estimate
+            </a>{" "}
+            from the Legal Services Commissioner. If the estimate changes significantly, your lawyer must tell you.
           </p>
           <p style={proseBody}>
             In your first consultation, you tell us what happened, and we go through your documents. Then we set out your

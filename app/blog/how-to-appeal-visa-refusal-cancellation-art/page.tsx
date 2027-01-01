@@ -187,7 +187,8 @@ export default function HowToAppealArtGuidePage() {
                   src="/images/cases/court-case-review.webp"
                   alt="How to Appeal a Visa Refusal or Cancellation to the ART"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

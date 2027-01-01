@@ -187,7 +187,8 @@ export default function DividingFinancesPropertyGuidePage() {
                   src="/images/legal-consultation-clarity.webp"
                   alt="Dividing Finances and Property After Separation in Australia"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

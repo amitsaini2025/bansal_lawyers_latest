@@ -132,17 +132,18 @@ export default function ParentingOrdersVsParentingPlansPage() {
               }}
             >
               <Image
-                src="/images/blog/parenting-orders-vs-parenting-plans-australia.jpg"
+                src="/images/blog/parenting-orders-vs-parenting-plans-australia.webp"
                 alt="Parenting orders vs parenting plans in Australia — Bansal Lawyers"
-                width={1024}
-                height={580}
+                width={896}
+                height={508}
                 style={{
                   width: "100%",
                   height: "auto",
                   display: "block",
                   objectFit: "cover",
                 }}
-                priority
+                fetchPriority="high"
+                loading="eager"
               />
             </div>
 

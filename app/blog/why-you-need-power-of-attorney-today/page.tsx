@@ -184,7 +184,8 @@ export default function WhyYouNeedPowerOfAttorneyTodayPage() {
                   src="/images/melbourne-legal-chambers.webp"
                   alt="The Importance of Having a Power of Attorney Today"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

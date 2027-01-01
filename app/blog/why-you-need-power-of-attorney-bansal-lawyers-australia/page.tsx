@@ -171,7 +171,8 @@ export default function PowerOfAttorneyGuidePage() {
                   display: "block",
                   objectFit: "cover",
                 }}
-                priority
+                fetchPriority="high"
+                loading="eager"
               />
             </div>
 

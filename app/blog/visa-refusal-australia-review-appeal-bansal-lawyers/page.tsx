@@ -230,7 +230,8 @@ export default function VisaRefusalReviewAppealPage() {
                   alt="Facing a Visa Refusal - Bansal Lawyers Decision Review and Appeal"
                   width={900}
                   height={480}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{
                     width: "100%",
                     height: "auto",

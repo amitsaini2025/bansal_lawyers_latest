@@ -15,7 +15,7 @@ export const blogArticles: BlogArticle[] = [
     description:
       "Learn how to resolve a civil dispute in Victoria: assess your claim, send a letter of demand, negotiate, mediate, then go to VCAT or court if needed.",
     href: "/blog/how-to-resolve-a-civil-dispute-in-victoria",
-    imageSrc: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg",
+    imageSrc: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.webp",
     imageAlt: "How to resolve a civil dispute in Victoria — Bansal Lawyers",
     publishedDate: "Dec 02, 2026",
     readTime: "14 min read",
@@ -29,7 +29,7 @@ export const blogArticles: BlogArticle[] = [
     description:
       "Bail application Victoria explained: how the tests work, what the second-strike rule means and what to prepare before your hearing. Correct as of Nov 2026.",
     href: "/blog/bail-in-victoria-bail-application-guide",
-    imageSrc: "/images/blog/bail-in-victoria-bail-application-guide.jpg",
+    imageSrc: "/images/blog/bail-in-victoria-bail-application-guide.webp",
     imageAlt:
       "Bail in Victoria — how a bail application works after recent reforms — Bansal Lawyers",
     publishedDate: "Nov 19, 2026",
@@ -44,7 +44,7 @@ export const blogArticles: BlogArticle[] = [
     description:
       "Property contract review Victoria: what to check in the Section 32, special conditions, title, cooling-off and settlement terms before you sign.",
     href: "/blog/property-contract-review-victoria",
-    imageSrc: "/images/blog/property-contract-review-victoria.jpg",
+    imageSrc: "/images/blog/property-contract-review-victoria.webp",
     imageAlt:
       "What to check before signing a property contract in Victoria — Bansal Lawyers",
     publishedDate: "Nov 16, 2026",
@@ -59,7 +59,7 @@ export const blogArticles: BlogArticle[] = [
     description:
       "Understand the difference between parenting orders and parenting plans in Australia, including enforceability, consent orders and changing arrangements.",
     href: "/blog/parenting-orders-vs-parenting-plans-australia",
-    imageSrc: "/images/blog/parenting-orders-vs-parenting-plans-australia.jpg",
+    imageSrc: "/images/blog/parenting-orders-vs-parenting-plans-australia.webp",
     imageAlt: "Parenting orders vs parenting plans in Australia — Bansal Lawyers",
     publishedDate: "Nov 12, 2026",
     readTime: "8 min read",

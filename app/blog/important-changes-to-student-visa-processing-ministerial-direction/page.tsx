@@ -189,7 +189,8 @@ export default function StudentVisaMinisterialDirectionPage() {
                   alt="Student visa processing under Ministerial Direction 115"
                   width={900}
                   height={480}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{
                     width: "100%",
                     height: "auto",

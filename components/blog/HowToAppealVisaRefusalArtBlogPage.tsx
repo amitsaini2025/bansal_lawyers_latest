@@ -144,7 +144,8 @@ export function HowToAppealVisaRefusalArtBlogPage() {
                   alt={HOW_TO_APPEAL_VISA_REFUSAL_ART_BLOG_TITLE}
                   width={1200}
                   height={675}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   sizes="(max-width: 900px) 100vw, 896px"
                   style={{
                     width: "100%",

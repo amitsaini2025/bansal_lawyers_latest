@@ -187,7 +187,8 @@ export default function NoiccVisaCancellationGuidePage() {
                   src="/images/cases/court-case-review.webp"
                   alt="What You Need to Know About NOICC Visa Cancellations in Australia"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

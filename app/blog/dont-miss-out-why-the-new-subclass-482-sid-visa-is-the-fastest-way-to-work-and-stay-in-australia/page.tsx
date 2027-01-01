@@ -235,7 +235,8 @@ export default function Subclass482SidVisaPage() {
                   alt="Subclass 482 Skills in Demand SID Visa Australia"
                   width={900}
                   height={480}
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{
                     width: "100%",
                     height: "auto",

@@ -1,10 +1,12 @@
-import { ADMIN_OTP_EMAIL, CONTENT_WRITER_EMAIL } from "@/lib/admin/otp";
-
 export type StaffRole = "admin" | "writer";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function parseWriterEmails(raw: string | undefined, adminEmail = ADMIN_OTP_EMAIL): string[] {
+export function adminOtpEmail(): string {
+  return (process.env.ADMIN_OTP_EMAIL ?? "").trim().toLowerCase();
+}
+
+export function parseWriterEmails(raw: string | undefined, adminEmail = adminOtpEmail()): string[] {
   const admin = adminEmail.trim().toLowerCase();
   const seen = new Set<string>();
   for (const part of (raw ?? "").split(",")) {
@@ -16,13 +18,14 @@ export function parseWriterEmails(raw: string | undefined, adminEmail = ADMIN_OT
 }
 
 export function writerEmails(): string[] {
-  return parseWriterEmails(`${CONTENT_WRITER_EMAIL},${process.env.CONTENT_WRITER_EMAILS ?? ""}`);
+  return parseWriterEmails(process.env.CONTENT_WRITER_EMAILS);
 }
 
 export function roleForEmail(email: string, writers: readonly string[] = writerEmails()): StaffRole | null {
   const normalized = email.trim().toLowerCase();
   if (!EMAIL.test(normalized)) return null;
-  if (normalized === ADMIN_OTP_EMAIL.toLowerCase()) return "admin";
+  const admin = adminOtpEmail();
+  if (admin && normalized === admin) return "admin";
   if (writers.includes(normalized)) return "writer";
   return null;
 }

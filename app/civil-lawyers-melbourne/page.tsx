@@ -42,7 +42,7 @@ const lawyers = [
     email: businessDetails.email,
     phoneHref: businessDetails.phoneTel,
     profileHref: "/about/michael-saleh",
-    image: "/images/team/michael-saleh-solicitor.png",
+    image: "/images/team/michael-saleh-solicitor.webp",
     alt: "Michael Saleh - Solicitor at Bansal Lawyers Melbourne",
   },
 ];
@@ -133,10 +133,14 @@ const civilFaqs = [
     answer: (
       <>
         It depends on the work involved, the forum and how far the dispute goes.{" "}
-        <>
+        <a
+          href="https://lsbc.vic.gov.au/legal-costs-what-rights-does-consumer-have"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
           In Victoria, a lawyer generally has to give you written costs disclosure when likely costs are more
           than $750, not counting GST and disbursements
-        </>
+        </a>
         , and fees must be fair and reasonable. We&apos;ll give you a written estimate before we start and
         tell you if it changes. Our debt recovery lawyers and litigation team work the same way.
       </>

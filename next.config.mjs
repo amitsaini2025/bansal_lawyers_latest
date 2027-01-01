@@ -33,6 +33,23 @@ function legacyBlogRedirects(taken) {
   return redirects;
 }
 
+const isDev = process.env.NODE_ENV === "development";
+
+/** Allow only the scripts this site loads. Inline Next.js/GTM snippets stay allowed. */
+const scriptSrc = [
+  "'self'",
+  "'unsafe-inline'",
+  ...(isDev ? ["'unsafe-eval'"] : []),
+  "https://www.googletagmanager.com",
+  "https://www.googleadservices.com",
+  "https://www.google.com",
+  "https://googleads.g.doubleclick.net",
+  "https://www.google-analytics.com",
+  "https://www.clarity.ms",
+  "https://scripts.clarity.ms",
+  "https://challenges.cloudflare.com",
+].join(" ");
+
 const nextConfig = {
   poweredByHeader: false,
   compress: true,
@@ -43,6 +60,7 @@ const nextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 31536000, // 1 year
   },
   async headers() {
     return [
@@ -55,9 +73,15 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           {
             key: "Content-Security-Policy",
-            value: "base-uri 'self'; object-src 'none'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self'; script-src-attr 'none'",
+            value: `base-uri 'self'; object-src 'none'; form-action 'self' https://checkout.stripe.com; frame-ancestors 'self'; script-src ${scriptSrc}; script-src-attr 'none'`,
           },
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       },
     ];
@@ -435,6 +459,61 @@ const nextConfig = {
       {
         source: "/caveats-disputs-and-removal",
         destination: "/property-lawyers-melbourne/property-dispute-lawyer-melbourne",
+        permanent: true,
+      },
+      {
+        source: "/index.html",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/practice-areas-bkk",
+        destination: "/immigration-lawyers-melbourne",
+        permanent: true,
+      },
+      {
+        source: "/blog/what-should-you-do-if-the-police-want-to-question-you-in-victoria",
+        destination: "/blog/police-questioning-rights-victoria",
+        permanent: true,
+      },
+      {
+        source: "/what-should-you-do-if-the-police-want-to-question-you-in-victoria",
+        destination: "/blog/police-questioning-rights-victoria",
+        permanent: true,
+      },
+      {
+        source: "/judicial-review-of-migration-decisions-in-australia-a-guide-by-bansal-lawyers",
+        destination: "/blog/understanding-judicial-review-of-migration-decisions-in-australia",
+        permanent: true,
+      },
+      {
+        source: "/contact/submit",
+        destination: "/contact",
+        permanent: true,
+      },
+      {
+        source: "/images/team/michael-saleh-solicitor.png",
+        destination: "/images/team/michael-saleh-solicitor.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/bail-in-victoria-bail-application-guide.jpg",
+        destination: "/images/blog/bail-in-victoria-bail-application-guide.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.jpg",
+        destination: "/images/blog/how-to-resolve-a-civil-dispute-in-victoria.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/property-contract-review-victoria.jpg",
+        destination: "/images/blog/property-contract-review-victoria.webp",
+        permanent: true,
+      },
+      {
+        source: "/images/blog/parenting-orders-vs-parenting-plans-australia.jpg",
+        destination: "/images/blog/parenting-orders-vs-parenting-plans-australia.webp",
         permanent: true,
       },
     ];

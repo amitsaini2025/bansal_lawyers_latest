@@ -186,7 +186,8 @@ export default function DifferenceCourtsAndArtPage() {
                   src="/images/cases/court-case-review.webp"
                   alt="Understanding the Difference Between the Courts and the Administrative Review Tribunal"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

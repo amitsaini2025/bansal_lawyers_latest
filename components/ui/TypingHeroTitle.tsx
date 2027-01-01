@@ -8,8 +8,18 @@ function subscribeToMotionPreference(listener: () => void) {
   return () => preference.removeEventListener("change", listener);
 }
 
+function subscribeToPageLoad(listener: () => void) {
+  if (document.readyState === "complete") {
+    return () => {};
+  }
+  window.addEventListener("load", listener);
+  return () => window.removeEventListener("load", listener);
+}
+
 const getMotionPreference = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const getServerMotionPreference = () => false;
+const getPageLoaded = () => document.readyState === "complete";
+const getServerPageLoaded = () => false;
 
 const services = [
   "Immigration Law",
@@ -41,13 +51,21 @@ export function TypingHeroTitle({
   const reducedMotion = useSyncExternalStore(
     subscribeToMotionPreference, getMotionPreference, getServerMotionPreference
   );
+  const pageLoaded = useSyncExternalStore(
+    subscribeToPageLoad, getPageLoaded, getServerPageLoaded
+  );
   const item = items[index] ?? items[0] ?? "";
+  const longestItem = items.reduce(
+    (longest, current) => (current.length > longest.length ? current : longest),
+    items[0] ?? "",
+  );
+  const canAnimate = isMounted && pageLoaded && !reducedMotion;
 
   const fullConstant = connector ? `${constantPrefix} ${connector}` : constantPrefix;
 
-  // Typing logic
+  // Typing logic starts only after the full heading has painted and the page has loaded.
   useEffect(() => {
-    if (!isMounted || reducedMotion || items.length === 0) return;
+    if (!canAnimate || items.length === 0) return;
     if (subIndex === item.length + 1 && !isDeleting) {
       // Pause at full word
       const timeout = setTimeout(() => {
@@ -71,18 +89,18 @@ export function TypingHeroTitle({
     }, typingSpeed);
 
     return () => clearTimeout(timeout);
-  }, [subIndex, isDeleting, index, items, item, reducedMotion, isMounted]);
+  }, [subIndex, isDeleting, index, items, item, canAnimate]);
 
   // Cursor blink
   useEffect(() => {
-    if (reducedMotion || !isMounted) return;
+    if (!canAnimate) return;
     const blinkInterval = setInterval(() => {
       setBlink((prev) => !prev);
     }, 530);
     return () => clearInterval(blinkInterval);
-  }, [reducedMotion, isMounted]);
+  }, [canAnimate]);
 
-  const currentWord = !isMounted || reducedMotion ? (items[0] ?? "") : item.substring(0, subIndex);
+  const currentWord = canAnimate ? item.substring(0, subIndex) : (items[0] ?? "");
 
   return (
     <span className="hero-typing-title">
@@ -95,16 +113,22 @@ export function TypingHeroTitle({
       <span aria-hidden="true" className="hero-typing-visible">
         <span className="hero-typing-constant-line">{fullConstant}</span>
         <span className="hero-typing-dynamic-line">
-          <span className="hero-typing-word">{currentWord}</span>
-          {isMounted && (
-            <span
-              className={`hero-typing-cursor ${
-                blink ? "hero-typing-cursor--visible" : "hero-typing-cursor--hidden"
-              }`}
-            >
-              |
-            </span>
-          )}
+          <span className="hero-typing-sizer">
+            {longestItem}
+            <span className="hero-typing-cursor">|</span>
+          </span>
+          <span className="hero-typing-live">
+            <span className="hero-typing-word">{currentWord}</span>
+            {canAnimate && (
+              <span
+                className={`hero-typing-cursor ${
+                  blink ? "hero-typing-cursor--visible" : "hero-typing-cursor--hidden"
+                }`}
+              >
+                |
+              </span>
+            )}
+          </span>
         </span>
       </span>
     </span>

@@ -187,7 +187,8 @@ export default function DeFactoVsMarriageGuidePage() {
                   src="/images/legal-consultation-clarity.webp"
                   alt="Understanding the Differences Between a De Facto Relationship and Marriage in Australia"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

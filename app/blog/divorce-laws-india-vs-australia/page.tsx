@@ -189,7 +189,8 @@ export default function DivorceLawsIndiaVsAustraliaPage() {
                   src="/images/legal-consultation-clarity.webp"
                   alt="Understanding the Divorce Process in India and Australia"
                   fill
-                  priority
+                  fetchPriority="high"
+                  loading="eager"
                   style={{ objectFit: "cover" }}
                 />
               </div>

@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { BlogCard } from "@/components/ui/BlogCard";
 import { Container, Section, SectionHeader } from "@/components/ui";
 import { sortBlogArticlesByDateNewest } from "@/lib/blog-data";
+import { BLOG_ITEMS_PER_PAGE, blogListingPath, blogListingTitle } from "@/lib/blog/pagination";
+import { siteUrl } from "@/lib/site";
 
 export interface BlogArticleItem {
   id: string;
@@ -22,9 +24,8 @@ export interface BlogArticleItem {
 
 interface BlogListClientProps {
   articles: BlogArticleItem[];
+  initialPage?: number;
 }
-
-const ITEMS_PER_PAGE = 6;
 
 function subscribeToBlogPage() {
   return () => {};
@@ -35,12 +36,12 @@ function readBlogPage() {
   return Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : 1;
 }
 
-export function BlogListClient({ articles }: BlogListClientProps) {
-  const urlPage = useSyncExternalStore(subscribeToBlogPage, readBlogPage, () => 1);
+export function BlogListClient({ articles, initialPage = 1 }: BlogListClientProps) {
+  const urlPage = useSyncExternalStore(subscribeToBlogPage, readBlogPage, () => initialPage);
   const [selectedCategory, setSelectedCategory] = useState<string>("All Articles");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const [appliedUrlPage, setAppliedUrlPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState<number>(initialPage);
+  const [appliedUrlPage, setAppliedUrlPage] = useState(initialPage);
   const containerRef = useRef<HTMLDivElement>(null);
   const searchInputId = useId();
 
@@ -102,12 +103,12 @@ export function BlogListClient({ articles }: BlogListClientProps) {
   }, [selectedCategory, filteredArticles]);
 
   // Pagination calculation
-  const totalPages = Math.ceil(filteredArticles.length / ITEMS_PER_PAGE) || 1;
+  const totalPages = Math.ceil(filteredArticles.length / BLOG_ITEMS_PER_PAGE) || 1;
   const safeCurrentPage = Math.min(currentPage, totalPages);
 
   const paginatedArticles = useMemo(() => {
-    const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE;
-    return filteredArticles.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+    const startIndex = (safeCurrentPage - 1) * BLOG_ITEMS_PER_PAGE;
+    return filteredArticles.slice(startIndex, startIndex + BLOG_ITEMS_PER_PAGE);
   }, [filteredArticles, safeCurrentPage]);
 
   // Handlers
@@ -121,8 +122,21 @@ export function BlogListClient({ articles }: BlogListClientProps) {
     setCurrentPage(1);
   };
 
-  const getPageHref = (pageNumber: number) =>
-    pageNumber <= 1 ? "/blog" : `/blog?page=${pageNumber}`;
+  const getPageHref = (pageNumber: number) => blogListingPath(pageNumber);
+
+  useEffect(() => {
+    const listingUrl = new URL(blogListingPath(safeCurrentPage), siteUrl).toString();
+    document.title = blogListingTitle(safeCurrentPage);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute("href", listingUrl);
+
+    const ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) ogUrl.setAttribute("content", listingUrl);
+
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute("content", blogListingTitle(safeCurrentPage));
+  }, [safeCurrentPage]);
 
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
@@ -140,8 +154,8 @@ export function BlogListClient({ articles }: BlogListClientProps) {
     setCurrentPage(1);
   };
 
-  const startIndex = (safeCurrentPage - 1) * ITEMS_PER_PAGE + 1;
-  const endIndex = Math.min(safeCurrentPage * ITEMS_PER_PAGE, filteredArticles.length);
+  const startIndex = (safeCurrentPage - 1) * BLOG_ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(safeCurrentPage * BLOG_ITEMS_PER_PAGE, filteredArticles.length);
 
   return (
     <>

@@ -14,7 +14,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --import ./tests/alias-register.mjs --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --import ./tests/alias-register.mjs --test tests/*.test.mjs",
+    "photos:rename": "node --experimental-strip-types scripts/rename-blog-photos.ts"
   },
   "dependencies": {
     "@microsoft/clarity": "^1.0.2",

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { appointmentStatus, slugify } from "../lib/admin/labels.ts";
-import { hashLoginCode, loginCodeMatches, normalizeLoginCode, readOtpChallenge, signOtpChallenge } from "../lib/admin/otp.ts";
+import { createDummyLoginChallenge, hashLoginCode, loginCodeMatches, normalizeLoginCode, readOtpChallenge, signOtpChallenge } from "../lib/admin/otp.ts";
 import { readAdminSession, signAdminSession } from "../lib/admin/session.ts";
 
 const secret = "test-secret-value-32";
@@ -26,6 +26,15 @@ test("admin login codes round-trip and reject a wrong code", () => {
   assert.equal(loginCodeMatches(4, "000000", challenge.codeHash, secret), false);
   assert.equal(readOtpChallenge(`${token}x`, Date.now(), secret), null);
   assert.equal(readOtpChallenge(token, exp * 1000 + 1000, secret), null);
+});
+
+test("unknown emails get a dummy login challenge", () => {
+  const dummy = createDummyLoginChallenge("nobody@example.com", Date.now(), secret);
+  const token = signOtpChallenge(dummy, secret);
+  const challenge = readOtpChallenge(token, Date.now(), secret);
+  assert.ok(challenge);
+  assert.equal(challenge.dummy, true);
+  assert.equal(challenge.email, "nobody@example.com");
 });
 
 test("appointment statuses keep the previous admin labels", () => {

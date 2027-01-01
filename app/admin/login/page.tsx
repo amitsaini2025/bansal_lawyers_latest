@@ -3,7 +3,6 @@ import { sendLoginCodeAction, verifyLoginCodeAction } from "@/lib/admin/actions"
 import { homeForRole } from "@/lib/admin/access";
 import { currentLoginCode, getCurrentAdmin } from "@/lib/admin/auth";
 import { Flash, messageOf } from "@/components/admin/AdminBits";
-import { ADMIN_OTP_EMAIL, CONTENT_WRITER_EMAIL } from "@/lib/admin/otp";
 
 export default async function LoginPage({
   searchParams,
@@ -16,7 +15,6 @@ export default async function LoginPage({
   const error = messageOf(params.error);
   const notice = messageOf(params.notice);
   const pending = await currentLoginCode();
-  const pendingEmail = pending?.email;
 
   return (
     <main className="admin-login">
@@ -24,8 +22,8 @@ export default async function LoginPage({
         <h1>Staff sign in</h1>
         <p className="admin-lead">
           {pending
-            ? `Enter the six-digit code sent to ${pendingEmail ?? "your email"}. It expires in 10 minutes.`
-            : "Choose who is signing in. A six-digit code is emailed to that address."}
+            ? "Enter the six-digit code sent to your email. It expires in 10 minutes."
+            : "Enter your staff email. If it can sign in, a six-digit code will be sent."}
         </p>
         <Flash notice={notice} error={error} />
         {pending ? (
@@ -46,26 +44,26 @@ export default async function LoginPage({
               <button type="submit">Sign in</button>
             </form>
             <form action={sendLoginCodeAction}>
-              {pendingEmail ? <input type="hidden" name="email" value={pendingEmail} /> : null}
               <button className="admin-button--ghost" type="submit">
                 Email a new code
               </button>
             </form>
           </>
         ) : (
-          <>
-            <form action={sendLoginCodeAction}>
-              <input type="hidden" name="email" value={ADMIN_OTP_EMAIL} />
-              <button type="submit">Email staff sign-in code</button>
-            </form>
-            <form action={sendLoginCodeAction}>
-              <input type="hidden" name="email" value={CONTENT_WRITER_EMAIL} />
-              <button type="submit">Blogs and success stories</button>
-            </form>
-            <p className="admin-note">
-              Staff codes go to {ADMIN_OTP_EMAIL}. The blogs and success stories button emails {CONTENT_WRITER_EMAIL} and can edit and publish those two areas only.
-            </p>
-          </>
+          <form action={sendLoginCodeAction}>
+            <label>
+              Staff email
+              <input
+                type="email"
+                name="email"
+                autoComplete="username"
+                autoCapitalize="off"
+                spellCheck={false}
+                required
+              />
+            </label>
+            <button type="submit">Email sign-in code</button>
+          </form>
         )}
       </div>
     </main>
