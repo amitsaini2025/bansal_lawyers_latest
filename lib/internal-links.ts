@@ -1,5 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
+import { BUILT_IN_BLOG_SLUGS, RESERVED_ROOT_SLUGS } from "@/lib/internal-link-slugs.generated";
 
 const SITE_HOST = /^(?:https?:\/\/)?(?:www\.)?bansallawyers\.com\.au(?::\d+)?/i;
 
@@ -17,49 +16,6 @@ export type InternalLinkContext = {
   blogSlugs?: Iterable<string>;
   successStorySlugs?: Iterable<string>;
 };
-
-let reservedRootSlugs: Set<string> | null = null;
-let builtInBlogSlugs: Set<string> | null = null;
-
-function appRoot(): string {
-  return path.join(process.cwd(), "app");
-}
-
-function loadReservedRootSlugs(): Set<string> {
-  if (reservedRootSlugs) return reservedRootSlugs;
-  const reserved = new Set<string>();
-  const appDir = appRoot();
-  if (!fs.existsSync(appDir)) {
-    reservedRootSlugs = reserved;
-    return reserved;
-  }
-  for (const entry of fs.readdirSync(appDir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name.startsWith("(") || entry.name.startsWith("_")) continue;
-    const dir = path.join(appDir, entry.name);
-    if (fs.existsSync(path.join(dir, "page.tsx")) || fs.existsSync(path.join(dir, "page.ts"))) {
-      reserved.add(entry.name);
-    }
-  }
-  reservedRootSlugs = reserved;
-  return reserved;
-}
-
-function loadBuiltInBlogSlugs(): Set<string> {
-  if (builtInBlogSlugs) return builtInBlogSlugs;
-  const slugs = new Set<string>();
-  const blogDir = path.join(appRoot(), "blog");
-  if (fs.existsSync(blogDir)) {
-    for (const entry of fs.readdirSync(blogDir, { withFileTypes: true })) {
-      if (!entry.isDirectory() || entry.name.startsWith("(") || entry.name.startsWith("_")) continue;
-      const dir = path.join(blogDir, entry.name);
-      if (fs.existsSync(path.join(dir, "page.tsx")) || fs.existsSync(path.join(dir, "page.ts"))) {
-        slugs.add(entry.name);
-      }
-    }
-  }
-  builtInBlogSlugs = slugs;
-  return slugs;
-}
 
 function toSlugSet(iterable?: Iterable<string>): Set<string> | null {
   if (!iterable) return null;
@@ -89,8 +45,7 @@ export function normalizeInternalPath(pathname: string, context: InternalLinkCon
   if (!single) return pathOnly;
 
   const slug = single[1];
-  const reserved = loadReservedRootSlugs();
-  if (reserved.has(slug)) return pathOnly;
+  if (RESERVED_ROOT_SLUGS.has(slug)) return pathOnly;
 
   const storySlugs = toSlugSet(context.successStorySlugs);
   if (SUCCESS_STORY_LEGACY_SLUGS.has(slug) || storySlugs?.has(slug)) {
@@ -98,8 +53,7 @@ export function normalizeInternalPath(pathname: string, context: InternalLinkCon
   }
 
   const blogSlugs = toSlugSet(context.blogSlugs);
-  const builtIn = loadBuiltInBlogSlugs();
-  if (builtIn.has(slug) || blogSlugs?.has(slug)) {
+  if (BUILT_IN_BLOG_SLUGS.has(slug) || blogSlugs?.has(slug)) {
     return `/blog/${slug}`;
   }
 
