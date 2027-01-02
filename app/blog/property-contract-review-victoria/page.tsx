@@ -305,15 +305,8 @@ export default function PropertyContractReviewVictoriaPage() {
                   </li>
                   <li>
                     <strong>The basics.</strong> Confirm property details, settlement date, purchase price, and
-                    inclusions and exclusions match what you were told. Guides such as{" "}
-                    <a
-                      href="https://www.nab.com.au/personal/life-moments/home-property/buy-next-home/checklist"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      NAB&apos;s buying checklist
-                    </a>{" "}
-                    are a useful cross-check, but they don&apos;t replace legal advice.
+                    inclusions and exclusions match what you were told. Guides such as NAB&apos;s buying
+                    checklist are a useful cross-check, but they don&apos;t replace legal advice.
                   </li>
                   <li>
                     <strong>Deposit.</strong> Check when the deposit is due and who holds it. From 1 July 2027, early
