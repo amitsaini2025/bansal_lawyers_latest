@@ -175,16 +175,8 @@ export default function PropertyContractReviewVictoriaPage() {
                   condition you can rely on to exit.
                 </p>
                 <p style={{ margin: 0 }}>
-                  Consumer Affairs Victoria and the{" "}
-                  <a
-                    href="https://lawhandbook.org.au/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Law Handbook
-                  </a>{" "}
-                  both treat signing as the critical step. Get the contract and Section 32 reviewed in writing before you
-                  sign, not after.
+                  Consumer Affairs Victoria and the Law Handbook both treat signing as the critical step. Get the contract
+                  and Section 32 reviewed in writing before you sign, not after.
                 </p>
               </section>
 
