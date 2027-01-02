@@ -273,15 +273,7 @@ export default function PropertyLawyersMelbournePage() {
               Section 32 statement so disclosure is complete and accurate, because a contract may not bind the buyer if the
               statement is incomplete or inaccurate. We review any special conditions a buyer asks for, explain your settlement
               obligations and deal with issues before completion. If you are an Australian tax resident, we also check you have
-              the{" "}
-              <a
-                href="https://www.ato.gov.au/businesses-and-organisations/preparing-lodging-and-paying/running-your-business/property-clearance-certificates"
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                ATO clearance certificate
-              </a>{" "}
-              that avoids 15% of the price being withheld at settlement. See{" "}
+              the ATO clearance certificate that avoids 15% of the price being withheld at settlement. See{" "}
               <Link href="/property-lawyers-melbourne/selling-property-lawyer-melbourne/">selling property</Link>.
             </p>
           </article>
