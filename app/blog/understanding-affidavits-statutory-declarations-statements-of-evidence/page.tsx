@@ -177,7 +177,8 @@ export default function AffidavitsStatutoryDeclarationsGuidePage() {
                 style={{
                   position: "relative",
                   width: "100%",
-                  height: "clamp(220px, 35vw, 380px)",
+                  aspectRatio: "16 / 9",
+                  maxHeight: "380px",
                   borderRadius: "0.75rem",
                   overflow: "hidden",
                   marginBottom: "2.25rem",

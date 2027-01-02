@@ -6909,7 +6909,54 @@ a.matter-item:hover .matter-item__arrow {
   max-width: 56rem;
   margin-inline: auto;
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
+}
+
+/* Wide comparison tables must scroll inside the article, not stretch the page. */
+.blog-post-layout > :not(.blog-recommended),
+.blog-post-layout article,
+.blog-article,
+.blog-article__layout,
+.blog-article__article,
+.blog-article__aside,
+article[data-blog-content] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.blog-post-layout article :is(section, div),
+article[data-blog-content] :is(section, div) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.blog-post-layout div:has(> table),
+article[data-blog-content] div:has(> table),
+.blog-article__article :has(> table) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.blog-post-layout img,
+.blog-article__article img,
+.art-visa-refusal-blog-featured,
+.art-visa-refusal-blog-featured img,
+.blog-db-figure,
+.blog-db-figure img {
+  max-width: 100%;
+}
+
+.blog-post-layout img:not([data-nimg="fill"]),
+.blog-article__article img:not([data-nimg="fill"]),
+.art-visa-refusal-blog-featured img {
+  height: auto;
+}
+
+.art-visa-refusal-blog-featured {
+  width: 100%;
+  min-width: 0;
 }
 
 .page-prose-column {
@@ -6936,6 +6983,10 @@ a.matter-item:hover .matter-item__arrow {
 
   .blog-article-card {
     padding: clamp(1.35rem, 4.5vw, 1.65rem) clamp(1.1rem, 4vw, 1.35rem) !important;
+  }
+
+  .blog-post-layout > article {
+    padding: clamp(1rem, 3.5vw, 1.25rem) clamp(0.85rem, 3vw, 1.1rem) !important;
   }
 
   .page-prose-column {
@@ -7039,6 +7090,24 @@ a.matter-item:hover .matter-item__arrow {
   .blog-card-grid {
     grid-template-columns: 1fr;
     gap: 1.25rem;
+  }
+
+  .blog-card__meta {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .blog-card__meta-end {
+    margin-left: 0;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .blog-card__date,
+  .blog-card__readtime {
+    white-space: normal;
   }
 
   .blog-recommended {

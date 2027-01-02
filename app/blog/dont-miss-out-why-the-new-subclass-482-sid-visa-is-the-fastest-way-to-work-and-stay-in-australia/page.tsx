@@ -219,7 +219,7 @@ export default function Subclass482SidVisaPage() {
               gap: "3rem",
             }}
           >
-            <div style={{ maxWidth: "860px", margin: "0 auto", width: "100%" }}>
+            <div className="blog-post-layout" style={{ maxWidth: "860px", margin: "0 auto", width: "100%" }}>
               {/* Featured Image */}
               <div
                 style={{

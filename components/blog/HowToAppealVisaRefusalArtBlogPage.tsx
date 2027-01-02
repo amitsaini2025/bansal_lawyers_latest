@@ -137,7 +137,7 @@ export function HowToAppealVisaRefusalArtBlogPage() {
               gap: "3rem",
             }}
           >
-            <div style={{ width: "100%" }}>
+            <div className="blog-post-layout" style={{ width: "100%", minWidth: 0 }}>
               <div className="art-visa-refusal-blog-featured">
                 <Image
                   src="/images/cases/court-case-review.webp"
